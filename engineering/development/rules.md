@@ -1,6 +1,6 @@
 # wow-two-sdk-beta.fe — Engineering Rules
 
-*Last updated: 2026-11-25*
+*Last updated: 2026-11-28*
 
 > Working rules for agents in this repo — repo-specific deltas only. Shared rules: wow-two-ws/conventions/.
 > Planning: [`backlog.md`](../planning/backlog.md) and the newest [`version-track/`](../planning/version-track/) folder.
@@ -42,20 +42,32 @@
 ## Pre-push gate
 
 - Before any push touching `engineering/codebase/wow-two-sdk-beta-fe/`, run `pnpm gate` in the package directory. It
-  runs the `release-fe` validation in Docker as CI does (Playwright image, linux/amd64, 4 CPUs, `CI=true`): install,
-  typecheck, lint, format, `pnpm test`, build, playground build, playground smoke (430x900) and the packed consumer.
+  runs the `release-fe` validation in Docker as CI does (Playwright image, 4 CPUs, `CI=true`): install, typecheck,
+  lint, format, tests, build, playground build, playground smoke (430x900) and the packed consumer.
 - It shows what the Mac cannot: Firefox, forced-colors Chromium, `hover: none` left behind by touch emulation, WebKit
-  timing. A full run takes about 10 minutes; `pnpm gate --help` lists the options.
-- A checker runs it once, at medium effort, on the tree to push; the chat pushes only on `GATE PASS step=all`. The
-  gate copies the working tree, uncommitted and untracked files included, so commit what the push needs first.
-- The summary line names the log: `${TMPDIR:-/tmp}/fe-gate/gate-<timestamp>.log`. A red run's whole log goes to ONE
-  agent, never a new agent per run.
+  timing. `pnpm gate --help` lists the options; `--plan` prints the steps, changed files and test command, runs nothing.
+- Platform: the host's own by default (`linux/arm64` on Apple Silicon, native). `--arch amd64` is CI's exact platform,
+  under Rosetta: use it with `--ref` to reproduce a red CI run. Pull the image once per arch
+  (`docker pull --platform linux/<arch> <image>`); the pnpm store volume is per arch.
+- Tests: only the affected ones by default, `vitest related --run` across all projects over the src and test files
+  changed vs `git merge-base HEAD origin/main` (`--since <ref>` sets another base): committed, uncommitted, untracked.
+  A `src/` change adds the tests that read `src/` through `node:fs`. No changed src or test file skips the step.
+- A changed install, config or global test input runs the full suite: `package.json` beyond `version`, the lockfile,
+  vite/vitest/tsconfig/eslint/prettier configs, `tests/**` outside `*.test.ts`, `src/index.css`, the token files.
+  `--full-tests` and `--ref` always run it; CI always runs everything.
+- typecheck, lint and format run at once; each keeps its own `END` line and log section, and a failure names each
+  failing step.
+- A checker runs it once, at medium effort, on the tree to push; the chat pushes only on `GATE PASS step=all`, whatever
+  its `tests=affected|full|none`. The gate copies the working tree, uncommitted and untracked files included, so commit
+  what the push needs first.
+- The summary line names the log (`${TMPDIR:-/tmp}/fe-gate/gate-<timestamp>.log`), `tests=` and `arch=`. A red run's
+  whole log goes to ONE agent, never a new agent per run.
 - Builders run targeted tests only (`pnpm vitest run --project <name> <path>`); they never wait on the full suite
   or a CI watch.
-- `--steps install,typecheck,lint,format` is the cheap subset (about 5 minutes) and ends `partial=yes`, which is no
-  push signal. `--ref <git-ref>` reproduces an old red run from that commit. One gate runs per host at a time.
-- The image tag must equal the lockfile's playwright version; after a playwright bump, pull the new image and update
-  the default `GATE_IMAGE` in `scripts/ci-gate.sh`.
+- `--steps install,typecheck,lint,format` is the cheap subset (under a minute on arm64) and ends `partial=yes`, which
+  is no push signal. One gate runs per host at a time.
+- The image tag must equal the lockfile's playwright version; after a playwright bump, pull the new image per arch and
+  update the default `GATE_IMAGE` in `scripts/ci-gate.sh`.
 
 ## Vue package
 
