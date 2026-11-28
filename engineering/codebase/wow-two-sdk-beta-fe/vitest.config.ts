@@ -126,10 +126,11 @@ export default defineConfig({
                * the windows take OS focus from each other; a test whose window just lost it keeps
                * `document.activeElement` but drops `:focus`, and Firefox skips a focused button's Enter activation
                * (keydown and keypress still arrive, no click follows). Chromium and WebKit hold focus per page.
-               * It stays isolated: vitest groups a non-isolated project by `sequence.groupOrder`, and a one-worker
-               * project cannot share the group of the others, nor take its own order as an instance.
+               * Playwright's `focusmanager.testmode` does not prevent it: parallel Firefox failed again 2026-11-29.
+               * `fileParallelism: false` gives Firefox one window but keeps the project's worker count, so it runs
+               * beside the other browsers; `maxWorkers: 1` made vitest run it alone after every other project.
                */
-              { browser: 'firefox', name: 'firefox', maxWorkers: 1, isolate: true },
+              { browser: 'firefox', name: 'firefox', fileParallelism: false },
               { browser: 'webkit', name: 'webkit' },
               {
                 browser: 'chromium',
