@@ -42,7 +42,7 @@
 ## Pre-push gate
 
 - Before any push touching `engineering/codebase/wow-two-sdk-beta-fe/`, run `pnpm gate` in the package directory. It
-  runs the `release-fe` validation in Docker as CI does (Playwright image, 4 CPUs, `CI=true`): install, typecheck,
+  runs the `release-fe` validation in Docker as CI does (Playwright image, `CI=true`): install, typecheck,
   lint, format, tests, build, playground build, playground smoke (430x900) and the packed consumer.
 - It shows what the Mac cannot: Firefox, forced-colors Chromium, `hover: none` left behind by touch emulation, WebKit
   timing. `pnpm gate --help` lists the options; `--plan` prints the steps, changed files and test command, runs nothing.
@@ -55,8 +55,12 @@
 - A changed install, config or global test input runs the full suite: `package.json` beyond `version`, the lockfile,
   vite/vitest/tsconfig/eslint/prettier configs, `tests/**` outside `*.test.ts`, `src/index.css`, the token files.
   `--full-tests` and `--ref` always run it; CI always runs everything.
-- typecheck, lint and format run at once; each keeps its own `END` line and log section, and a failure names each
-  failing step.
+- typecheck, lint and format run at once; then the tests run beside the build chain (build, then playground -> smoke
+  beside package). Each step keeps its own `END` line and log section, and a failure names each failing step.
+  build, playground and package get `NODE_OPTIONS=--max-old-space-size=4096` (vitest does not): CI builds alone with
+  no flag; the gate needs it only because beside the tests `vite build` hit the container's ~2 GB default heap.
+- CPUs: `--arch amd64` keeps CI's 4 to reproduce CI; native arm64 takes Docker's up to 8 so the tests and the chain
+  do not slow each other. vitest then runs more workers than CI (7 vs 3): a CI-only timing flake needs `--arch amd64`.
 - A checker runs it once, at medium effort, on the tree to push; the chat pushes only on `GATE PASS step=all`, whatever
   its `tests=affected|full|none`. The gate copies the working tree, uncommitted and untracked files included, so commit
   what the push needs first.

@@ -4,7 +4,13 @@
 set -euo pipefail
 
 IMAGE=${GATE_IMAGE:-mcr.microsoft.com/playwright:v1.62.1-noble}
-CPUS=${GATE_CPUS:-4}
+# CPUs: amd64 keeps CI's 4 so a CI run reproduces exactly. arm64 is not CI's platform anyway, and there the tests and
+# the build chain run at once, so it takes Docker's CPUs up to 8 (the rest stay with the Mac): each side gets cores
+# instead of slowing the other. GATE_CPUS overrides both. Set by pick_cpus once the arch and Docker are known.
+CI_CPUS=4
+NATIVE_MAX_CPUS=8
+CPUS=${GATE_CPUS:-}
+CPUS_WHY=
 TMP_BASE=${TMPDIR:-/tmp}
 TMP_BASE=${TMP_BASE%/}
 OUT=${GATE_OUT:-$TMP_BASE/fe-gate}
@@ -12,6 +18,13 @@ LOCK_DIR=$TMP_BASE/fe-gate.lock
 CONTAINER=fe-gate-$$
 ALL_STEPS="install typecheck lint format test build playground smoke package"
 PARALLEL_STEPS="typecheck lint format" # run at once in the one container; each keeps its END line and log section
+CHAIN_STEPS="build playground smoke package" # beside test: build, then playground -> smoke beside package
+# The chain's node builds (build, playground, package; smoke builds nothing) get a 4 GB heap. In this container V8's
+# default is ~2 GB, and beside the tests vite build's dts pass hit it and aborted (rc=134, heap out of memory). CI runs
+# the build alone and passes no flag; the flag exists only because the gate runs the build beside the tests.
+CHAIN_HEAP="NODE_OPTIONS=--max-old-space-size=4096"
+HEAP_PROBE="'\"[gate] node heap limit \" + (v8.getHeapStatistics().heap_size_limit / 2 ** 20 | 0) + \" MB\"'"
+HEAP_PROBE="$CHAIN_HEAP pnpm exec node -p $HEAP_PROBE" # logged once in the build section: the heap the chain gets
 TAIL_LINES=60
 NL=$'\n'
 
@@ -30,6 +43,7 @@ CONTAINER_STARTED=0
 SUMMARY_DONE=0
 PAR_PIDS=
 PAR_DIR=
+CHAIN_KIDS=
 TESTS_MODE=
 TESTS_WHY=
 TEST_CMD='pnpm test'
@@ -42,12 +56,19 @@ CHANGED=
 usage() {
   cat <<'EOF'
 Usage: pnpm gate [--steps a,b,c] [--arch amd64|arm64] [--since <ref>] [--full-tests] [--ref <git-ref>] [--plan]
-Runs the release-fe CI checks in Docker (Playwright image, 4 CPUs, CI=true) so a push is red-free.
+Runs the release-fe CI checks in Docker (Playwright image, CI=true) so a push is red-free.
   Steps, CI order: install typecheck lint format test build playground smoke package (default all)
-  --steps       a subset; install always runs first, build is added ahead of playground, smoke and package
-                typecheck, lint and format run at once; each prints its own END line and keeps its log section
+  Order         install; then typecheck, lint and format at once; then test beside the build chain, which is
+                build, then playground -> smoke beside package. Each step prints its own START and END lines and
+                keeps its own log section; the sections of steps run at once follow in CI order when all end
+  --steps       a subset; install always runs first, build is added ahead of playground, smoke and package;
+                a subset without test runs the build chain alone
   --arch        container platform linux/<arch>; default the host's own (arm64 on Apple Silicon, native)
                 amd64 is CI's exact platform, under Rosetta and slower: use it to reproduce a red CI run (--ref)
+  CPUs          amd64: CI's 4, so a CI run reproduces exactly. arm64: Docker's CPUs up to 8 (docker info NCPU):
+                it is not CI's platform anyway, and the tests and the build chain run at once, so the extra cores
+                keep them from slowing each other. vitest sizes its workers from them (7 at 8 CPUs, CI's 3),
+                so a timing flake seen only on CI needs --arch amd64. GATE_CPUS overrides both
   Tests         default: only the affected tests, `vitest related --run <files>` across all projects
                 changed = committed, uncommitted and untracked files under the package vs the base
                 base = `git merge-base HEAD origin/main`; --since <ref> sets another base
@@ -62,8 +83,9 @@ Runs the release-fe CI checks in Docker (Playwright image, 4 CPUs, CI=true) so a
   --ref         validate the package dir at a git ref (git archive) instead of the working tree
   --plan        print the steps, arch, image state, changed files and test command, then exit; no lock, no run
   Source        working tree, uncommitted and untracked files included, minus node_modules/dist/.git
-  Stops at the first failing step; a failing `test` still runs to completion. No bump, publish, tag or notes.
-  Env           GATE_ARCH (host's)   GATE_CPUS (4)   GATE_OUT (log dir, default ${TMPDIR:-/tmp}/fe-gate)
+  Stops when install or a static check fails; test and the build chain then each run to their end (a failing
+  build skips playground, smoke and package) and a FAIL names every failing step. No bump, publish, tag or notes.
+  Env           GATE_ARCH (host's)   GATE_CPUS (arm64 up to 8, amd64 4)   GATE_OUT (log dir, ${TMPDIR:-/tmp}/fe-gate)
                 GATE_IMAGE (mcr.microsoft.com/playwright:v1.62.1-noble, its version must equal the lockfile's)
   Image         one pull per arch: docker pull --platform linux/<arch> <image>; Docker's classic image store
                 keeps one platform per tag, so switching arch needs that pull again (layers stay cached)
@@ -101,12 +123,19 @@ mark() {
 }
 
 on_exit() {
-  local rc=$?
+  local rc=$? s
   trap - EXIT INT TERM HUP
-  # shellcheck disable=SC2086 # a pid list
-  if [ -n "$PAR_PIDS" ]; then kill $PAR_PIDS 2>/dev/null || true; fi
+  # shellcheck disable=SC2086 # a pid list; reaping the killed lanes in the group keeps bash's job notices off stderr
+  if [ -n "$PAR_PIDS" ]; then { kill $PAR_PIDS; wait $PAR_PIDS; } 2>/dev/null || true; fi
   if [ "$CONTAINER_STARTED" = 1 ]; then docker rm -f "$CONTAINER" >/dev/null 2>&1 || true; fi
-  if [ -n "$PAR_DIR" ]; then rm -rf "$PAR_DIR"; fi
+  if [ -n "$PAR_DIR" ]; then # an interrupted group: keep what its steps wrote
+    if [ -n "$LOG" ]; then
+      for s in $ALL_STEPS; do
+        if [ -f "$PAR_DIR/$s.log" ]; then cat "$PAR_DIR/$s.log" >>"$LOG" 2>/dev/null || true; fi
+      done
+    fi
+    rm -rf "$PAR_DIR"
+  fi
   if [ "$LOCK_HELD" = 1 ]; then rm -rf "$LOCK_DIR"; fi
   if [ "$SUMMARY_DONE" = 0 ]; then
     [ "$rc" -ne 0 ] || rc=1
@@ -167,8 +196,15 @@ for s in $PARALLEL_STEPS; do
   if in_list "$RUN_STEPS" "$s"; then PAR_RUN="$PAR_RUN $s"; fi
 done
 PAR_RUN=${PAR_RUN# }
+CHAIN_RUN=
+for s in $CHAIN_STEPS; do
+  if in_list "$RUN_STEPS" "$s"; then CHAIN_RUN="$CHAIN_RUN $s"; fi
+done
+CHAIN_RUN=${CHAIN_RUN# }
 
-case $CPUS in '' | *[!0-9]* | 0) die 2 usage "GATE_CPUS must be a positive integer, got '$CPUS'" ;; esac
+if [ -n "$CPUS" ]; then
+  case $CPUS in *[!0-9]* | 0) die 2 usage "GATE_CPUS must be a positive integer, got '$CPUS'" ;; esac
+fi
 
 # --- arch: the host's own platform by default; amd64 reproduces CI exactly -----------------------
 native_arch() { # hw.optional.arm64 stays 1 on Apple Silicon even when this shell runs under Rosetta
@@ -184,6 +220,22 @@ esac
 ARCH_SET=1
 PLATFORM=linux/$ARCH
 VOLUME=fe-gate-pnpm-store-$ARCH # keyed by arch: the two platforms never share native binaries
+
+pick_cpus() { # Docker's CPU count -> CPUS and CPUS_WHY (see CI_CPUS above)
+  local n=$1
+  case $n in '' | *[!0-9]*) n=0 ;; esac
+  if [ -n "${GATE_CPUS:-}" ]; then
+    CPUS_WHY="GATE_CPUS; Docker has $n"
+  elif [ "$ARCH" = amd64 ]; then
+    CPUS=$CI_CPUS
+    CPUS_WHY="CI's $CI_CPUS, amd64 reproduces CI exactly; Docker has $n"
+  else
+    CPUS=$n
+    if [ "$n" -gt "$NATIVE_MAX_CPUS" ]; then CPUS=$NATIVE_MAX_CPUS; fi
+    if [ "$n" -lt "$CI_CPUS" ]; then CPUS=$CI_CPUS; fi # preflight then names the shortfall
+    CPUS_WHY="arm64: Docker's $n up to $NATIVE_MAX_CPUS, tests and the build chain run at once"
+  fi
+}
 
 PKG=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
@@ -302,15 +354,48 @@ PULL_FIX="docker pull --platform $PLATFORM $IMAGE"
 
 plan_tests
 
+TEST_LANE=0 # test runs beside the build chain unless it has nothing to run
+if in_list "$RUN_STEPS" test && [ "$TESTS_MODE" != none ]; then TEST_LANE=1; fi
+
+chain_desc() { # the build chain's order, as run
+  local ui=
+  if in_list "$CHAIN_RUN" playground; then ui=playground; fi
+  if in_list "$CHAIN_RUN" smoke; then ui="$ui -> smoke"; fi
+  if in_list "$CHAIN_RUN" package; then
+    if [ -n "$ui" ]; then printf 'build, then %s beside package' "$ui"; else printf 'build -> package'; fi
+  elif [ -n "$ui" ]; then
+    printf 'build -> %s' "$ui"
+  else
+    printf build
+  fi
+}
+
+runs_desc() { # what runs at once, for the steps line
+  local d="at once: ${PAR_RUN:-none}"
+  if [ "$TEST_LANE" = 1 ] && [ -n "$CHAIN_RUN" ]; then
+    d="$d; then test beside [$(chain_desc)]"
+  elif [ "$TEST_LANE" = 1 ]; then
+    d="$d; then test"
+  elif [ -n "$CHAIN_RUN" ]; then
+    d="$d; then $(chain_desc)"
+  fi
+  printf '%s' "$d"
+}
+
 if [ "$PLAN_ONLY" = 1 ]; then
-  printf '[gate] steps: %s (at once: %s)\n' "$RUN_STEPS" "${PAR_RUN:-none}"
+  printf '[gate] steps: %s (%s)\n' "$RUN_STEPS" "$(runs_desc)"
   printf '[gate] pkg: %s\n' "$PKG"
-  printf '[gate] arch: %s  platform: %s  volume: %s  cpus: %s\n' "$ARCH" "$PLATFORM" "$VOLUME" "$CPUS"
   if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    pick_cpus "$(docker info --format '{{.NCPU}}' 2>/dev/null || echo 0)"
     if image_ok; then img=present; else img="missing, run: $PULL_FIX"; fi
   else
+    if [ -z "$CPUS" ] && [ "$ARCH" = amd64 ]; then CPUS=$CI_CPUS; fi
+    [ -n "$CPUS" ] || CPUS="up to $NATIVE_MAX_CPUS"
+    CPUS_WHY="Docker is not responding"
     img="unknown (Docker is not responding)"
   fi
+  printf '[gate] arch: %s  platform: %s  volume: %s  cpus: %s (%s)\n' "$ARCH" "$PLATFORM" "$VOLUME" "$CPUS" \
+    "$CPUS_WHY"
   printf '[gate] image: %s for %s: %s\n' "$IMAGE" "$PLATFORM" "$img"
   printf '[gate] tests=%s: %s\n' "$TESTS_MODE" "$TESTS_WHY"
   plan_report
@@ -361,10 +446,9 @@ LOG=$OUT/gate-$(date +%Y%m%d-%H%M%S).log
 : >"$LOG"
 printf '%s\n' "$LOG" >"$LOCK_DIR/log"
 {
-  printf '[gate] steps: %s (at once: %s)\n' "$RUN_STEPS" "${PAR_RUN:-none}"
+  printf '[gate] steps: %s (%s)\n' "$RUN_STEPS" "$(runs_desc)"
   printf '[gate] pkg: %s\n' "$PKG"
-  printf '[gate] image: %s  platform: %s  cpus: %s  container: %s  volume: %s\n' "$IMAGE" "$PLATFORM" "$CPUS" \
-    "$CONTAINER" "$VOLUME"
+  printf '[gate] image: %s  platform: %s  container: %s  volume: %s\n' "$IMAGE" "$PLATFORM" "$CONTAINER" "$VOLUME"
 } | tee -a "$LOG"
 plan_report >>"$LOG"
 mark "tests=$TESTS_MODE: $TESTS_WHY"
@@ -375,7 +459,10 @@ CURRENT=preflight
 command -v docker >/dev/null 2>&1 || die 2 preflight "docker CLI not found"
 docker info >/dev/null 2>&1 || die 2 preflight "Docker is not responding: start Docker Desktop and rerun"
 ncpu=$(docker info --format '{{.NCPU}}' 2>/dev/null || echo 0)
-[ "$ncpu" -ge "$CPUS" ] 2>/dev/null || die 2 preflight "the Docker VM has $ncpu CPUs, GATE_CPUS=$CPUS needs more: raise CPUs in Docker Desktop or lower GATE_CPUS"
+pick_cpus "$ncpu"
+mark "cpus: $CPUS ($CPUS_WHY)"
+[ "$ncpu" -ge "$CPUS" ] 2>/dev/null ||
+  die 2 preflight "the Docker VM has $ncpu CPUs, the gate needs $CPUS: raise CPUs in Docker Desktop or lower GATE_CPUS"
 image_ok || die 2 preflight "image $IMAGE is not local for $PLATFORM; run: $PULL_FIX"
 
 REPO_ROOT=
@@ -442,40 +529,94 @@ step_cmd() {
     lint) echo 'pnpm lint' ;;
     format) echo 'pnpm format:check' ;;
     test) printf '%s\n' "$TEST_CMD" ;;
-    build) echo 'pnpm build' ;;
-    playground) echo 'pnpm --filter playground build' ;;
+    build) echo "$CHAIN_HEAP pnpm build" ;;
+    playground) echo "$CHAIN_HEAP pnpm --filter playground build" ;;
     smoke) echo 'node apps/playground/tests/gallery-smoke.mjs' ;;
-    package) echo 'pnpm check:package --install --output /tmp/fe.tgz' ;;
+    package) echo "$CHAIN_HEAP pnpm check:package --install --output /tmp/fe.tgz" ;;
   esac
 }
 
-run_parallel() { # steps... — all at once; each writes its own section, appended to the log in order when all end
-  local s sp failed='' pids=''
+step_label() { # the START text: the step's command, or a short form of a long affected-test command
+  if [ "$1" = test ] && [ "$TESTS_MODE" = affected ]; then
+    printf 'test: vitest related over %s files (tests=affected, command in the log)' "$(count_lines "$TEST_FILES")"
+  else
+    printf '%s: %s' "$1" "$(step_cmd "$1")"
+  fi
+}
+
+run_step() { # step -> its own section $PAR_DIR/<step>.log and START/END lines; a failure leaves $PAR_DIR/<step>.fail
+  local s=$1 t0 rc result
+  printf '[gate] %s START %s\n' "$(date +%H:%M:%S)" "$(step_label "$s")" | tee "$PAR_DIR/$s.log"
+  if [ "$s" = test ] && [ "$TESTS_MODE" = affected ]; then printf '[gate] %s\n' "$TEST_CMD" >>"$PAR_DIR/$s.log"; fi
+  if [ "$s" = build ]; then in_container "$HEAP_PROBE" >>"$PAR_DIR/$s.log" 2>&1 || true; fi # the heap the chain gets
+  t0=$(date +%s)
+  if in_container "$(step_cmd "$s")" >>"$PAR_DIR/$s.log" 2>&1; then rc=0; else rc=$?; fi
+  if [ "$rc" = 0 ]; then result=ok; else result="fail rc=$rc"; : >"$PAR_DIR/$s.fail"; fi
+  printf '[gate] %s END   %s %s %ss\n' "$(date +%H:%M:%S)" "$s" "$result" "$(($(date +%s) - t0))" |
+    tee -a "$PAR_DIR/$s.log"
+  return "$rc"
+}
+
+run_chain() { # build, then playground -> smoke beside package; a failed build runs none of them
+  local s k ui='' rc=0
+  run_step build || return 1
+  for s in playground smoke; do
+    if in_list "$CHAIN_RUN" "$s"; then ui="$ui $s"; fi
+  done
+  trap 'kill $CHAIN_KIDS 2>/dev/null; exit 143' TERM # the gate's exit stops this lane's own branches too
+  if [ -n "$ui" ]; then
+    (
+      for s in $ui; do run_step "$s" || exit 1; done
+    ) &
+    CHAIN_KIDS="$CHAIN_KIDS $!"
+  fi
+  if in_list "$CHAIN_RUN" package; then
+    (run_step package) &
+    CHAIN_KIDS="$CHAIN_KIDS $!"
+  fi
+  for k in $CHAIN_KIDS; do
+    if wait "$k"; then :; else rc=1; fi
+  done
+  return "$rc"
+}
+
+lane_steps() { if [ "$1" = chain ]; then printf '%s' "$CHAIN_RUN"; else printf '%s' "$1"; fi; }
+
+run_group() { # lanes... at once, a lane is a step or `chain`; each step's section is appended in CI order when all end
+  local l s p hit lp='' steps='' bad='' failed='' unrun=''
   PAR_DIR=$(mktemp -d "$TMP_BASE/fe-gate-par.XXXXXX")
-  printf '[gate] %s at once: %s; each section follows when all end\n' "$(date +%H:%M:%S)" "$*" >>"$LOG"
-  for s in "$@"; do
-    printf '[gate] %s START %s: %s\n' "$(date +%H:%M:%S)" "$s" "$(step_cmd "$s")" | tee "$PAR_DIR/$s.log"
+  for l in "$@"; do steps="$steps $(lane_steps "$l")"; done
+  printf '[gate] %s at once:%s; each section follows when all end, live in %s\n' "$(date +%H:%M:%S)" "$steps" \
+    "$PAR_DIR" >>"$LOG"
+  for l in "$@"; do
     (
       trap - EXIT INT TERM HUP
-      t0=$(date +%s)
-      if in_container "$(step_cmd "$s")" >>"$PAR_DIR/$s.log" 2>&1; then rc=0; else rc=$?; fi
-      if [ "$rc" = 0 ]; then result=ok; else result="fail rc=$rc"; fi
-      printf '[gate] %s END   %s %s %ss\n' "$(date +%H:%M:%S)" "$s" "$result" "$(($(date +%s) - t0))" |
-        tee -a "$PAR_DIR/$s.log"
-      exit "$rc"
+      if [ "$l" = chain ]; then run_chain; else run_step "$l"; fi
     ) &
     PAR_PIDS="$PAR_PIDS $!"
-    pids="$pids $s:$!"
+    lp="$lp $l:$!"
   done
-  for sp in $pids; do
-    if wait "${sp#*:}"; then :; else failed="$failed ${sp%%:*}"; fi
+  for p in $lp; do
+    if wait "${p#*:}"; then :; else bad="$bad ${p%%:*}"; fi
   done
   PAR_PIDS=
-  for s in "$@"; do cat "$PAR_DIR/$s.log" >>"$LOG"; done
+  for s in $RUN_STEPS; do
+    in_list "$steps" "$s" || continue
+    if [ -f "$PAR_DIR/$s.log" ]; then cat "$PAR_DIR/$s.log" >>"$LOG"; else unrun="$unrun $s"; fi
+    if [ -f "$PAR_DIR/$s.fail" ]; then failed="$failed $s"; fi
+  done
+  for l in $bad; do # a lane that failed with no failed step of its own (a crash) still fails the gate
+    hit=0
+    for s in $(lane_steps "$l"); do
+      if in_list "$failed" "$s"; then hit=1; fi
+    done
+    if [ "$hit" = 0 ]; then failed="$failed $(lane_steps "$l")"; fi
+  done
+  if [ -n "$unrun" ]; then printf '[gate] not run after a failure:%s\n' "$unrun" | tee -a "$LOG"; fi
   if [ -n "$failed" ]; then
     for s in $failed; do
       printf '[gate] last %s lines of %s:\n' "$TAIL_LINES" "$s"
-      tail -n "$TAIL_LINES" "$PAR_DIR/$s.log"
+      if [ -f "$PAR_DIR/$s.log" ]; then tail -n "$TAIL_LINES" "$PAR_DIR/$s.log"; fi
     done
     printf '[gate] full log: %s\n' "$LOG"
     rm -rf "$PAR_DIR"
@@ -495,7 +636,8 @@ t0=$(date +%s)
 mark "START setup (container $CONTAINER, $PLATFORM, source ${REF:-working tree})"
 docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
 CONTAINER_STARTED=1
-bg docker run -d --name "$CONTAINER" --platform "$PLATFORM" --cpuset-cpus="0-$((CPUS - 1))" --init --shm-size=1g \
+# --shm-size: the test browsers (4 projects, a page per worker) and the smoke's Chromium share /dev/shm at once
+bg docker run -d --name "$CONTAINER" --platform "$PLATFORM" --cpuset-cpus="0-$((CPUS - 1))" --init --shm-size=2g \
   -v "$VOLUME:/store" -e CI=true -e NO_COLOR=1 -e COREPACK_HOME=/store/corepack \
   -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -e npm_config_store_dir=/store/pnpm \
   --entrypoint sleep "$IMAGE" infinity || fail_step setup "$first"
@@ -506,39 +648,40 @@ if [ -n "$REF" ]; then bg copy_ref || fail_step setup "$first"; else bg copy_wor
 bg in_container 'git init -q && git add -A && corepack enable && echo "node $(node -v) pnpm $(pnpm -v) arch $(uname -m) nproc $(nproc) store $(pnpm store path)" && ls /work | head -40' || fail_step setup "$first"
 mark "END   setup ok $(($(date +%s) - t0))s"
 
-# --- steps ---------------------------------------------------------------------------------------
-PAR_DONE=0
-for step in $RUN_STEPS; do
-  CURRENT=$step
-  if in_list "$PARALLEL_STEPS" "$step"; then
-    if [ "$PAR_DONE" = 0 ]; then
-      PAR_DONE=1
-      CURRENT=${PAR_RUN// /,}
-      # shellcheck disable=SC2086 # a step list
-      run_parallel $PAR_RUN
-    fi
-    continue
-  fi
-  if [ "$step" = test ] && [ "$TESTS_MODE" = none ]; then
-    mark "END   test skipped (no affected tests) 0s"
-    continue
-  fi
-  t0=$(date +%s)
-  if [ "$step" = test ] && [ "$TESTS_MODE" = affected ]; then
-    mark "START test: vitest related over $(count_lines "$TEST_FILES") files (tests=affected, command in the log)"
-    printf '[gate] %s\n' "$TEST_CMD" >>"$LOG"
-  else
-    mark "START $step: $(step_cmd "$step")"
-  fi
-  first=$(($(wc -l <"$LOG") + 1))
-  if bg in_container "$(step_cmd "$step")"; then
-    mark "END   $step ok $(($(date +%s) - t0))s"
-  else
-    rc=$?
-    mark "END   $step fail rc=$rc $(($(date +%s) - t0))s"
-    fail_step "$step" "$first"
-  fi
-done
+# --- steps: install; typecheck, lint, format at once; then test beside the build chain -------------
+# The two sides share no files or ports: vitest reads sources only (src/, tests/, apps/*/src through the aliases, never
+# dist/) and writes node_modules/.vite/vitest; the chain writes dist/, apps/playground/dist/ and mkdtemp dirs, and vite
+# build runs no dep optimizer; the smoke serves on port 0, the vitest browser server on 63315. They do share /dev/shm,
+# which every browser uses: the container gets 2g of it (setup).
+CURRENT=install
+t0=$(date +%s)
+mark "START install: $(step_cmd install)"
+first=$(($(wc -l <"$LOG") + 1))
+if bg in_container "$(step_cmd install)"; then
+  mark "END   install ok $(($(date +%s) - t0))s"
+else
+  rc=$?
+  mark "END   install fail rc=$rc $(($(date +%s) - t0))s"
+  fail_step install "$first"
+fi
+if [ -n "$PAR_RUN" ]; then
+  CURRENT=${PAR_RUN// /,}
+  # shellcheck disable=SC2086 # a step list
+  run_group $PAR_RUN
+fi
+LANES=
+if [ "$TEST_LANE" = 1 ]; then LANES="test"; fi
+if in_list "$RUN_STEPS" test && [ "$TESTS_MODE" = none ]; then mark "END   test skipped (no affected tests) 0s"; fi
+if [ -n "$CHAIN_RUN" ]; then LANES="$LANES chain"; fi
+LANES=${LANES# }
+if [ -n "$LANES" ]; then
+  CURRENT=
+  for l in $LANES; do CURRENT="$CURRENT $(lane_steps "$l")"; done
+  CURRENT=${CURRENT# }
+  CURRENT=${CURRENT// /,}
+  # shellcheck disable=SC2086 # a lane list
+  run_group $LANES
+fi
 
 if [ "$PARTIAL" = 1 ]; then
   emit_summary PASS "${RUN_STEPS// /,}" "partial=yes${REF:+ src=$REF}"
