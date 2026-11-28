@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { userEvent } from 'vitest/browser';
-import { MentionInput } from '@src/presentation/forms';
+import { MentionInput } from '@src/presentation/forms/mentionInput';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

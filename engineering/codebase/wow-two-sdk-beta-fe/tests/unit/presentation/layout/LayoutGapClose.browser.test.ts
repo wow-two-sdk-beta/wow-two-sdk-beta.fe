@@ -2,8 +2,9 @@ import { afterEach, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, ref } from 'vue';
 import { userEvent } from 'vitest/browser';
-import { TruncatedText } from '@src/presentation/display';
-import { StickyLayout, VirtualScrollArea } from '@src/presentation/layout';
+import { TruncatedText } from '@src/presentation/display/truncatedText';
+import { StickyLayout } from '@src/presentation/layout/stickyLayout';
+import { VirtualScrollArea } from '@src/presentation/layout/virtualScrollArea';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

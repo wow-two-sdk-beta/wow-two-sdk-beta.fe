@@ -1,20 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import type { VueWrapper } from '@vue/test-utils';
-import {
-  Avatar,
-  Badge,
-  Card,
-  CardBody,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Heading,
-  LabelText,
-  SectionHeading,
-  Text,
-} from '@src/presentation/display';
-import { Button } from '@src/presentation/actions';
+import { Avatar } from '@src/presentation/display/avatar';
+import { Badge } from '@src/presentation/display/badge';
+import { Card, CardBody, CardDescription, CardHeader, CardTitle } from '@src/presentation/display/card';
+import { Heading } from '@src/presentation/display/heading';
+import { LabelText } from '@src/presentation/display/labelText';
+import { SectionHeading } from '@src/presentation/display/sectionHeading';
+import { Text } from '@src/presentation/display/text';
+import { Button } from '@src/presentation/actions/button';
 import { expectRegionShapeParity, isForcedColors } from '../../../support/SkeletonParity';
 import '@src/index.css';
 

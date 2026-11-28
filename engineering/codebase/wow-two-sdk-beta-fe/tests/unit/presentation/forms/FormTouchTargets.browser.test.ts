@@ -5,38 +5,41 @@ import { page } from 'vitest/browser';
 import { reachOf } from '../../../support/TouchReach';
 import { Calendar } from 'lucide-vue-next';
 import { Tag } from '@src/presentation/display/tag';
+import { CheckboxField } from '@src/presentation/forms/checkboxField';
+import { CheckboxInput } from '@src/presentation/forms/checkboxInput';
+import { ChipSelect } from '@src/presentation/forms/chipSelect';
 import {
-  CheckboxField,
-  CheckboxInput,
-  ChipSelect,
   ComboboxPicker,
   ComboboxPickerContent,
   ComboboxPickerInput,
   ComboboxPickerItem,
+} from '@src/presentation/forms/comboboxPicker';
+import {
   MultiSelectPicker,
   MultiSelectPickerContent,
   MultiSelectPickerItem,
   MultiSelectPickerTrigger,
-  PasswordInput,
-  PhoneInput,
-  PinInput,
-  RadioField,
-  RadioGroup,
-  RadioInput,
-  SearchInput,
-  SegmentedPicker,
+} from '@src/presentation/forms/multiSelectPicker';
+import { PasswordInput } from '@src/presentation/forms/passwordInput';
+import { PhoneInput } from '@src/presentation/forms/phoneInput';
+import { PinInput } from '@src/presentation/forms/pinInput';
+import { RadioField } from '@src/presentation/forms/radioField';
+import { RadioGroup } from '@src/presentation/forms/radioGroup';
+import { RadioInput } from '@src/presentation/forms/radioInput';
+import { SearchInput } from '@src/presentation/forms/searchInput';
+import { SegmentedPicker } from '@src/presentation/forms/segmentedPicker';
+import {
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-  SwitchField,
-  SwitchInput,
-  TextAreaInput,
-  TextInput,
-  ToggleGroup,
-  ToggleGroupItem,
-} from '@src/presentation/forms';
+} from '@src/presentation/forms/selectPicker';
+import { SwitchField } from '@src/presentation/forms/switchField';
+import { SwitchInput } from '@src/presentation/forms/switchInput';
+import { TextAreaInput } from '@src/presentation/forms/textAreaInput';
+import { TextInput } from '@src/presentation/forms/textInput';
+import { ToggleGroup, ToggleGroupItem } from '@src/presentation/forms/toggleGroup';
 import { canEmulateCoarsePointer, useCoarsePointer, useFinePointer } from '../../../support/CoarsePointer';
 import '@src/index.css';
 

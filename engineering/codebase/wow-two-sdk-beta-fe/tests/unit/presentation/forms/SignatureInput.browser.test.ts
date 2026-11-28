@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { SignatureInput } from '@src/presentation/forms';
+import { SignatureInput } from '@src/presentation/forms/signatureInput';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

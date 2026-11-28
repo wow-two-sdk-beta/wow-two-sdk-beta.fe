@@ -13,7 +13,7 @@ import {
   CarouselSlide,
   CarouselSlides,
   CarouselViewport,
-} from '@src/presentation/display';
+} from '@src/presentation/display/carousel';
 import '@src/index.css';
 
 /*

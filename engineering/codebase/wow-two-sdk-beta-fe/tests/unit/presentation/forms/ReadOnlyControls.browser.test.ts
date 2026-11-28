@@ -3,19 +3,17 @@ import { userEvent } from 'vitest/browser';
 import { h, nextTick, type VNode } from 'vue';
 import { Bell, Star } from 'lucide-vue-next';
 import { memoryStorageBroker } from '@src/foundation/storage';
-import {
-  ColorPicker,
-  ColorSwatchPicker,
-  EmojiPickerPopover,
-  FilePicker,
-  FileUploadPicker,
-  FontPicker,
-  GradientPicker,
-  IconPicker,
-  KeyboardShortcutPicker,
-  RadioInput,
-  SignatureInput,
-} from '@src/presentation/forms';
+import { ColorPicker } from '@src/presentation/forms/colorPicker';
+import { ColorSwatchPicker } from '@src/presentation/forms/colorSwatchPicker';
+import { EmojiPickerPopover } from '@src/presentation/forms/emojiPicker';
+import { FilePicker } from '@src/presentation/forms/filePicker';
+import { FileUploadPicker } from '@src/presentation/forms/fileUploadPicker';
+import { FontPicker } from '@src/presentation/forms/fontPicker';
+import { GradientPicker } from '@src/presentation/forms/gradientPicker';
+import { IconPicker } from '@src/presentation/forms/iconPicker';
+import { KeyboardShortcutPicker } from '@src/presentation/forms/keyboardShortcutPicker';
+import { RadioInput } from '@src/presentation/forms/radioInput';
+import { SignatureInput } from '@src/presentation/forms/signatureInput';
 import {
   ariaViolations,
   bg,

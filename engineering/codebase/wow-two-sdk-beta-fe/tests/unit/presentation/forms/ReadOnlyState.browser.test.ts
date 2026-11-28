@@ -2,45 +2,49 @@ import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { Temporal } from 'temporal-polyfill';
 import { h, type Component, type VNode } from 'vue';
+import { CascaderPicker } from '@src/presentation/forms/cascaderPicker';
 import {
-  CascaderPicker,
   ComboboxPicker,
   ComboboxPickerContent,
   ComboboxPickerInput,
   ComboboxPickerItem,
-  CronInput,
-  DateInput,
-  DatePicker,
-  DateRangePicker,
-  DateTimeInput,
-  DurationInput,
-  EmailInput,
-  Field,
-  MaskedInput,
-  MonthPicker,
+} from '@src/presentation/forms/comboboxPicker';
+import { CronInput } from '@src/presentation/forms/cronInput';
+import { DateInput } from '@src/presentation/forms/dateInput';
+import { DatePicker } from '@src/presentation/forms/datePicker';
+import { DateRangePicker } from '@src/presentation/forms/dateRangePicker';
+import { DateTimeInput } from '@src/presentation/forms/dateTimeInput';
+import { DurationInput } from '@src/presentation/forms/durationInput';
+import { EmailInput } from '@src/presentation/forms/emailInput';
+import { Field } from '@src/presentation/forms/field';
+import { MaskedInput } from '@src/presentation/forms/maskedInput';
+import { MonthPicker } from '@src/presentation/forms/monthPicker';
+import {
   MultiSelectPicker,
   MultiSelectPickerContent,
   MultiSelectPickerItem,
   MultiSelectPickerTrigger,
-  NumberInput,
-  PasswordInput,
-  PhoneInput,
-  SearchInput,
+} from '@src/presentation/forms/multiSelectPicker';
+import { NumberInput } from '@src/presentation/forms/numberInput';
+import { PasswordInput } from '@src/presentation/forms/passwordInput';
+import { PhoneInput } from '@src/presentation/forms/phoneInput';
+import { SearchInput } from '@src/presentation/forms/searchInput';
+import {
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-  TagsInput,
-  TelInput,
-  TextAreaInput,
-  TextInput,
-  TimeInput,
-  TimePicker,
-  TreeSelectPicker,
-  UrlInput,
-  YearPicker,
-} from '@src/presentation/forms';
+} from '@src/presentation/forms/selectPicker';
+import { TagsInput } from '@src/presentation/forms/tagsInput';
+import { TelInput } from '@src/presentation/forms/telInput';
+import { TextAreaInput } from '@src/presentation/forms/textAreaInput';
+import { TextInput } from '@src/presentation/forms/textInput';
+import { TimeInput } from '@src/presentation/forms/timeInput';
+import { TimePicker } from '@src/presentation/forms/timePicker';
+import { TreeSelectPicker } from '@src/presentation/forms/treeSelectPicker';
+import { UrlInput } from '@src/presentation/forms/urlInput';
+import { YearPicker } from '@src/presentation/forms/yearPicker';
 import {
   ariaViolations,
   bg,

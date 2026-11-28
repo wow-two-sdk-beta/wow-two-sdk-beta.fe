@@ -3,9 +3,9 @@ import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
 import { expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { CodeEditor } from '@src/presentation/forms';
-import { Breadcrumb } from '@src/presentation/nav';
-import { Popover, PopoverContent, PopoverTrigger } from '@src/presentation/overlays';
+import { CodeEditor } from '@src/presentation/forms/codeEditor';
+import { Breadcrumb } from '@src/presentation/nav/breadcrumb';
+import { Popover, PopoverContent, PopoverTrigger } from '@src/presentation/overlays/popover';
 import '@src/index.css';
 
 it('lets Escape then Tab leave the code editor in a real browser', async () => {

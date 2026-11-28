@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { h, type Component } from 'vue';
 import { page } from 'vitest/browser';
-import { ToggleGroup, ToggleGroupVariant, type ToggleGroupOption } from '@src/presentation/forms';
+import { ToggleGroup, ToggleGroupVariant, type ToggleGroupOption } from '@src/presentation/forms/toggleGroup';
 import '@src/index.css';
 
 /* Mirrors Ocharo Events' `CalendarPage.vue` scope pills — 3 `pill` `multi` options narrower than their row. */

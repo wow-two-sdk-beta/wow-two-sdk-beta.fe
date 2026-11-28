@@ -2,16 +2,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { h, nextTick, type Component } from 'vue';
 import { page, userEvent } from 'vitest/browser';
-import {
-  DataTable,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-  type DataTableColumn,
-} from '@src/presentation/display';
+import { DataTable, type DataTableColumn } from '@src/presentation/display/dataTable';
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@src/presentation/display/table';
 import '@src/index.css';
 
 interface Invoice {

@@ -2,19 +2,21 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, nextTick, ref, type Component, type Ref } from 'vue';
 import { userEvent } from 'vitest/browser';
+import { ListboxPickerGroup } from '@src/presentation/forms/listboxPicker';
 import {
-  ListboxPickerGroup,
   MultiSelectPicker,
   MultiSelectPickerContent,
   MultiSelectPickerItem,
   MultiSelectPickerTrigger,
+} from '@src/presentation/forms/multiSelectPicker';
+import {
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
   type SelectPickerOption,
-} from '@src/presentation/forms';
+} from '@src/presentation/forms/selectPicker';
 import '@src/index.css';
 
 /*

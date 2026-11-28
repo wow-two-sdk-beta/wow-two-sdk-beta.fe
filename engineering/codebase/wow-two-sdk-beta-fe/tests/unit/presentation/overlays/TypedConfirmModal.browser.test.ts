@@ -2,8 +2,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, ref } from 'vue';
 import { userEvent } from 'vitest/browser';
-import { Button } from '@src/presentation/actions';
-import { TypedConfirmModal } from '@src/presentation/overlays';
+import { Button } from '@src/presentation/actions/button';
+import { TypedConfirmModal } from '@src/presentation/overlays/typedConfirmModal';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

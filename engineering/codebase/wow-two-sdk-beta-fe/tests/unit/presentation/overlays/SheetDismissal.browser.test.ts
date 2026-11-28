@@ -4,7 +4,8 @@ import { h, nextTick } from 'vue';
 import { cdp, page, server, userEvent } from 'vitest/browser';
 /* Brings the Playwright provider's typing of `cdp()` (its `send`) into the test's type graph. */
 import type {} from '@vitest/browser-playwright';
-import { BottomSheet, BottomSheetTitle, Drawer, DrawerContent, DrawerTitle } from '@src/presentation/overlays';
+import { BottomSheet, BottomSheetTitle } from '@src/presentation/overlays/bottomSheet';
+import { Drawer, DrawerContent, DrawerTitle } from '@src/presentation/overlays/drawer';
 import '@src/index.css';
 
 /*

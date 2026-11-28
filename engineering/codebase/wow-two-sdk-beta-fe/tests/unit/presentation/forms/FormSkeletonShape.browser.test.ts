@@ -1,22 +1,22 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { h, type Component } from 'vue';
 import type { VueWrapper } from '@vue/test-utils';
+import { CheckboxInput } from '@src/presentation/forms/checkboxInput';
+import { Field } from '@src/presentation/forms/field';
+import { RadioInput } from '@src/presentation/forms/radioInput';
 import {
-  CheckboxInput,
-  Field,
-  RadioInput,
   SelectPicker,
   SelectPickerContent,
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-  SwitchInput,
-  TextAreaInput,
-  TextInput,
-  ToggleGroup,
-  ToggleInput,
-} from '@src/presentation/forms';
-import { TabsGroup, TabsGroupList, TabsGroupTab } from '@src/presentation/display';
+} from '@src/presentation/forms/selectPicker';
+import { SwitchInput } from '@src/presentation/forms/switchInput';
+import { TextAreaInput } from '@src/presentation/forms/textAreaInput';
+import { TextInput } from '@src/presentation/forms/textInput';
+import { ToggleGroup } from '@src/presentation/forms/toggleGroup';
+import { ToggleInput } from '@src/presentation/forms/toggleInput';
+import { TabsGroup, TabsGroupList, TabsGroupTab } from '@src/presentation/display/tabsGroup';
 import { expectRegionShapeParity, isForcedColors } from '../../../support/SkeletonParity';
 import '@src/index.css';
 

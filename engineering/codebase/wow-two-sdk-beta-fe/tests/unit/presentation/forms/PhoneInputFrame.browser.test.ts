@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
-import { PhoneInput, TextInput } from '@src/presentation/forms';
+import { PhoneInput } from '@src/presentation/forms/phoneInput';
+import { TextInput } from '@src/presentation/forms/textInput';
 import { nativeTab } from '../../../BrowserKeyboard';
 import { mountHost, unmountAfterEach } from '../../../support/ReadOnlyHarness';
 

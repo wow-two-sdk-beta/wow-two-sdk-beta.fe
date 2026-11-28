@@ -2,6 +2,8 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { libSourceAliases } from './apps/lib-source-alias.mjs';
 import { CoarseLastSequencer } from './tests/support/CoarseLastSequencer';
@@ -15,6 +17,31 @@ const srcAlias = libSourceAliases(fileURLToPath(new URL('.', import.meta.url)), 
 
 /* The two suffixes the smoke layer routes on, excluded from every project that is not theirs. */
 const smokeSuffixes = ['**/*.ssr.test.ts', '**/*.dom.test.ts'];
+
+/*
+ * The forced-colors instance reruns only the browser files that assert forced-colours behaviour: those reading
+ * `(forced-colors: active)` themselves or through a support harness's `isForcedColors`, found by content so a new one
+ * joins on its own. Kept by path, the files a red release-fe run failed under forced-colors Chromium while plain
+ * Chromium passed them (TooltipLayer in 45581132548, MapLinks in 45592858155) or failed there too (CarouselSwipe in
+ * 45592858155), and TooltipFade, whose spec names a forced-colors run.
+ */
+const forcedColorsCaught = [
+  'tests/unit/presentation/overlays/TooltipLayer.browser.test.ts',
+  'tests/unit/presentation/overlays/TooltipFade.browser.test.ts',
+  'tests/unit/domain/maps/MapLinks.browser.test.ts',
+  'tests/unit/presentation/display/CarouselSwipe.browser.test.ts',
+];
+const packageRoot = fileURLToPath(new URL('.', import.meta.url));
+const forcedColorsFiles = [
+  ...new Set([
+    ...readdirSync(join(packageRoot, 'tests/unit'), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(browser|component)\.test\.ts$/.test(entry.name))
+      .map((entry) => join(entry.parentPath, entry.name))
+      .filter((file) => /forced-colors|isForcedColors/.test(readFileSync(file, 'utf8')))
+      .map((file) => relative(packageRoot, file)),
+    ...forcedColorsCaught,
+  ]),
+];
 
 /*
  * Four projects:
@@ -86,6 +113,8 @@ export default defineConfig({
           retry: process.env.CI ? 2 : 0,
           setupFiles: ['./tests/support/ParkRealPointer.ts'],
           include: ['tests/unit/**/*.component.test.ts', 'tests/unit/**/*.browser.test.ts'],
+          /* The files of a browser share one page and its module graph, so each file skips re-importing the source. */
+          isolate: false,
           browser: {
             enabled: true,
             headless: true,
@@ -97,13 +126,16 @@ export default defineConfig({
                * the windows take OS focus from each other; a test whose window just lost it keeps
                * `document.activeElement` but drops `:focus`, and Firefox skips a focused button's Enter activation
                * (keydown and keypress still arrive, no click follows). Chromium and WebKit hold focus per page.
+               * It stays isolated: vitest groups a non-isolated project by `sequence.groupOrder`, and a one-worker
+               * project cannot share the group of the others, nor take its own order as an instance.
                */
-              { browser: 'firefox', name: 'firefox', maxWorkers: 1 },
+              { browser: 'firefox', name: 'firefox', maxWorkers: 1, isolate: true },
               { browser: 'webkit', name: 'webkit' },
               {
                 browser: 'chromium',
                 name: 'chromium-forced-colors',
                 provider: playwright({ contextOptions: { forcedColors: 'active' } }),
+                include: forcedColorsFiles,
               },
             ],
           },

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
-import { FilterSummary } from '@src/presentation/forms';
+import { FilterSummary } from '@src/presentation/forms/filterSummary';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

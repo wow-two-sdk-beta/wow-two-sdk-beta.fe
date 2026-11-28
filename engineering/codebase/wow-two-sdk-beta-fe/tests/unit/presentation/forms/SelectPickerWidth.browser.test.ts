@@ -7,7 +7,7 @@ import {
   SelectPickerItem,
   SelectPickerTrigger,
   SelectPickerValue,
-} from '@src/presentation/forms';
+} from '@src/presentation/forms/selectPicker';
 import '@src/index.css';
 
 let wrapper: VueWrapper | null = null;

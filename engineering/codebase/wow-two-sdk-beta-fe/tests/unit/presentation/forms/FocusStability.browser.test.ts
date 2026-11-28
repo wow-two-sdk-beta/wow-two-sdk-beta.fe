@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { h, nextTick, type VNode } from 'vue';
-import { EmailInput, Field, LabeledField, PasswordInput, PhoneInput, TextInput } from '@src/presentation/forms';
+import { EmailInput } from '@src/presentation/forms/emailInput';
+import { Field } from '@src/presentation/forms/field';
+import { LabeledField } from '@src/presentation/forms/labeledField';
+import { PasswordInput } from '@src/presentation/forms/passwordInput';
+import { PhoneInput } from '@src/presentation/forms/phoneInput';
+import { TextInput } from '@src/presentation/forms/textInput';
 import { mountHost, unmountAfterEach } from '../../../support/ReadOnlyHarness';
 
 /*

@@ -1,7 +1,7 @@
 import { afterEach, expect } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, nextTick, type VNode } from 'vue';
-import { Field } from '@src/presentation/forms';
+import { Field } from '@src/presentation/forms/field';
 import { nativeTab } from '../BrowserKeyboard';
 import { ariaViolations } from './AriaValidity';
 import '@src/index.css';

@@ -1,24 +1,15 @@
 import { afterEach, describe, it } from 'vitest';
 import { h, type Component } from 'vue';
 import type { VueWrapper } from '@vue/test-utils';
-import {
-  Avatar,
-  Badge,
-  DataTable,
-  DescriptionGroup,
-  ListGroup,
-  ListGroupItem,
-  Sparkline,
-  StatCard,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-  type DataTableColumn,
-} from '@src/presentation/display';
-import { MeterBar } from '@src/presentation/feedback';
+import { Avatar } from '@src/presentation/display/avatar';
+import { Badge } from '@src/presentation/display/badge';
+import { DataTable, type DataTableColumn } from '@src/presentation/display/dataTable';
+import { DescriptionGroup } from '@src/presentation/display/descriptionGroup';
+import { ListGroup, ListGroupItem } from '@src/presentation/display/listGroup';
+import { Sparkline } from '@src/presentation/display/sparkline';
+import { StatCard } from '@src/presentation/display/statCard';
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '@src/presentation/display/table';
+import { MeterBar } from '@src/presentation/feedback/meterBar';
 import { expectRegionShapeParity } from '../../../support/SkeletonParity';
 import '@src/index.css';
 

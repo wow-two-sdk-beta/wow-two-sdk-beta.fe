@@ -3,7 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { h, nextTick, ref, type Ref } from 'vue';
 import { page, userEvent } from 'vitest/browser';
 import { Calendar, Gem, Hammer, Heart, Landmark, Mic, Star, Store } from 'lucide-vue-next';
-import { ChipSelect, type ChipSelectOption } from '@src/presentation/forms';
+import { ChipSelect, type ChipSelectOption } from '@src/presentation/forms/chipSelect';
 import { nativeTab } from '../../../BrowserKeyboard';
 import '@src/index.css';
 

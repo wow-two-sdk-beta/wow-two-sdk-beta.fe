@@ -3,8 +3,8 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { h } from 'vue';
 import '@src/index.css';
 import { Density } from '@src/foundation/styles';
-import { Button } from '@src/presentation/actions';
-import { TextInput } from '@src/presentation/forms';
+import { Button } from '@src/presentation/actions/button';
+import { TextInput } from '@src/presentation/forms/textInput';
 
 const wrappers: VueWrapper[] = [];
 afterEach(() => {
