@@ -150,6 +150,9 @@ own glass; a theme sets them through
 [THEMES.md § Glass strength](../../THEMES.md#glass-strength). The materials and their fallbacks live in
 `src/index.css` (`surface-glass`, `surface-glass-side`, `surface-glass-menu`).
 
+A helper a consumer may prefix with a variant (`phone:`, `dark:`, `hover:`) is an `@utility`, never a plain class:
+Tailwind drops the variant on a plain class silently (SCFD sticky tab row, `phone:surface-ambient`, 2026-11-30).
+
 ---
 
 ## Tailwind v4 mechanics (the short version)
