@@ -188,15 +188,15 @@ describe('PhoneInput', () => {
     const wrapper = mountPhone({ countries: ['UZ', 'KZ'] });
     const input = nationalField(wrapper);
     await typeKeys(input, '99663258234234sdfsdfsdf');
-    expect(input.value).toBe('99-663-25-82');
+    expect(input.value).toBe('99 663 25 82');
     expect(hidden(wrapper)).toBe('+998996632582');
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['+998996632582']);
   });
 
   it('shows the national number through the country mask while the value stays E.164', async () => {
     const wrapper = mountPhone({ defaultValue: '+998996632582' });
-    expect(nationalField(wrapper).value).toBe('99-663-25-82');
-    expect(nationalField(wrapper).placeholder).toBe('00-000-00-00');
+    expect(nationalField(wrapper).value).toBe('99 663 25 82');
+    expect(nationalField(wrapper).placeholder).toBe('00 000 00 00');
     expect(hidden(wrapper)).toBe('+998996632582');
     await pickCountry(wrapper, 'US');
     expect(nationalField(wrapper).placeholder).toBe('(000) 000-0000');
@@ -212,17 +212,17 @@ describe('PhoneInput', () => {
     const wrapper = mountPhone({ countries: ['UZ'] });
     const input = nationalField(wrapper);
     await typeKeys(input, '99663');
-    expect(input.value).toBe('99-663');
+    expect(input.value).toBe('99 663');
     expect(input.selectionStart).toBe(6);
 
     input.setSelectionRange(3, 3);
     await backspace(input);
-    expect(input.value).toBe('96-63');
+    expect(input.value).toBe('96 63');
     expect(input.selectionStart).toBe(1);
     expect(hidden(wrapper)).toBe('+9989663');
 
     await typeKeys(input, '9');
-    expect(input.value).toBe('99-663');
+    expect(input.value).toBe('99 663');
     expect(input.selectionStart).toBe(2);
   });
 
@@ -231,14 +231,14 @@ describe('PhoneInput', () => {
     const input = nationalField(wrapper);
     expect(await paste(input, ' +998 (99) 663-25-82')).toBe(false);
     expect(wrapper.get<HTMLSelectElement>('select').element.value).toBe('UZ');
-    expect(input.value).toBe('99-663-25-82');
+    expect(input.value).toBe('99 663 25 82');
     expect(hidden(wrapper)).toBe('+998996632582');
   });
 
   it('drops the dial code from the digits of a full number pasted without a plus', async () => {
     const wrapper = mountPhone({ countries: ['UZ'] });
     expect(await paste(nationalField(wrapper), '998 99 663 25 82')).toBe(false);
-    expect(nationalField(wrapper).value).toBe('99-663-25-82');
+    expect(nationalField(wrapper).value).toBe('99 663 25 82');
     expect(hidden(wrapper)).toBe('+998996632582');
   });
 
@@ -251,7 +251,7 @@ describe('PhoneInput', () => {
     input.setSelectionRange(11, 11);
     input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
     await nextTick();
-    expect(input.value).toBe('99-663');
+    expect(input.value).toBe('99 663');
     expect(hidden(wrapper)).toBe('+99899663');
   });
 
@@ -366,7 +366,7 @@ describe('PhoneInput', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
 
     await typeKeys(input, '258');
-    expect(input.value).toBe('23-423-42-58');
+    expect(input.value).toBe('23 423 42 58');
     expect(await form.handleSubmit()).toBe(true);
     expect(onSubmit).toHaveBeenCalledWith({ phone: '+998234234258' }, expect.anything());
   });

@@ -23,7 +23,7 @@ export interface PhoneInputProps extends /* @vue-ignore */ NativeInputAttributes
   /** The invalid surface override. Falls back to the surrounding form control's `isInvalid`. */
   readonly isInvalid?: boolean;
 
-  /** The national-number placeholder. Default the country's mask with zeros (`00-000-00-00`), none without a mask. */
+  /** The national-number placeholder. Default the country's mask with zeros (`00 000 00 00`), none without a mask. */
   readonly placeholder?: string;
 
   /** The hidden input name; the hidden input emits the full E.164 value. */

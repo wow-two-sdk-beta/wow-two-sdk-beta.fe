@@ -32,7 +32,7 @@ describe('PhoneFormats', () => {
       expect(PhoneCountries.some((c) => c.iso === iso)).toBe(true);
       expect(format.mask.split('').filter((slot) => slot === 'X')).toHaveLength(format.length);
     }
-    expect(PhoneFormats.UZ).toEqual({ mask: 'XX-XXX-XX-XX', length: 9 });
+    expect(PhoneFormats.UZ).toEqual({ mask: 'XX XXX XX XX', length: 9 });
   });
 });
 
@@ -40,8 +40,8 @@ describe('PhoneNumberExtensions', () => {
   it('shows a separator only once a digit follows it', () => {
     expect(PhoneNumberExtensions.formatNational('', uz)).toBe('');
     expect(PhoneNumberExtensions.formatNational('99', uz)).toBe('99');
-    expect(PhoneNumberExtensions.formatNational('996', uz)).toBe('99-6');
-    expect(PhoneNumberExtensions.formatNational('996632582', uz)).toBe('99-663-25-82');
+    expect(PhoneNumberExtensions.formatNational('996', uz)).toBe('99 6');
+    expect(PhoneNumberExtensions.formatNational('996632582', uz)).toBe('99 663 25 82');
     expect(PhoneNumberExtensions.formatNational('5', PhoneFormats.US!)).toBe('(5');
     expect(PhoneNumberExtensions.formatNational('5551234567', PhoneFormats.US!)).toBe('(555) 123-4567');
   });
@@ -56,36 +56,36 @@ describe('PhoneNumberExtensions', () => {
 
   it('keeps digits only and stops at the national length', () => {
     const edit = typeAtEnd('99663258234234sdfsdfsdf');
-    expect(edit).toEqual({ digits: '996632582', text: '99-663-25-82', caret: 12 });
+    expect(edit).toEqual({ digits: '996632582', text: '99 663 25 82', caret: 12 });
   });
 
   it('keeps the caret after the digit it followed when a digit lands before a separator', () => {
     const typed = typeAtEnd('99663');
-    expect(typed.text).toBe('99-663');
+    expect(typed.text).toBe('99 663');
     // The caret sits after "99"; typing "1" there re-flows the groups.
     const edit = PhoneNumberExtensions.editNational({
-      text: '991-663',
+      text: '991 663',
       caret: 3,
       previousDigits: typed.digits,
       inputType: 'insertText',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '991663', text: '99-166-3', caret: 4 });
+    expect(edit).toEqual({ digits: '991663', text: '99 166 3', caret: 4 });
   });
 
   it('drops a rejected character without moving the caret', () => {
     const edit = PhoneNumberExtensions.editNational({
-      text: '99a-663',
+      text: '99a 663',
       caret: 3,
       previousDigits: '99663',
       inputType: 'insertText',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '99663', text: '99-663', caret: 2 });
+    expect(edit).toEqual({ digits: '99663', text: '99 663', caret: 2 });
   });
 
   it('steps Backspace over a separator onto the digit before it', () => {
-    // "99-|663": the browser removed the "-".
+    // "99 |663": the browser removed the space.
     const edit = PhoneNumberExtensions.editNational({
       text: '99663',
       caret: 2,
@@ -93,11 +93,11 @@ describe('PhoneNumberExtensions', () => {
       inputType: 'deleteContentBackward',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '9663', text: '96-63', caret: 1 });
+    expect(edit).toEqual({ digits: '9663', text: '96 63', caret: 1 });
   });
 
   it('steps Delete over a separator onto the digit after it', () => {
-    // "99|-663": the browser removed the "-".
+    // "99| 663": the browser removed the space.
     const edit = PhoneNumberExtensions.editNational({
       text: '99663',
       caret: 2,
@@ -105,19 +105,19 @@ describe('PhoneNumberExtensions', () => {
       inputType: 'deleteContentForward',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '9963', text: '99-63', caret: 2 });
+    expect(edit).toEqual({ digits: '9963', text: '99 63', caret: 2 });
   });
 
   it('deletes an ordinary digit as it is', () => {
-    // "99-66|3": the browser removed the second "6".
+    // "99 66|3": the browser removed the second "6".
     const edit = PhoneNumberExtensions.editNational({
-      text: '99-63',
+      text: '99 63',
       caret: 4,
       previousDigits: '99663',
       inputType: 'deleteContentBackward',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '9963', text: '99-63', caret: 4 });
+    expect(edit).toEqual({ digits: '9963', text: '99 63', caret: 4 });
   });
 
   it('drops the tail of a paste past the national length', () => {
@@ -128,7 +128,7 @@ describe('PhoneNumberExtensions', () => {
       inputType: 'insertFromPaste',
       format: uz,
     });
-    expect(edit).toEqual({ digits: '996632582', text: '99-663-25-82', caret: 12 });
+    expect(edit).toEqual({ digits: '996632582', text: '99 663 25 82', caret: 12 });
   });
 
   it('reads the country of a value from its longest dial code, a pick winning a shared code', () => {

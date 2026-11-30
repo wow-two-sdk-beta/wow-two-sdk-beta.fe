@@ -20,9 +20,9 @@ Public import: `import { PhoneInput } from '@wow-two-beta/fe/presentation/forms'
   character.
 - The national field takes digits only. Every other typed or pasted character is dropped from the field itself, not
   only from the value, and digits stop at the country's national length: typing `99663258234234sdfsdfsdf` under
-  Uzbekistan leaves `99-663-25-82`.
+  Uzbekistan leaves `99 663 25 82`.
 - The field shows the national digits through the country's mask from `foundation/phone` `PhoneFormats`
-  (`XX-XXX-XX-XX` for Uzbekistan, `(XXX) XXX-XXXX` for the US). A separator appears only once a digit follows it. A
+  (`XX XXX XX XX` for Uzbekistan, `(XXX) XXX-XXXX` for the US). A separator appears only once a digit follows it. A
   country without a format shows three-digit groups and stops at the E.164 cap of 15 digits.
 - The caret stays after the digit it followed when a separator appears or moves. Backspace or Delete next to a
   separator removes the digit beyond it.
@@ -75,7 +75,7 @@ Under a coarse pointer (a finger) at one viewport size, against a fine one (a mo
 | `isDisabled`     | `boolean`               | no       | `undefined`     | The disabled state. Falls back to the surrounding form control's `isDisabled`.                                |
 | `isReadOnly`     | `boolean`               | no       | `undefined`     | The read-only state. Falls back to the surrounding form control's `isReadOnly`.                               |
 | `isInvalid`      | `boolean`               | no       | `undefined`     | The invalid surface override. Falls back to the surrounding form control's `isInvalid`.                       |
-| `placeholder`    | `string`                | no       | mask with zeros | The national-number placeholder. Default the country's mask with zeros (`00-000-00-00`), none without a mask. |
+| `placeholder`    | `string`                | no       | mask with zeros | The national-number placeholder. Default the country's mask with zeros (`00 000 00 00`), none without a mask. |
 | `name`           | `string`                | no       | —               | The hidden input name; the hidden input emits the full E.164 value.                                           |
 
 ## Emits
