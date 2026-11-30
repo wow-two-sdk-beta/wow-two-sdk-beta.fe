@@ -25,7 +25,7 @@ Foundation is internally ordered (informal — not ESLint-enforced, but respecte
 
 - **`utils`** — pure helpers (`cn`, ref/event composition, polymorphic types, `tv` wrapper).
 - **`hooks`** — pure React hooks (state, refs, observers). May use `utils`.
-- **`icons`** — `<Icon>` registry. May use `utils`.
+- **`icons`** — `<Icon>` and `Spinner`. May use `utils`. Every icon draws one stroke, `--icon-stroke` ([Icon.spec.md](../codebase/wow-two-sdk-beta-fe/src/foundation/icons/icon/Icon.spec.md#stroke)).
 - **`primitives`** — headless components (Slot, Portal, FocusScope, etc.). Behavior + a11y only, no visuals beyond layout. May use `utils` + `hooks`. **This is L2.**
 - **`themes`** — OKLCH theming engine + tokens (JS at `@wow-two-beta/ui/foundation/themes`; `themes.css` / `themes.json` stay top-level).
 - **`http`** — HTTP client helpers.

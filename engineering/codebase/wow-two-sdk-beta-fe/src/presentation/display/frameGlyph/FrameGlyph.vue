@@ -47,7 +47,7 @@ defineExpose({ el });
 </script>
 
 <template>
-  <svg ref="el" viewBox="0 0 24 24" :width="props.size" :height="props.size" aria-hidden="true">
+  <svg ref="el" viewBox="0 0 24 24" :width="props.size" :height="props.size" aria-hidden="true" data-icon>
     <rect
       v-if="!props.isDot"
       :x="2"
@@ -57,7 +57,6 @@ defineExpose({ el });
       :rx="props.frameRx"
       fill="none"
       stroke="currentColor"
-      :stroke-width="2.5"
     />
     <rect
       :x="pupilOffset"

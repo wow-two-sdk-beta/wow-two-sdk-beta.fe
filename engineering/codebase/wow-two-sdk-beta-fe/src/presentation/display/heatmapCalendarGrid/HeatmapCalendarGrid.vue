@@ -476,20 +476,22 @@ defineExpose({ el });
             viewBox="0 0 8 8"
             aria-hidden="true"
             data-mark="cross"
+            data-icon
             class="relative size-2"
             :class="day.markColour"
           >
-            <path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" stroke-linecap="round" />
           </svg>
           <svg
             v-else-if="day.mark === 'half'"
             viewBox="0 0 8 8"
             aria-hidden="true"
             data-mark="half"
+            data-icon
             class="relative size-2"
             :class="day.markColour"
           >
-            <circle cx="4" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="4" cy="4" r="3" fill="none" stroke="currentColor" />
             <path d="M4 1a3 3 0 0 1 0 6z" fill="currentColor" />
           </svg>
           <template v-if="day.key === todayKey">

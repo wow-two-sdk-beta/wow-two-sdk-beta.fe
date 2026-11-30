@@ -19,6 +19,8 @@ const ModelRoots = new Set(['open', 'modelValue', 'editing', 'sidebarOpen', 'acc
 
 /** Forwarded under the spelling of the element or library that receives them. */
 const Forwarded: Readonly<Record<string, ReadonlyArray<string>>> = {
+  // `absoluteStrokeWidth`: lucide's own prop name, forwarded to its svg component (SDK `is` prefix cannot apply).
+  'foundation/icons/icon/Icon.vue': ['absoluteStrokeWidth'],
   'presentation/display/audioPlayer/AudioPlayer.vue': ['autoPlay', 'loop'],
   'presentation/display/videoPlayer/VideoPlayer.vue': ['autoPlay', 'loop', 'muted'],
   'presentation/forms/fileUploadPicker/FileUploadPicker.vue': ['multiple'],

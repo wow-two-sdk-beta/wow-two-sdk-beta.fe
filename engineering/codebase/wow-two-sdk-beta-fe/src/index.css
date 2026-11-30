@@ -184,6 +184,10 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
 
+  /* The one icon stroke, in screen pixels at every icon size. `Icon`, every lucide svg and every `[data-icon]` glyph
+     draw with it (rule below, `@layer base`); tune it here or on any subtree, never per icon. */
+  --icon-stroke: 1.5px;
+
   /* Indeterminate progress animation — keyframes defined below */
   --animate-indeterminate: indeterminate 1.4s ease-in-out infinite;
 
@@ -309,6 +313,21 @@ body {
 @layer base {
   [data-focus-target]:focus {
     outline: none;
+  }
+}
+
+/* One icon stroke. A lucide svg and any hand-drawn glyph marked `data-icon` (`Icon` marks its own) draw `--icon-stroke`
+   as a stroke width in screen pixels: the width sits on the svg and `vector-effect: non-scaling-stroke` on its shapes
+   (it is not inherited), so the 24-unit viewBox no longer scales the line. A 12px and a 20px icon draw the same line,
+   and so does one a caller resizes by class. The width attribute lucide writes loses to this rule. */
+@layer base {
+  svg.lucide,
+  svg[data-icon] {
+    stroke-width: var(--icon-stroke);
+  }
+  svg.lucide *,
+  svg[data-icon] * {
+    vector-effect: non-scaling-stroke;
   }
 }
 

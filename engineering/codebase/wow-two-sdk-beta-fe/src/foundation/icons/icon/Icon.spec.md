@@ -8,6 +8,15 @@ An absent `aria-label` makes the icon decorative (`aria-hidden=true`). A supplie
 
 Existing verification: `tests/unit/foundation/icons/Icons.dom.test.ts` and `Icons.ssr.test.ts` render the public export with a real Lucide adapter. These are mount/render checks, not a full screen-reader behavior claim.
 
+## Stroke
+
+- Icons draw one stroke, `--icon-stroke` (default `1.5px`, declared in `src/index.css`), with absolute width: the same pixel line at 12, 16, 20 or 24 pixels, and at any size a class sets.
+- Never pass `stroke-width` to an icon. `IconProps` omits it and `Icon` drops a caller's, so one `--icon-stroke` set on `:root` or on a subtree retunes every icon in it.
+- Products render icons only through `Icon` (developer, 2026-11-30).
+- Mechanism: `Icon` hands the adapter lucide's `absoluteStrokeWidth` with a `1.5` fallback for a page without the stylesheet, and marks the svg `data-icon`. The base-layer rule on `svg.lucide` and `svg[data-icon]` sets `stroke-width: var(--icon-stroke)`, and `vector-effect: non-scaling-stroke` on the shapes keeps the 24-unit viewBox from scaling the line. A lucide component rendered without `Icon` takes the same rule; a hand-drawn glyph that is an icon sets `data-icon` on its svg and no width.
+- A chart line, ring, arc, dial or ink line is not an icon: it draws its own width and is listed with its reason in `tests/unit/foundation/icons/IconStroke.test.ts`, which also fails on any other file under `src/` that sets a stroke width.
+- Verification: `IconStroke.dom.test.ts` (one rendered width at 12, 16, 20 and 24 pixels) and `IconStroke.test.ts` (the token, the rule, the allowlist).
+
 ## Native attributes
 
 SVG attributes are part of the public component type and remain runtime fallthrough attributes.

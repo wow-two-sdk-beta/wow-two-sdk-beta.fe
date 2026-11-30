@@ -13,7 +13,19 @@ export interface IconAdapterProps extends SVGAttributes {
    * each import site. Narrow is the fix; a CSS-unit size belongs on `class`, not on this prop.
    */
   readonly size?: number;
+
+  /**
+   * Reads `strokeWidth` as screen pixels at any `size`. lucide's own prop, and camelCase because lucide declares no
+   * props to camelize a kebab one; `Icon` always sets it.
+   */
+  readonly absoluteStrokeWidth?: boolean;
 }
+
+/**
+ * The stroke width, in pixels, the markup carries for a page that has not loaded the stylesheet. The stylesheet's
+ * `--icon-stroke` (`src/index.css`) owns the value and wins over this attribute; both read 1.5.
+ */
+const IconStrokeFallback = 1.5;
 
 export type IconAdapter = Component<IconAdapterProps>;
 
@@ -23,13 +35,17 @@ type DerivedAttribute = typeof AriaAttribute.Hidden;
 /** @internal An attribute name this component derives or requires. */
 type NameAttribute = typeof AriaAttribute.Label;
 
+/** @internal The one attribute no caller sets: every icon draws `--icon-stroke`. */
+type StrokeAttribute = 'stroke-width';
+
 /**
  * Defines the accessible name for when the icon stands alone (decorative siblings should pass it via
  * parent). Sets `role="img"` and unhides from AT. Without it, the icon is `aria-hidden` and decorative.
  */
 type IconNameAttributes = Readonly<Partial<Record<NameAttribute, string>>>;
 
-type NativeIconAttributes = Omit<SVGAttributes, DerivedAttribute | NameAttribute> & IconNameAttributes;
+type NativeIconAttributes = Omit<SVGAttributes, DerivedAttribute | NameAttribute | StrokeAttribute> &
+  IconNameAttributes;
 
 export interface IconProps extends /* @vue-ignore */ NativeIconAttributes {
   /** The icon component — pass a `lucide-vue-next` icon, custom SVG component, or any matching shape. */
@@ -51,6 +67,8 @@ import { cn } from '../../styles/Cn';
  *
  * - Without `aria-label` → decorative, `aria-hidden`.
  * - With `aria-label` → semantic, `role="img"`.
+ * - Always one stroke: `absoluteStrokeWidth` makes lucide read the width as pixels, and `data-icon` hands the svg to
+ *   the stylesheet rule that draws `--icon-stroke` at any size. A caller never sets `stroke-width`.
  *
  * Every other SVG attribute falls through to the rendered icon, and — as with
  * the React original's trailing `{...rest}` — a caller-supplied attribute wins
@@ -65,7 +83,7 @@ const attrs = useAttrs();
 /** `aria-label` arrives as a fallthrough attr; its presence flips the icon from decorative to semantic. */
 const labelled = computed(() => attrs[AriaAttribute.Label] != null);
 const rest = computed(() => {
-  const { class: _class, ...others } = attrs;
+  const { class: _class, 'stroke-width': _kebabStroke, strokeWidth: _stroke, ...others } = attrs;
   return others;
 });
 </script>
@@ -78,6 +96,9 @@ const rest = computed(() => {
     :class="cn('shrink-0', attrs.class as ClassValue)"
     :aria-hidden="labelled ? undefined : true"
     :role="labelled ? 'img' : undefined"
+    :strokeWidth="IconStrokeFallback"
+    :absoluteStrokeWidth="true"
+    data-icon
     focusable="false"
   />
 </template>

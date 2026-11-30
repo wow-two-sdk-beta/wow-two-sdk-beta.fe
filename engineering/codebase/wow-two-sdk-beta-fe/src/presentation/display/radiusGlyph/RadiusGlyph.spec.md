@@ -18,7 +18,6 @@ Public import: `import { RadiusGlyph } from '@wow-two-beta/fe/presentation/displ
 | `extent` | `number` | yes | `0` | The filled inner disc's radius as a fraction of the outer track (`0..1`). |
 | `size` | `number` | no | `16` | The glyph's pixel size. |
 | `color` | `string` | no | `'currentColor'` | The stroke and fill color. |
-| `strokeWidth` | `number` | no | `1.5` | The outer track's stroke width. |
 | `trackOpacity` | `number` | no | `0.4` | The outer track's opacity. |
 
 ## Emits
