@@ -19,3 +19,4 @@ export {
   type MaskOptions,
 } from './Text';
 export { pluralize, ordinal, ordinalSuffix } from './Count';
+export { StringExtensions } from './StringExtensions';
