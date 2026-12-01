@@ -1,10 +1,21 @@
 # @wow-two-beta/fe migration
 
-*Last updated: 2026-11-27*
+*Last updated: 2026-12-01*
 
 Consumer-facing changes per published version, newest first. The package was `@wow-two-beta/ui-vue` through
 `0.0.17`; `@wow-two-beta/fe` continues the same `0.0.y` sequence. React is parked and has a different public API;
 importing the Vue package is not a symbol-for-symbol package swap.
+
+## Next release — balanced badge icons
+
+New in `foundation/formatters`: `StringExtensions.toLowerLabel` (trimmed, lowercased, `undefined` when blank).
+
+Breaks:
+
+| Was (`0.0.81`) | Now |
+|---|---|
+| A `Badge` with a leading icon took a tighter start padding (`ps-1` · `ps-1.5` · `ps-2`); a caller's `px-*` widened only the text side | Padding is symmetric per size and the icon pulls back 1.5 px to its glyph's ink; a caller's `px-*` widens both sides, so drop any `ps-*` workaround |
+| `badgeVariants({ hasLeading })` | The `hasLeading` axis is removed from `badgeVariants` and `BadgeVariants`; drop the option |
 
 ## `0.0.72` — load more
 

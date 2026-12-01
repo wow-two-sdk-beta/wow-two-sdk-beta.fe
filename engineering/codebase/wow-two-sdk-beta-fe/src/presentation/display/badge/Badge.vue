@@ -27,7 +27,13 @@ import { computed, useAttrs, useSlots, useTemplateRef } from 'vue';
 import { cn } from '../../../foundation/styles';
 import { renderableChildren } from '../../../foundation/primitives';
 import { useSkeletonState } from '../../feedback/skeletonState/SkeletonStateContext';
-import { badgeLeadingSize, badgeVariants, isTintedBadge, type BadgeVariants } from './Badge.variants';
+import {
+  badgeLeadingInset,
+  badgeLeadingSize,
+  badgeVariants,
+  isTintedBadge,
+  type BadgeVariants,
+} from './Badge.variants';
 
 /**
  * Renders a non-interactive pill marking a status or category — optionally with a leading icon and a quieter detail
@@ -78,7 +84,6 @@ const classes = computed(() =>
       size: props.size as BadgeVariants['size'],
       isOutlined: props.isOutlined,
       borderStyle: props.borderStyle,
-      hasLeading: hasLeading.value,
       isShrinkable: props.isShrinkable,
     }),
     (hasLeading.value || hasDetail.value) && 'whitespace-nowrap',
@@ -90,6 +95,7 @@ const classes = computed(() =>
 const leadingClasses = computed(() =>
   cn(
     'inline-flex shrink-0',
+    badgeLeadingInset,
     badgeLeadingSize[size.value],
     props.isSpinning && 'animate-spin [animation-duration:2s] motion-reduce:animate-none',
   ),

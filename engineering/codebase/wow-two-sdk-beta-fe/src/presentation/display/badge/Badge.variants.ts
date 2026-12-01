@@ -71,10 +71,6 @@ export const badgeVariants = tv({
       dashed: 'border-dashed',
       dotted: 'border-dotted',
     },
-    hasLeading: {
-      true: '',
-      false: '',
-    },
     /* The pill may shrink below its copy in a flex row; the label then cuts with an ellipsis. */
     isShrinkable: {
       true: 'min-w-0 shrink whitespace-nowrap',
@@ -91,20 +87,18 @@ export const badgeVariants = tv({
     { isOutlined: true, variant: 'info', class: 'border-info/40' },
     { isOutlined: true, variant: 'glass', class: 'border-white/20' },
     { isOutlined: true, variant: 'glassSuccess', class: 'border-success/50' },
-    /* A leading icon sits closer to the rounded start than text does. */
-    { hasLeading: true, size: 'sm', class: 'ps-1' },
-    { hasLeading: true, size: 'md', class: 'ps-1.5' },
-    { hasLeading: true, size: 'lg', class: 'ps-2' },
   ],
   defaultVariants: {
     variant: 'neutral',
     size: 'md',
     isOutlined: false,
     borderStyle: 'solid',
-    hasLeading: false,
     isShrinkable: false,
   },
 });
+
+/** Pulls the leading icon back by its glyph's side bearing, so its ink gap matches the label's end gap. */
+export const badgeLeadingInset = '-ms-[1.5px]';
 
 /** The leading icon's box per size step; an icon the caller sizes itself keeps its own size. */
 export const badgeLeadingSize = {

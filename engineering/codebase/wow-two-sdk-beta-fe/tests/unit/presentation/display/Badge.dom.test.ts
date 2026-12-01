@@ -60,14 +60,18 @@ describe('Badge status form', () => {
     expect(wrapper.classes()).not.toContain('animate-spin');
   });
 
-  it('tightens the start padding beside a leading icon at each size', () => {
+  it('keeps the same padding beside a leading icon and pulls the icon back by its side bearing at each size', () => {
     for (const [size, padding] of [
-      ['sm', 'ps-1'],
-      ['md', 'ps-1.5'],
-      ['lg', 'ps-2'],
+      ['sm', 'px-2'],
+      ['md', 'px-2.5'],
+      ['lg', 'px-3'],
     ] as const) {
-      const wrapper = mount(Badge, { props: { size }, slots: { default: 'x', leading: () => h('svg') } });
-      expect(wrapper.classes()).toContain(padding);
+      const plain = mount(Badge, { props: { size }, slots: { default: 'x' } });
+      const withIcon = mount(Badge, { props: { size }, slots: { default: 'x', leading: () => h('svg') } });
+      expect(plain.classes()).toContain(padding);
+      expect(withIcon.classes()).toContain(padding);
+      expect(withIcon.classes().filter((name) => name.startsWith('ps-'))).toEqual([]);
+      expect(withIcon.get('[data-badge-leading]').classes()).toContain('-ms-[1.5px]');
     }
   });
 });

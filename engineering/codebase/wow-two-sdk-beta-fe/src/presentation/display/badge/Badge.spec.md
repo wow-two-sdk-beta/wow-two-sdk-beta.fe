@@ -15,6 +15,10 @@ Public import: `import { Badge } from '@wow-two-beta/fe/presentation/display';`.
 - Skeleton mode keeps the pill's size, padding and radius and masks its fill and copy; the pill is `aria-hidden`.
 - A status pill pairs a leading icon with the label, so the state reads by shape as well as colour; the icon is
   decorative (`aria-hidden`) and the label carries the meaning.
+- The inline padding is the same on both sides at every size (`px-2` · `px-2.5` · `px-3`), with or without a leading
+  icon. The leading slot (`data-badge-leading`) pulls back 1.5 px (`-ms-[1.5px]`), the side bearing of a lucide glyph,
+  so the ink gap before the icon matches the gap after the label within 1 px. A caller's `px-*` class widens both
+  sides alike; a leading node with no side bearing sits 1.5 px closer to the edge.
 - `isOutlined` draws the border in the tint's colour, `borderStyle` dashes or dots any border the pill draws.
 - `surface` keeps the card fill and body text — style the leading icon to carry the state's colour; `quiet` mutes the
   text on a transparent fill.
@@ -87,4 +91,7 @@ Glass pills over imagery; the second shrinks in a row that never wraps:
 - Focused test references: [Badge.dom.test.ts](../../../../tests/unit/presentation/display/Badge.dom.test.ts) and
   [BadgeShrinkable.browser.test.ts](../../../../tests/unit/presentation/display/BadgeShrinkable.browser.test.ts), which
   puts a shrinkable badge in a 120 px row and reads the ellipsis and the full-width glyph in a real browser.
+- [BadgeLeadingBalance.browser.test.ts](../../../../tests/unit/presentation/display/BadgeLeadingBalance.browser.test.ts)
+  measures the ink gaps of icon pills per size, variant and icon, and with a caller's `px-2.5`: the icon side and the
+  text side differ by at most 1 px, and the icon-to-label gap stays below them.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
