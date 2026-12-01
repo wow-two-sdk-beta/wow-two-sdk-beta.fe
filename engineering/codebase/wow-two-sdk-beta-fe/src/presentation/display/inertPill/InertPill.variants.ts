@@ -20,9 +20,11 @@ export const InertPillVariant = {
   Surface: 'surface',
   /** Refers to a transparent fill with muted text — a state that asks for no attention. */
   Quiet: 'quiet',
-  /** Refers to a dark translucent wash with light text and a backdrop blur — a pill laid over imagery. */
+  /** Refers to a dark translucent wash, light text and border, and a backdrop blur — a pill laid over imagery. */
   Glass: 'glass',
-  /** Refers to a success-tinted translucent wash with light text and a backdrop blur — a positive pill over imagery. */
+  /** Refers to a light translucent wash, light text and border, no blur — a pill on an already blurred dark panel. */
+  Frost: 'frost',
+  /** Refers to a success-tinted translucent wash with light text, a border, a blur — a positive pill over imagery. */
   GlassSuccess: 'glassSuccess',
 } as const;
 
@@ -53,9 +55,11 @@ export const inertPillVariants = tv({
       outline: 'border border-border text-foreground',
       surface: 'bg-card text-foreground',
       quiet: 'bg-transparent text-muted-foreground',
-      /* A 60% black tint keeps small white labels readable even over a white image. */
-      glass: 'bg-black/60 text-white backdrop-blur-md',
-      glassSuccess: 'bg-success-900/60 text-success-50 backdrop-blur-md',
+      /* Over-media variants draw their border built in from the SDK's shade/tint steps; `isOutlined` adds nothing.
+         A 60% shade keeps small white labels readable even over a white image. */
+      glass: 'border border-tint-20 bg-shade-60 text-white backdrop-blur-md',
+      frost: 'border border-tint-40 bg-tint-20 text-white',
+      glassSuccess: 'border border-success/50 bg-success-900/60 text-success-50 backdrop-blur-md',
     },
     size: {
       sm: 'h-5 gap-1 px-2 text-xs',
@@ -85,8 +89,6 @@ export const inertPillVariants = tv({
     { isOutlined: true, variant: 'warning', class: 'border-warning/45' },
     { isOutlined: true, variant: 'danger', class: 'border-destructive/45' },
     { isOutlined: true, variant: 'info', class: 'border-info/40' },
-    { isOutlined: true, variant: 'glass', class: 'border-white/20' },
-    { isOutlined: true, variant: 'glassSuccess', class: 'border-success/50' },
   ],
   defaultVariants: {
     variant: 'neutral',
@@ -107,7 +109,7 @@ export const inertPillLeadingSize = {
   lg: '[&>svg]:size-4',
 } as const;
 
-/** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — glass included. */
+/** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — glass, frost too. */
 export function isTintedInertPill(variant: InertPillVariant): boolean {
   return variant !== 'neutral' && variant !== 'outline' && variant !== 'surface' && variant !== 'quiet';
 }

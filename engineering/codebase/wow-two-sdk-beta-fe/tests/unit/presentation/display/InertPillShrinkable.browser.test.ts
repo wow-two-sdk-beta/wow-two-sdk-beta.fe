@@ -119,15 +119,25 @@ describe.skipIf(isForcedColors)('glass pills over imagery', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('keeps the detail in the pill light text and draws a hairline only when outlined', () => {
+  it('keeps the detail in the pill light text and draws the hairline built in', () => {
     const row = mountRow(400, () => [
       h(InertPill, { variant: 'glass', detail: '3' }, () => 'posts'),
-      h(InertPill, { variant: 'glassSuccess', isOutlined: true, borderStyle: 'dashed' }, () => 'ok'),
+      h(InertPill, { variant: 'glassSuccess', borderStyle: 'dashed' }, () => 'ok'),
+      h(InertPill, { variant: 'frost', detail: '4K' }, () => 'HDR'),
     ]);
-    const [plain, outlined] = [...row.children] as HTMLElement[];
-    expect(part(row, '[data-detail]').classList.contains('text-muted-foreground')).toBe(false);
-    expect(getComputedStyle(plain!).borderTopWidth).toBe('0px');
-    expect(getComputedStyle(outlined!).borderTopWidth).toBe('1px');
-    expect(getComputedStyle(outlined!).borderTopStyle).toBe('dashed');
+    const [glass, success, frost] = [...row.children] as HTMLElement[];
+    for (const detail of row.querySelectorAll('[data-detail]')) {
+      expect(detail.classList.contains('text-muted-foreground')).toBe(false);
+    }
+    for (const pillElement of [glass!, success!, frost!]) {
+      expect(getComputedStyle(pillElement).borderTopWidth).toBe('1px');
+    }
+    expect(getComputedStyle(success!).borderTopStyle).toBe('dashed');
+    expect(getComputedStyle(glass!).borderTopColor).toBe('rgba(255, 255, 255, 0.2)');
+    expect(getComputedStyle(glass!).backgroundColor).toBe('rgba(0, 0, 0, 0.6)');
+    expect(getComputedStyle(frost!).borderTopColor).toBe('rgba(255, 255, 255, 0.4)');
+    expect(getComputedStyle(frost!).backgroundColor).toBe('rgba(255, 255, 255, 0.2)');
+    const frostStyle = getComputedStyle(frost!);
+    expect(frostStyle.backdropFilter || frostStyle.getPropertyValue('-webkit-backdrop-filter') || 'none').toBe('none');
   });
 });

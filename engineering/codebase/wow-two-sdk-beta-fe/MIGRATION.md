@@ -24,6 +24,10 @@ Breaks:
 | `data-chip-select*` attributes (`data-chip-select-chip`, `-chips`, `-more`, `-hint*`, …) | `data-pill-select*` (`data-pill-select-pill`, `-pills`, `-more`, `-hint*`, …) |
 | Locale keys `ChipSelect.anyLabel` · `ChipSelect.selectedLabel` · `ChipSelect.moreLabel` · `ChipSelect.hintCountLabel` | `PillSelect.anyLabel` · `PillSelect.selectedLabel` · `PillSelect.moreLabel` · `PillSelect.hintCountLabel`; a `LocaleProvider` override under the old keys stops applying |
 | The `hint` slot's `surface` value `'chip'` | `'pill'` |
+| `InertPill` `glass`: `bg-black/60 text-white backdrop-blur-md`, a border only with `isOutlined` (`border-white/20`) | `border border-tint-20 bg-shade-60 text-white backdrop-blur-md`, the border always drawn; drop `isOutlined` and any tint or border class on a glass pill |
+| `InertPill` `glassSuccess`: a border only with `isOutlined` | `border-success/50` always drawn; drop `isOutlined` |
+| An over-media pill built from `glass` plus a caller's white fill and border classes | `variant="frost"` (`InertPillVariant.Frost`): `border border-tint-40 bg-tint-20 text-white`, no blur, for a pill on an already blurred dark panel |
+| Arbitrary `bg-black/N` · `bg-white/N` tints over media | `@theme` steps `--color-shade-{20,40,60,80}` · `--color-tint-{20,40,60,80}` (`bg-shade-60`, `border-tint-20`, …) |
 
 ## `0.0.72` — load more
 

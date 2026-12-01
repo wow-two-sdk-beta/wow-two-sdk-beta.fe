@@ -61,6 +61,7 @@ const sizes = ['sm', 'md', 'lg'] as const;
 const variants = [
   { name: 'neutral', props: { variant: 'neutral' } },
   { name: 'glass outlined', props: { variant: 'glass', isOutlined: true } },
+  { name: 'frost', props: { variant: 'frost' } },
 ] as const;
 
 const cases = [

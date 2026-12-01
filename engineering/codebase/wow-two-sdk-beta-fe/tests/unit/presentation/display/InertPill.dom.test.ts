@@ -50,6 +50,23 @@ describe('InertPill status form', () => {
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['border', 'border-border', className]));
   });
 
+  it.each([
+    ['glass', ['border', 'border-tint-20', 'bg-shade-60', 'text-white', 'backdrop-blur-md']],
+    ['frost', ['border', 'border-tint-40', 'bg-tint-20', 'text-white']],
+    ['glassSuccess', ['border', 'border-success/50', 'bg-success-900/60', 'text-success-50', 'backdrop-blur-md']],
+  ] as const)('draws the %s over-media fill with its border built in', (variant, expected) => {
+    const plain = mount(InertPill, { props: { variant }, slots: { default: 'x' } });
+    const outlined = mount(InertPill, { props: { variant, isOutlined: true }, slots: { default: 'x' } });
+    expect(plain.classes()).toEqual(expect.arrayContaining([...expected]));
+    expect(outlined.classes().sort()).toEqual(plain.classes().sort());
+    if (variant === 'frost') expect(plain.classes().filter((name) => name.startsWith('backdrop-blur'))).toEqual([]);
+  });
+
+  it('keeps the light text on the detail of a frost pill', () => {
+    const wrapper = mount(InertPill, { props: { variant: 'frost', detail: '4K' }, slots: { default: 'HDR' } });
+    expect(wrapper.get('[data-detail]').classes()).not.toContain('text-muted-foreground');
+  });
+
   it('spins only the leading icon, and holds it still under reduced motion', () => {
     const wrapper = mount(InertPill, {
       props: { isSpinning: true },

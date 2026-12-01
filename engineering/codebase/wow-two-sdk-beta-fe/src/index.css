@@ -118,6 +118,16 @@
   --color-accent-900: #134e4a;
   --color-accent-950: #042f2e;
 
+  /* Fixed transparency steps for surfaces over media (photos, video): shade darkens, tint lightens. */
+  --color-shade-20: rgb(0 0 0 / 20%);
+  --color-shade-40: rgb(0 0 0 / 40%);
+  --color-shade-60: rgb(0 0 0 / 60%);
+  --color-shade-80: rgb(0 0 0 / 80%);
+  --color-tint-20: rgb(255 255 255 / 20%);
+  --color-tint-40: rgb(255 255 255 / 40%);
+  --color-tint-60: rgb(255 255 255 / 60%);
+  --color-tint-80: rgb(255 255 255 / 80%);
+
   /* ---------- semantic tokens (light mode defaults) ---------- */
 
   /* Surfaces */

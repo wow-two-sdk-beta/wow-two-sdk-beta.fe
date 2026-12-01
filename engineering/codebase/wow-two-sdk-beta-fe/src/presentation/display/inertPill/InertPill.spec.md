@@ -26,9 +26,13 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 - The detail (`data-detail`) follows the label in a normal weight with tabular figures — muted on neutral variants,
   the tint's colour on tinted ones.
 - `isSpinning` turns the leading icon slowly for a state still in progress and holds it still under reduced motion.
-- Glass pills over images use a dark tint under the pill. The neutral `glass` variant uses `bg-black/60`, white text
-  and `backdrop-blur-md` in both themes. `glassSuccess` uses a dark success tint with light text.
-  `isOutlined` adds a hairline in the variant's colour. The detail keeps the light text.
+- Over-media pills read the SDK's fixed transparency steps from `@theme`: `--color-shade-{20,40,60,80}` (black at
+  that percent) and `--color-tint-{20,40,60,80}` (white at that percent), as `bg-shade-60`, `border-tint-20` and so on.
+- `glass` is a pill laid over imagery: `border border-tint-20 bg-shade-60 text-white backdrop-blur-md` in both themes.
+- `frost` is a pill on an already blurred dark panel: `border border-tint-40 bg-tint-20 text-white`, no blur.
+- `glassSuccess` keeps a dark success tint with light text, its `border-success/50` border and the `md` blur.
+- `glass`, `frost` and `glassSuccess` draw their border built in; `isOutlined` on them changes nothing, and
+  `borderStyle` still dashes or dots it. The detail keeps the light text.
 - `isShrinkable` lets the pill shrink below its copy in a flex row (`min-w-0 shrink`): the label (`data-pill-label`)
   keeps one line and cuts with an ellipsis, and the leading icon stays at its full size. A row of pills that never
   wraps is `flex flex-nowrap` with the long pills shrinkable. Without it a plain pill keeps its content width.
@@ -38,9 +42,9 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `variant` | `InertPillVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `glass` · `glassSuccess`. |
+| `variant` | `InertPillVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `glass` · `frost` · `glassSuccess`. |
 | `size` | `Size` | no | — | The size step. |
-| `isOutlined` | `boolean` | no | `false` | Draws the border in the tint's colour. |
+| `isOutlined` | `boolean` | no | `false` | Draws the border in the tint's colour; `glass`, `frost` and `glassSuccess` always draw theirs. |
 | `borderStyle` | `InertPillBorderStyle` | no | `'solid'` | The border's line style: `solid` · `dashed` · `dotted`. |
 | `detail` | `string` | no | `undefined` | The quieter text after the label; the `detail` slot is the rich override. |
 | `isSpinning` | `boolean` | no | `false` | Turns the leading icon slowly; still under reduced motion. |
