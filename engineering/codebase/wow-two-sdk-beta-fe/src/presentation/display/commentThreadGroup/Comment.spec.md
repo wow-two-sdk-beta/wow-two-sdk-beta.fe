@@ -30,7 +30,7 @@ None declared.
 |---|---|---|
 | `avatar` | `avatar(): unknown;` | The avatar / author photo. |
 | `author` | `author(): unknown;` | The author-name override, when a plain string is not enough. |
-| `badge` | `badge(): unknown;` | The trailing chip for badges (e.g. "OP", "Author"). |
+| `badge` | `badge(): unknown;` | The trailing pill for badges (e.g. "OP", "Author"). |
 | `timestamp` | `timestamp(): unknown;` | The timestamp override, when a plain string is not enough. |
 | `default` | `default(): unknown;` | The body / content — the default slot. |
 | `actions` | `actions(): unknown;` | The footer actions (e.g. Reply / Vote / Report). |

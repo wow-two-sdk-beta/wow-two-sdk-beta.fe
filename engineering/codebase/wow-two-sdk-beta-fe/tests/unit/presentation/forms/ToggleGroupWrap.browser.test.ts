@@ -43,7 +43,7 @@ function mountGroup(width: number, props: Record<string, unknown>): HTMLElement 
 describe('ToggleGroup wrapping on a phone', () => {
   it('wraps pill items onto a second line instead of clipping them off the right edge', () => {
     // `itemVariant`/`itemTone` mirror `CalendarPage.vue`'s real pills — `ghost` (the default) draws
-    // no border or fill, so an unpressed chip has zero measurable width to clip or wrap. 150px is
+    // no border or fill, so an unpressed pill has zero measurable width to clip or wrap. 150px is
     // narrower than CalendarPage.vue's 390px container — these 3 labels' intrinsic width already
     // clears 390px without wrapping, so a tighter frame is what actually reproduces an overflow.
     const root = mountGroup(150, {

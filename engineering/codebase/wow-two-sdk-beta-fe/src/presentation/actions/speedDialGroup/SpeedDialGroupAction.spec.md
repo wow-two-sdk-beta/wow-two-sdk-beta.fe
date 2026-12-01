@@ -1,6 +1,6 @@
 # SpeedDialGroupAction
 
-Renders one icon button of an open speed dial, with an optional label chip beside it.
+Renders one icon button of an open speed dial, with an optional label pill beside it.
 
 Source: [SpeedDialGroupAction.vue](SpeedDialGroupAction.vue).
 
@@ -18,7 +18,7 @@ Inherited contracts: `extends /* @vue-ignore */ SpeedDialGroupActionAttributes`.
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `icon` | `VNodeChild` | no | `undefined` | The action's glyph. Prefer the `icon` named slot; the optional glyph prop is also supported. |
-| `tooltip` | `VNodeChild` | no | `undefined` | The label chip rendered beside the button. Prefer the `tooltip` named slot. |
+| `tooltip` | `VNodeChild` | no | `undefined` | The label pill rendered beside the button. Prefer the `tooltip` named slot. |
 | `type` | `ButtonType` | no | `ButtonType.Button` | The button type. Default `ButtonType.Button`. |
 
 ## Emits
@@ -33,7 +33,7 @@ Inherited contracts: `extends /* @vue-ignore */ SpeedDialGroupActionAttributes`.
 |---|---|---|
 | `icon` | `icon?(): unknown;` | The action's glyph. Preferred over the `icon` prop. |
 | `default` | `default?(): unknown;` | The glyph, in the plain-children shape a Vue caller reaches for. Same slot as `icon`. |
-| `tooltip` | `tooltip?(): unknown;` | The label chip beside the button. Preferred over the `tooltip` prop. |
+| `tooltip` | `tooltip?(): unknown;` | The label pill beside the button. Preferred over the `tooltip` prop. |
 
 ## Exposed handle
 

@@ -76,7 +76,7 @@ describe('MonthView multi-day bars', () => {
   it('draws one continuous element per row, so the title shows once per segment and is the button text', () => {
     const wrapper = mountMonth([event('Expo', '2026-09-09T10:00Z', '2026-09-24T10:00Z')]);
     expect(bars(wrapper).map((bar) => bar.text())).toEqual(['Expo', 'Expo', 'Expo']);
-    // Not a chip per day: the nine-day tail the old grid drew is gone.
+    // Not a pill per day: the nine-day tail the old grid drew is gone.
     expect(wrapper.findAll('button').filter((button) => button.text() === 'Expo')).toHaveLength(3);
   });
 
@@ -262,12 +262,12 @@ describe('MonthView multi-day bars', () => {
 });
 
 describe('MonthView single-day events beside bars', () => {
-  it('still draws a single-day event as a chip in its day, never as a bar', () => {
+  it('still draws a single-day event as a pill in its day, never as a bar', () => {
     const wrapper = mountMonth([event('Standup', '2026-09-16T09:00Z', '2026-09-16T09:30Z')]);
     expect(bars(wrapper)).toHaveLength(0);
-    const chips = dayColumn(wrapper, '2026-09-16').findAll('button');
-    expect(chips.map((chip) => chip.text())).toEqual(['Standup']);
-    expect(chips[0]!.attributes('aria-label')).toBe('Standup at 09:00 AM');
+    const pills = dayColumn(wrapper, '2026-09-16').findAll('button');
+    expect(pills.map((pill) => pill.text())).toEqual(['Standup']);
+    expect(pills[0]!.attributes('aria-label')).toBe('Standup at 09:00 AM');
   });
 
   it('treats an event that ends at the next midnight as a single day', () => {
@@ -277,19 +277,19 @@ describe('MonthView single-day events beside bars', () => {
     expect(dayColumn(wrapper, '2026-09-17').text()).not.toContain('Open day');
   });
 
-  it('draws a zero-duration event as a chip on its day', () => {
+  it('draws a zero-duration event as a pill on its day', () => {
     const wrapper = mountMonth([event('Deadline', '2026-09-16T12:00Z', '2026-09-16T12:00Z')]);
     expect(bars(wrapper)).toHaveLength(0);
     expect(dayColumn(wrapper, '2026-09-16').text()).toContain('Deadline');
   });
 
-  it('puts the chips under the bar lanes of the same row', () => {
+  it('puts the pills under the bar lanes of the same row', () => {
     const wrapper = mountMonth([
       event('A', '2026-09-14T09:00Z', '2026-09-17T12:00Z'),
       event('B', '2026-09-16T09:00Z', '2026-09-18T12:00Z'),
       event('Standup', '2026-09-16T09:00Z', '2026-09-16T09:30Z'),
     ]);
-    // Row grid: dates in row 1, lanes in rows 2 and 3, chips in row 4.
+    // Row grid: dates in row 1, lanes in rows 2 and 3, pills in row 4.
     expect(bars(wrapper).map((bar) => bar.attributes('style'))).toEqual([
       expect.stringContaining('grid-row: 2'),
       expect.stringContaining('grid-row: 3'),
@@ -299,7 +299,7 @@ describe('MonthView single-day events beside bars', () => {
     expect(dates[0]!.attributes('style')).toContain('grid-row: 1');
   });
 
-  it('keeps a week with no bars at one row of chips under the dates', () => {
+  it('keeps a week with no bars at one row of pills under the dates', () => {
     const wrapper = mountMonth([event('Standup', '2026-09-16T09:00Z', '2026-09-16T09:30Z')]);
     expect(dayColumn(wrapper, '2026-09-16').attributes('style')).toContain('grid-row: 2');
   });
@@ -325,7 +325,7 @@ describe('MonthView single-day events beside bars', () => {
       { focusDay: '2026-10-10' },
     );
     const day = dayColumn(wrapper, '2026-10-14');
-    expect(day.findAll('button').map((chip) => chip.text())).toEqual(['Talk', 'Concert']);
+    expect(day.findAll('button').map((pill) => pill.text())).toEqual(['Talk', 'Concert']);
     expect(day.text()).not.toContain('more');
     expect(wrapper.text()).not.toContain('more');
   });
@@ -333,7 +333,7 @@ describe('MonthView single-day events beside bars', () => {
 
 describe('MonthView overflow', () => {
   it('counts the single-day events that do not fit under the bars', () => {
-    // Two lanes leave two chip slots; the third event of the day overflows.
+    // Two lanes leave two pill slots; the third event of the day overflows.
     const wrapper = mountMonth([
       event('A', '2026-09-14T09:00Z', '2026-09-18T12:00Z'),
       event('B', '2026-09-14T09:00Z', '2026-09-18T12:00Z'),
@@ -342,14 +342,14 @@ describe('MonthView overflow', () => {
       event('S3', '2026-09-16T10:00Z', '2026-09-16T10:30Z'),
     ]);
     const day = dayColumn(wrapper, '2026-09-16');
-    expect(day.findAll('button:not([aria-haspopup="dialog"])').map((chip) => chip.text())).toEqual(['S1', 'S2']);
+    expect(day.findAll('button:not([aria-haspopup="dialog"])').map((pill) => pill.text())).toEqual(['S1', 'S2']);
     expect(day.text()).toContain('+1 more');
     // Other days of that row have room: the lanes are the same, but no extra events.
     expect(dayColumn(wrapper, '2026-09-15').text()).not.toContain('more');
   });
 
   it('counts the bars that need a lane past the limit, with the day own events', () => {
-    // Five overlapping events: four lanes fit, so the fifth bar and every chip fall into "+N more".
+    // Five overlapping events: four lanes fit, so the fifth bar and every pill fall into "+N more".
     const long = ['A', 'B', 'C', 'D', 'E'].map((id) => event(id, '2026-09-14T09:00Z', '2026-09-18T12:00Z'));
     const wrapper = mountMonth([...long, event('Standup', '2026-09-16T09:00Z', '2026-09-16T09:30Z')]);
     expect(
@@ -379,13 +379,13 @@ describe('MonthView overflow', () => {
     expect(dayColumn(wrapper, '2026-09-17').text()).not.toContain('more');
   });
 
-  it('keeps the old count for a week with no bars: four chips fit and the rest overflow', () => {
+  it('keeps the old count for a week with no bars: four pills fit and the rest overflow', () => {
     const singles = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'].map((id, index) =>
       event(id, `2026-09-16T0${index + 1}:00Z`, `2026-09-16T0${index + 1}:30Z`),
     );
     const wrapper = mountMonth(singles);
     const day = dayColumn(wrapper, '2026-09-16');
-    expect(day.findAll('button:not([aria-haspopup="dialog"])').map((chip) => chip.text())).toEqual([
+    expect(day.findAll('button:not([aria-haspopup="dialog"])').map((pill) => pill.text())).toEqual([
       'S1',
       'S2',
       'S3',

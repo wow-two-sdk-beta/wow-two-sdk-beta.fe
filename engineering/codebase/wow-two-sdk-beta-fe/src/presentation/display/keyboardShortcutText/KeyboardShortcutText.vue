@@ -14,7 +14,7 @@ import { cn } from '../../../foundation/styles';
 import KbdText from '../kbdText/KbdText.vue';
 
 /**
- * Renders a `keys` sequence as `KbdText` chips joined by connectors.
+ * Renders a `keys` sequence as `KbdText` pills joined by connectors.
  *
  * For example `<KeyboardShortcutText :keys="['⌘', 'K']" />` reads ⌘ + K.
  */

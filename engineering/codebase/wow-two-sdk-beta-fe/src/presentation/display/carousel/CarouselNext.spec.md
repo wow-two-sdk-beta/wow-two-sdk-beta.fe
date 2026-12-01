@@ -20,7 +20,7 @@ Public import: `import { CarouselNext } from '@wow-two-beta/fe/presentation/disp
 
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `variant` | `CarouselNavVariant` | no | `CarouselNavVariant.Surface` | The arrow's surface: `surface` (page chip with a hairline ring) or `glass` (a frosted dark chip with light text that reads over any photo; solid under reduced transparency). |
+| `variant` | `CarouselNavVariant` | no | `CarouselNavVariant.Surface` | The arrow's surface: `surface` (page pill with a hairline ring) or `glass` (a frosted dark pill with light text that reads over any photo; solid under reduced transparency). |
 
 ## Emits
 

@@ -32,7 +32,7 @@ import ToggleInput from '../toggleInput/ToggleInput.vue';
 
 /**
  * Renders one toggle button of a `ToggleGroup` — a label with an optional leading icon and a trailing count, for
- * facet and filter chips.
+ * facet and filter pills.
  */
 /* `inheritAttrs: false` so the attrs reach the inner `ToggleInput` by hand, `aria-label` aside: it is rebuilt below
    to carry the count. */

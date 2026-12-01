@@ -46,7 +46,7 @@ const kanbanColumns = computed(() => {
         <div class="wrow">
           <span class="wl wl-strong" :style="{ width: w(i, 40, 30) }" />
           <span class="wgrow" />
-          <span class="wchip" :class="i % 3 === 0 && 'wchip-on'" />
+          <span class="wpill" :class="i % 3 === 0 && 'wpill-on'" />
         </div>
         <span class="wl wl-soft" :style="{ width: w(i + 3, 50, 35) }" />
       </div>
@@ -60,7 +60,7 @@ const kanbanColumns = computed(() => {
         <span class="wdot" :class="i === 2 && 'wdot-accent'" />
         <span class="wl" :style="{ width: w(i, 45, 45) }" />
         <span class="wl wl-soft" :style="{ width: w(i + 2, 40, 45) }" />
-        <span class="wchip" :class="i % 4 === 1 && 'wchip-on'" />
+        <span class="wpill" :class="i % 4 === 1 && 'wpill-on'" />
         <span class="wl wl-soft" :style="{ width: w(i + 5, 35, 40) }" />
         <span class="wl" :style="{ width: w(i + 7, 30, 40) }" />
       </div>
@@ -114,7 +114,7 @@ const kanbanColumns = computed(() => {
           <span v-if="(c + i) % 3 === 0" class="wimg" style="height: calc(var(--u) * 3.2)" />
           <span class="wl" :style="{ width: w(c * 3 + i, 50, 40) }" />
           <div class="wrow">
-            <span class="wchip" :class="(c + i) % 2 === 0 && 'wchip-on'" />
+            <span class="wpill" :class="(c + i) % 2 === 0 && 'wpill-on'" />
             <span class="wgrow" />
             <span class="wdot wdot-round" />
           </div>
@@ -159,7 +159,7 @@ const kanbanColumns = computed(() => {
         <span class="wl" :style="{ width: w(i, 25, 20) }" />
         <span class="wgrow" />
         <span class="wl wl-soft" :style="{ width: w(i + 2, 10, 15) }" />
-        <span class="wchip" :class="i === 0 && 'wchip-on'" />
+        <span class="wpill" :class="i === 0 && 'wpill-on'" />
       </div>
     </div>
   </div>
@@ -232,7 +232,7 @@ const kanbanColumns = computed(() => {
           <span class="wl" :style="{ width: w(i, 30, 20) }" />
           <span class="wl wl-soft" :style="{ width: w(i + 3, 50, 20) }" />
         </div>
-        <span class="wchip" :class="i === 0 && 'wchip-on'" style="width: calc(var(--u) * 2.4)" />
+        <span class="wpill" :class="i === 0 && 'wpill-on'" style="width: calc(var(--u) * 2.4)" />
       </div>
     </div>
     <span class="wgrow" />
@@ -250,9 +250,9 @@ const kanbanColumns = computed(() => {
       <span class="wdot" />
       <span class="wdot" />
       <span class="wgrow" />
-      <span class="wchip" />
-      <span class="wchip wchip-on" />
-      <span class="wchip" />
+      <span class="wpill" />
+      <span class="wpill wpill-on" />
+      <span class="wpill" />
     </div>
     <div class="wcal">
       <div v-for="d in range(35)" :key="d">
@@ -307,8 +307,8 @@ const kanbanColumns = computed(() => {
       <div class="wcol wgrow" style="gap: calc(var(--u) * 0.4)">
         <span class="wl wl-strong" style="width: 34%; height: calc(var(--u) * 1)" />
         <div class="wrow">
-          <span class="wchip wchip-on" />
-          <span class="wchip" />
+          <span class="wpill wpill-on" />
+          <span class="wpill" />
         </div>
       </div>
       <span v-if="!isPhone" class="wbtn" />

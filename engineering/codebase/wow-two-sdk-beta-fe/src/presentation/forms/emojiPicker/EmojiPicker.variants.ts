@@ -51,9 +51,9 @@ export const CategoryNavVariant = {
 
 export type CategoryNavVariant = (typeof CategoryNavVariant)[keyof typeof CategoryNavVariant];
 
-/** Defines how each emoji tile is framed — a rounded-rect chip or a circle. */
+/** Defines how each emoji tile is framed — a rounded-rect pill or a circle. */
 export const EmojiTileShape = {
-  /** Refers to a rounded-rect chip frame. */
+  /** Refers to a rounded-rect pill frame. */
   Rounded: 'rounded',
   /** Refers to a circular frame. */
   Circle: 'circle',

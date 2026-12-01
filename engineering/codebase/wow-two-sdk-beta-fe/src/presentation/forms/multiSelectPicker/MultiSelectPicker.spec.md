@@ -13,7 +13,7 @@ Public import: `import { MultiSelectPicker } from '@wow-two-beta/fe/presentation
 
 - The committed state uses the shared controlled-state helper: supplied controlled state is read from props; user changes report intent. The default seeds uncontrolled state. External prop updates do not themselves emit user changes.
 - Automatic attribute inheritance is disabled; the source explicitly forwards and merges supported fallthrough attributes.
-- A closed trigger's chips show each row's label on first client render, including rows loaded late and values changed from outside; the raw value shows only when no row or `getOptionLabel` labels it.
+- A closed trigger's pills show each row's label on first client render, including rows loaded late and values changed from outside; the raw value shows only when no row or `getOptionLabel` labels it.
 
 ## Props
 
@@ -27,7 +27,7 @@ Public import: `import { MultiSelectPicker } from '@wow-two-beta/fe/presentation
 | `defaultOpen`    | `boolean`                                     | no       | `false`     | The initial open state of the dropdown when uncontrolled.                                                                                                                                                                                                                                      |
 | `open`           | `boolean`                                     | no       | `undefined` | The dropdown open state, controlled. The `v-model:open` binding target.                                                                                                                                                                                                                        |
 | `placement`      | `Placement`                                   | no       | `'bottom'`  | The floating placement of the dropdown.                                                                                                                                                                                                                                                        |
-| `getOptionLabel` | `(value: string) => string \| number \| null` | no       | —           | Resolves a chip label for a value no row carries, and for the server render — `null` when unknown. A closed panel mounts its `MultiSelectPickerItem` rows off-document, so rows already label a preselected value before the first open. The mirror of `SelectPicker`'s prop of the same name. |
+| `getOptionLabel` | `(value: string) => string \| number \| null` | no       | —           | Resolves a pill label for a value no row carries, and for the server render — `null` when unknown. A closed panel mounts its `MultiSelectPickerItem` rows off-document, so rows already label a preselected value before the first open. The mirror of `SelectPicker`'s prop of the same name. |
 
 ## Emits
 

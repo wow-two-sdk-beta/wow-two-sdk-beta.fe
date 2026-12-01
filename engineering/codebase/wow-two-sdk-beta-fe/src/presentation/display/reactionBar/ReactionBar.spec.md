@@ -1,6 +1,6 @@
 # ReactionBar
 
-Renders a row of reaction chips with an optional trailing add-reaction button.
+Renders a row of reaction pills with an optional trailing add-reaction button.
 
 Source: [ReactionBar.vue](ReactionBar.vue).
 
@@ -18,20 +18,20 @@ Public import: `import { ReactionBar } from '@wow-two-beta/fe/presentation/displ
 | `reactions` | `ReadonlyArray<Reaction>` | yes | `() => []` | Declared by the source contract. |
 | `hasAddButton` | `boolean` | no | `true` | The trailing "add reaction" button's visibility. Default true. |
 | `isCompact` | `boolean` | no | `undefined` | The compact mode — emoji only, no counts. |
-| `hasEmpty` | `boolean` | no | `false` | The empty-chip visibility — renders chips with `count === 0`. Default false. |
+| `hasEmpty` | `boolean` | no | `false` | The empty-pill visibility — renders pills with `count === 0`. Default false. |
 
 ## Emits
 
 | Event | Signature | Meaning |
 |---|---|---|
-| `react` | `react: [key: string];` | Fires when the reader toggles a reaction chip, with that chip's key. |
+| `react` | `react: [key: string];` | Fires when the reader toggles a reaction pill, with that pill's key. |
 | `add` | `add: [];` | Fires when the trailing "add" button is activated (opens a picker). |
 
 ## Slots
 
 | Slot | Signature | Meaning |
 |---|---|---|
-| `emoji` | `emoji(props: { reaction: Reaction; index: number }): unknown;` | The chip glyph override, per reaction. |
+| `emoji` | `emoji(props: { reaction: Reaction; index: number }): unknown;` | The pill glyph override, per reaction. |
 
 ## Exposed handle
 

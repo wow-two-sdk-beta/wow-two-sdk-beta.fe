@@ -93,5 +93,5 @@ export * from './mentionInput';
 export * from './typedConfirmField';
 export * from './rowsField';
 export * from './countryPicker';
-export * from './chipSelect';
+export * from './pillSelect';
 export * from './filterSummary';

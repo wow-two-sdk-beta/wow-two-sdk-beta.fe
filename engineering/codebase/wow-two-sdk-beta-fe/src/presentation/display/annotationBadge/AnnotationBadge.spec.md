@@ -1,6 +1,6 @@
 # AnnotationBadge
 
-Renders a focusable annotation marker around content, or a bare numbered chip with `isPinOnly`.
+Renders a focusable annotation marker around content, or a bare numbered pill with `isPinOnly`.
 
 Source: [AnnotationBadge.vue](AnnotationBadge.vue).
 

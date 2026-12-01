@@ -2,7 +2,7 @@ import { computed, inject, type ComputedRef } from 'vue';
 import { DeviceClass, DeviceClassKey, TailwindBreakpoints, useMediaQuery } from '../../../foundation/device';
 
 /**
- * Whether the calendar serves its phone layout — dots instead of chips, a day list instead of a time grid.
+ * Whether the calendar serves its phone layout — dots instead of pills, a day list instead of a time grid.
  *
  * Follows the device class an app root provided with `provideDeviceTargets`: the phone layout when the effective class
  * is phone, whatever the viewport — a landscape phone, or a product that declares no tablet, is served the phone class

@@ -1,6 +1,6 @@
 # KeyboardShortcutText
 
-Renders a `keys` sequence as `KbdText` chips joined by connectors.
+Renders a `keys` sequence as `KbdText` pills joined by connectors.
 
 Source: [KeyboardShortcutText.vue](KeyboardShortcutText.vue).
 

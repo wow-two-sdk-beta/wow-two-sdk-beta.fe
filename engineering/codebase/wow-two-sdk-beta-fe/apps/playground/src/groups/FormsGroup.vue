@@ -263,9 +263,9 @@ const comboQuery = ref('');
 const plan = ref('pro');
 const masked = ref('');
 
-/* ChipSelect demo: eight kinds, the first two with a hint and the last holding nothing, and a single city select. */
-const chipKinds = ref<string[]>(['conference', 'workshop', 'fair', 'festival', 'concert']);
-const chipKindOptions = [
+/* PillSelect demo: eight kinds, the first two with a hint and the last holding nothing, and a single city select. */
+const pillKinds = ref<string[]>(['conference', 'workshop', 'fair', 'festival', 'concert']);
+const pillKindOptions = [
   'Conference',
   'Exhibition',
   'Workshop',
@@ -281,15 +281,15 @@ const chipKindOptions = [
   icon: [Building2, Landmark, Castle, MapPin, Mountain, Star, Castle, Landmark][index],
   hint: index < 2 ? { description: `About ${label.toLowerCase()} events.` } : undefined,
 }));
-const chipCity = ref<string | null>(null);
-const chipCityOptions = [
+const pillCity = ref<string | null>(null);
+const pillCityOptions = [
   { value: 'tashkent', label: 'Tashkent', count: 4 },
   { value: 'samarkand', label: 'Samarkand', count: 0 },
   { value: 'bukhara', label: 'Bukhara', count: 2 },
 ];
 
 /* ToggleGroup items with counts and icons, and CountryPicker. */
-const stageChip = ref<string | null>('open');
+const stagePill = ref<string | null>('open');
 const country = ref<string | null>('UZ');
 
 /* useAdaptiveList demo: a fake cursor-paged source, loaded as the sentinel nears the bottom of the scroller. */
@@ -813,7 +813,7 @@ const stamp = ref<Temporal.PlainDateTime | null>(
         </div>
       </Demo>
 
-      <!-- `label` is not optional decoration: the chip registry cannot capture a slot, so a
+      <!-- `label` is not optional decoration: the pill registry cannot capture a slot, so a
            row with only slot content registers under its raw `value` and the trigger shows
            "a" instead of "Alpha". The slot still renders the row. -->
       <Demo name="MultiSelectPicker" note="selected values render as tags in the trigger">
@@ -837,7 +837,7 @@ const stamp = ref<Temporal.PlainDateTime | null>(
             </MultiSelectPickerItem>
           </MultiSelectPickerContent>
         </MultiSelectPicker>
-        <p class="mt-2 mb-1 text-xs text-subtle-foreground">uncapped — every chip, trigger wraps:</p>
+        <p class="mt-2 mb-1 text-xs text-subtle-foreground">uncapped — every pill, trigger wraps:</p>
         <MultiSelectPicker v-model="multiMany" :get-option-label="greekLabel">
           <MultiSelectPickerTrigger />
           <MultiSelectPickerContent>
@@ -1007,25 +1007,25 @@ const stamp = ref<Temporal.PlainDateTime | null>(
 
     <h3 class="border-t border-border pt-4 font-mono text-xs uppercase text-subtle-foreground">auto-mounted tail</h3>
     <Demo
-      name="ChipSelect"
-      note="one field: chosen options as icon chips, +N when they overflow · panel with icon, label, count and a check · empty options grey out but stay selectable · hover or arrow to an option for its hint · single picks and closes with an Any row"
+      name="PillSelect"
+      note="one field: chosen options as icon pills, +N when they overflow · panel with icon, label, count and a check · empty options grey out but stay selectable · hover or arrow to an option for its hint · single picks and closes with an Any row"
     >
       <div class="flex flex-wrap items-start gap-3">
-        <forms.ChipSelect
-          v-model="chipKinds"
-          :options="chipKindOptions"
+        <forms.PillSelect
+          v-model="pillKinds"
+          :options="pillKindOptions"
           is-multiple
           label="Kind"
           :hint-open-delay="400"
           :hint-fade-duration="150"
         />
-        <forms.ChipSelect v-model="chipCity" :options="chipCityOptions" label="City" placeholder="Any city" />
-        <p class="w-full text-xs text-subtle-foreground">kinds = {{ chipKinds }} · city = {{ chipCity }}</p>
+        <forms.PillSelect v-model="pillCity" :options="pillCityOptions" label="City" placeholder="Any city" />
+        <p class="w-full text-xs text-subtle-foreground">kinds = {{ pillKinds }} · city = {{ pillCity }}</p>
       </div>
     </Demo>
     <Demo name="ToggleGroup items" note="count after the label (tabular, in the accessible name) and an icon">
       <forms.ToggleGroup
-        v-model="stageChip"
+        v-model="stagePill"
         variant="pill"
         item-variant="solid"
         item-tone="neutral"
@@ -1085,7 +1085,7 @@ const stamp = ref<Temporal.PlainDateTime | null>(
         'SortableGroupItem',
         'SortableGroupHandle',
         'SortableGroupMoveButton',
-        'ChipSelect',
+        'PillSelect',
         'CountryPicker',
         'ToggleGroupItem',
       ]"

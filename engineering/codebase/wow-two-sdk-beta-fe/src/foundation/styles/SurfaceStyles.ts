@@ -46,7 +46,7 @@ export const surfaceVariants = tv({
   base: 'outline-hidden transition-colors',
   variants: {
     variant: {
-      /* Opaque fill, no border, light shadow — tooltips, chips, inline pills. */
+      /* Opaque fill, no border, light shadow — tooltips and inline pills. */
       solid: 'shadow-sm',
       /* Muted/tinted fill, no border, light shadow — chat bubbles, inline groups. */
       soft: 'shadow-sm',

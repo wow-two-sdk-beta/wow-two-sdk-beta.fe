@@ -7,7 +7,7 @@ import { Calendar } from 'lucide-vue-next';
 import { Tag } from '@src/presentation/display/tag';
 import { CheckboxField } from '@src/presentation/forms/checkboxField';
 import { CheckboxInput } from '@src/presentation/forms/checkboxInput';
-import { ChipSelect } from '@src/presentation/forms/chipSelect';
+import { PillSelect } from '@src/presentation/forms/pillSelect';
 import {
   ComboboxPicker,
   ComboboxPickerContent,
@@ -187,9 +187,9 @@ const Cases: ReadonlyArray<TapCase> = [
     fineHeight: 40,
   },
   {
-    name: 'ChipSelect trigger',
+    name: 'PillSelect trigger',
     render: () =>
-      h(ChipSelect, {
+      h(PillSelect, {
         label: 'Kind',
         options: [
           { value: 'a', label: 'Conference', icon: Calendar },

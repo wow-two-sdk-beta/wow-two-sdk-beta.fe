@@ -14,7 +14,7 @@ export const Screens: ReadonlyArray<Screen> = [
     name: 'Fleet dashboard',
     archetype: 'dashboard',
     summary: 'A sidebar shell with a KPI row, trend tiles and the records behind the numbers.',
-    components: ['SidebarMenu', 'StatCard', 'Sparkline', 'ToggleGroup', 'DataTable', 'Badge', 'Alert'],
+    components: ['SidebarMenu', 'StatCard', 'Sparkline', 'ToggleGroup', 'DataTable', 'InertPill', 'Alert'],
   },
   {
     id: 'board',
@@ -49,7 +49,7 @@ export const Screens: ReadonlyArray<Screen> = [
     name: 'Listings console',
     archetype: 'data-console',
     summary: 'Search and status filters over a dense table, a bulk bar for picked rows, and pages.',
-    components: ['SearchInput', 'ToggleGroup', 'DataTable', 'Badge', 'Button', 'Pagination'],
+    components: ['SearchInput', 'ToggleGroup', 'DataTable', 'InertPill', 'Button', 'Pagination'],
   },
   {
     id: 'docs',

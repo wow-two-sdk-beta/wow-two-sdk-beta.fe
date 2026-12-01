@@ -6,7 +6,7 @@ export * from './codeText';
 export * from './kbdText';
 export * from './imagePreview';
 export * from './avatar';
-export * from './badge';
+export * from './inertPill';
 export * from './tag';
 export * from './markText';
 export * from './quoteText';

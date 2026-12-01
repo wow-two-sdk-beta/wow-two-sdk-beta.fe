@@ -7,7 +7,7 @@ export interface MultiSelectPickerItemProps {
   readonly isDisabled?: boolean;
 
   /**
-   * The chip text registered for the trigger. Defaults to `value`.
+   * The pill text registered for the trigger. Defaults to `value`.
    *
    * React registered the row's `children` (a `ReactNode`); a slot cannot be captured into
    * the label registry, so the scalar lives here and the default slot renders the row.
@@ -22,7 +22,7 @@ import { ListboxPickerItem } from '../listboxPicker';
 import { useOptionCollection } from '../OptionCollection';
 import { multiSelectSearchKey, useMultiSelectContext } from './MultiSelectPickerContext';
 
-/** Renders one togglable row of the panel, and registers the chip text the trigger shows for it. */
+/** Renders one togglable row of the panel, and registers the pill text the trigger shows for it. */
 defineOptions({ name: 'MultiSelectPickerItem', inheritAttrs: false });
 
 /** The row content — React's required `children`. */

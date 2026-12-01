@@ -3,7 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, nextTick, ref, type Ref } from 'vue';
 import { Heart, Star } from 'lucide-vue-next';
 import { LocaleProvider } from '@src/foundation/i18n';
-import { ChipSelect, type ChipSelectOption } from '@src/presentation/forms';
+import { PillSelect, type PillSelectOption } from '@src/presentation/forms';
 
 type Value = string | ReadonlyArray<string> | null;
 
@@ -26,7 +26,7 @@ async function settle(): Promise<void> {
 }
 
 /** Icons, an empty option, an option with no icon, one with no count, and one with a hint. */
-const formatOptions = (): ChipSelectOption[] => [
+const formatOptions = (): PillSelectOption[] => [
   {
     value: 'conference',
     label: 'Conference',
@@ -40,7 +40,7 @@ const formatOptions = (): ChipSelectOption[] => [
   { value: 'online', label: 'Online', icon: Heart },
 ];
 
-const stageOptions = (): ChipSelectOption[] => [
+const stageOptions = (): PillSelectOption[] => [
   { value: 'open', label: 'Open', count: 5, icon: Star },
   { value: 'closed', label: 'Closed', count: 0 },
 ];
@@ -56,7 +56,7 @@ function mountSelect(initial: Value = [], props: Readonly<Record<string, unknown
   const wrapper = mount(
     defineComponent({
       setup: () => () =>
-        h(ChipSelect, {
+        h(PillSelect, {
           options: formatOptions(),
           isMultiple: true,
           label: 'Format',
@@ -77,23 +77,23 @@ function mountSingle(initial: Value = null, props: Readonly<Record<string, unkno
 }
 
 function fieldOf(wrapper: VueWrapper): HTMLElement {
-  return wrapper.get<HTMLElement>('[data-chip-select]').element;
+  return wrapper.get<HTMLElement>('[data-pill-select]').element;
 }
 
-/** The chips a field shows, `+N` included — never the off-screen row that measures them. */
-function chipsOf(field: HTMLElement): HTMLElement[] {
+/** The pills a field shows, `+N` included — never the off-screen row that measures them. */
+function pillsOf(field: HTMLElement): HTMLElement[] {
   return [
     ...field.querySelectorAll<HTMLElement>(
-      '[data-chip-select-chips] > [data-chip-select-chip], [data-chip-select-chips] > [data-chip-select-more]',
+      '[data-pill-select-pills] > [data-pill-select-pill], [data-pill-select-pills] > [data-pill-select-more]',
     ),
   ];
 }
 
-function chipNames(field: HTMLElement): Array<string | null> {
-  return chipsOf(field).map((chip) =>
-    chip.hasAttribute('data-chip-select-more')
-      ? chip.textContent!.trim()
-      : chip.getAttribute('aria-label') || chip.textContent!.trim(),
+function pillNames(field: HTMLElement): Array<string | null> {
+  return pillsOf(field).map((pill) =>
+    pill.hasAttribute('data-pill-select-more')
+      ? pill.textContent!.trim()
+      : pill.getAttribute('aria-label') || pill.textContent!.trim(),
   );
 }
 
@@ -129,7 +129,7 @@ function press(target: Element, name: string): Promise<void> {
   return settle();
 }
 
-describe('ChipSelect field', () => {
+describe('PillSelect field', () => {
   it('renders one combobox button, never pills', () => {
     const { wrapper } = mountSelect();
     const field = fieldOf(wrapper);
@@ -143,45 +143,45 @@ describe('ChipSelect field', () => {
 
   it('shows the placeholder until something is chosen, and the label when there is no placeholder', async () => {
     const { wrapper, value } = mountSelect([], { placeholder: 'Any format' });
-    expect(fieldOf(wrapper).querySelector('[data-chip-select-placeholder]')!.textContent!.trim()).toBe('Any format');
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(0);
+    expect(fieldOf(wrapper).querySelector('[data-pill-select-placeholder]')!.textContent!.trim()).toBe('Any format');
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(0);
 
     await openField(fieldOf(wrapper));
     row('Conference').click();
     await settle();
     expect(value.value).toEqual(['conference']);
-    expect(fieldOf(wrapper).querySelector('[data-chip-select-placeholder]')).toBeNull();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(1);
+    expect(fieldOf(wrapper).querySelector('[data-pill-select-placeholder]')).toBeNull();
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(1);
 
     const { wrapper: labelled } = mountSelect([]);
-    expect(labelled.get('[data-chip-select-placeholder]').text()).toBe('Format');
+    expect(labelled.get('[data-pill-select-placeholder]').text()).toBe('Format');
   });
 
-  it('names each icon-only chip and gives a chip without a hint a native title', () => {
+  it('names each icon-only pill and gives a pill without a hint a native title', () => {
     const { wrapper } = mountSelect(['expo', 'conference']);
-    const chips = chipsOf(fieldOf(wrapper));
-    expect(chips.map((chip) => chip.getAttribute('aria-label'))).toEqual(['Conference', 'Expo']);
-    expect(chips.map((chip) => chip.getAttribute('title'))).toEqual([null, 'Expo']);
-    for (const chip of chips) {
-      expect(chip.getAttribute('role')).toBe('img');
-      expect(chip.querySelector('svg')).not.toBeNull();
-      expect(chip.textContent!.trim()).toBe('');
+    const pills = pillsOf(fieldOf(wrapper));
+    expect(pills.map((pill) => pill.getAttribute('aria-label'))).toEqual(['Conference', 'Expo']);
+    expect(pills.map((pill) => pill.getAttribute('title'))).toEqual([null, 'Expo']);
+    for (const pill of pills) {
+      expect(pill.getAttribute('role')).toBe('img');
+      expect(pill.querySelector('svg')).not.toBeNull();
+      expect(pill.textContent!.trim()).toBe('');
     }
   });
 
-  it('shows the label as text on the chip of an option with no icon', () => {
+  it('shows the label as text on the pill of an option with no icon', () => {
     const { wrapper } = mountSelect(['forum']);
-    const [chip] = chipsOf(fieldOf(wrapper));
-    expect(chip!.textContent!.trim()).toBe('Forum');
-    expect(chip!.getAttribute('title')).toBe('Forum');
-    expect(chip!.querySelector('svg')).toBeNull();
+    const [pill] = pillsOf(fieldOf(wrapper));
+    expect(pill!.textContent!.trim()).toBe('Forum');
+    expect(pill!.getAttribute('title')).toBe('Forum');
+    expect(pill!.querySelector('svg')).toBeNull();
   });
 
-  it('mutes the chip of a chosen option whose count is 0, and no other', () => {
+  it('mutes the pill of a chosen option whose count is 0, and no other', () => {
     const { wrapper } = mountSelect(['conference', 'fair', 'forum']);
-    const chips = chipsOf(fieldOf(wrapper));
-    expect(chips.map((chip) => chip.hasAttribute('data-empty'))).toEqual([false, true, false]);
-    expect(chips[1]!.classList.contains('data-[empty]:opacity-60')).toBe(true);
+    const pills = pillsOf(fieldOf(wrapper));
+    expect(pills.map((pill) => pill.hasAttribute('data-empty'))).toEqual([false, true, false]);
+    expect(pills[1]!.classList.contains('data-[empty]:opacity-60')).toBe(true);
   });
 
   it('names the field by its label and a summary of what is chosen', async () => {
@@ -215,8 +215,8 @@ describe('ChipSelect field', () => {
     const localized = mount(
       defineComponent({
         render: () =>
-          h(LocaleProvider, { messages: { 'ChipSelect.anyLabel': 'Hammasi' } }, () =>
-            h(ChipSelect, { options: stageOptions(), label: 'Stage' }),
+          h(LocaleProvider, { messages: { 'PillSelect.anyLabel': 'Hammasi' } }, () =>
+            h(PillSelect, { options: stageOptions(), label: 'Stage' }),
           ),
       }),
       { attachTo: document.body },
@@ -241,10 +241,10 @@ describe('ChipSelect field', () => {
 const resizeCallbacks: Array<(entries: ResizeObserverEntry[]) => void> = [];
 
 /**
- * Lays the field out without a layout engine: the chip strip is `strip.value` px wide and every chip of the off-screen
- * measuring row `chip` px wide, with no gap.
+ * Lays the field out without a layout engine: the pill strip is `strip.value` px wide and every pill of the off-screen
+ * measuring row `pill` px wide, with no gap.
  */
-function stubLayout(strip: { value: number }, chip = 28): void {
+function stubLayout(strip: { value: number }, pill = 28): void {
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -256,10 +256,10 @@ function stubLayout(strip: { value: number }, chip = 28): void {
     },
   );
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
-    const width = this.hasAttribute('data-chip-select-chips')
+    const width = this.hasAttribute('data-pill-select-pills')
       ? strip.value
-      : this.parentElement?.hasAttribute('data-chip-select-probe')
-        ? chip
+      : this.parentElement?.hasAttribute('data-pill-select-probe')
+        ? pill
         : 0;
     return { width, height: 0, top: 0, left: 0, right: width, bottom: 0, x: 0, y: 0, toJSON: () => ({}) } as DOMRect;
   });
@@ -270,34 +270,34 @@ function resize(): Promise<void> {
   return settle();
 }
 
-describe('ChipSelect overflow', () => {
+describe('PillSelect overflow', () => {
   const everyKind = ['conference', 'fair', 'expo', 'forum', 'online'];
 
-  it('replaces the chips that do not fit with one +N chip named by how many are hidden', async () => {
+  it('replaces the pills that do not fit with one +N pill named by how many are hidden', async () => {
     stubLayout({ value: 100 });
     const { wrapper } = mountSelect(everyKind);
     await settle();
-    const chips = chipsOf(fieldOf(wrapper));
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Conference', 'Fair', '+3']);
-    const more = chips.at(-1)!;
-    expect(more.hasAttribute('data-chip-select-more')).toBe(true);
+    const pills = pillsOf(fieldOf(wrapper));
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Conference', 'Fair', '+3']);
+    const more = pills.at(-1)!;
+    expect(more.hasAttribute('data-pill-select-more')).toBe(true);
     expect(more.getAttribute('aria-label')).toBe('3 more selected');
     expect(more.getAttribute('role')).toBe('img');
   });
 
-  it('shows every chip and no +N while the field is wide enough', async () => {
+  it('shows every pill and no +N while the field is wide enough', async () => {
     stubLayout({ value: 400 });
     const { wrapper } = mountSelect(everyKind);
     await settle();
-    const chips = chipsOf(fieldOf(wrapper));
-    expect(chips).toHaveLength(5);
-    expect(chips.some((chip) => chip.hasAttribute('data-chip-select-more'))).toBe(false);
+    const pills = pillsOf(fieldOf(wrapper));
+    expect(pills).toHaveLength(5);
+    expect(pills.some((pill) => pill.hasAttribute('data-pill-select-more'))).toBe(false);
   });
 
-  it('shows every chip when nothing can be measured, as on the server', async () => {
+  it('shows every pill when nothing can be measured, as on the server', async () => {
     const { wrapper } = mountSelect(everyKind);
     await settle();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(5);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(5);
   });
 
   it('follows the field as it resizes, with no fixed count', async () => {
@@ -305,42 +305,42 @@ describe('ChipSelect overflow', () => {
     stubLayout(strip);
     const { wrapper } = mountSelect(everyKind);
     await settle();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(5);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(5);
 
     strip.value = 100;
     await resize();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(3);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(3);
 
     strip.value = 64;
     await resize();
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Conference', '+4']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Conference', '+4']);
 
     strip.value = 20;
     await resize();
-    expect(chipNames(fieldOf(wrapper))).toEqual(['+5']);
-    expect(chipsOf(fieldOf(wrapper))[0]!.getAttribute('aria-label')).toBe('5 more selected');
+    expect(pillNames(fieldOf(wrapper))).toEqual(['+5']);
+    expect(pillsOf(fieldOf(wrapper))[0]!.getAttribute('aria-label')).toBe('5 more selected');
 
     strip.value = 400;
     await resize();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(5);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(5);
   });
 
   it('measures again when the selection changes', async () => {
     stubLayout({ value: 100 });
     const { wrapper, value } = mountSelect(['conference', 'fair']);
     await settle();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(2);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(2);
 
     value.value = ['conference', 'fair', 'expo', 'forum'];
     await settle();
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Conference', 'Fair', '+2']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Conference', 'Fair', '+2']);
   });
 
-  it('names the +N chip from moreLabel, or from the locale when the prop is omitted', async () => {
+  it('names the +N pill from moreLabel, or from the locale when the prop is omitted', async () => {
     stubLayout({ value: 100 });
     const { wrapper } = mountSelect(everyKind, { moreLabel: '{count} more' });
     await settle();
-    expect(chipsOf(fieldOf(wrapper)).at(-1)!.getAttribute('aria-label')).toBe('3 more');
+    expect(pillsOf(fieldOf(wrapper)).at(-1)!.getAttribute('aria-label')).toBe('3 more');
     wrapper.unmount();
     wrappers.pop();
     document.body.innerHTML = '';
@@ -348,19 +348,19 @@ describe('ChipSelect overflow', () => {
     const localized = mount(
       defineComponent({
         render: () =>
-          h(LocaleProvider, { messages: { 'ChipSelect.moreLabel': '{count} ta yana' } }, () =>
-            h(ChipSelect, { options: formatOptions(), isMultiple: true, modelValue: everyKind }),
+          h(LocaleProvider, { messages: { 'PillSelect.moreLabel': '{count} ta yana' } }, () =>
+            h(PillSelect, { options: formatOptions(), isMultiple: true, modelValue: everyKind }),
           ),
       }),
       { attachTo: document.body },
     );
     wrappers.push(localized);
     await settle();
-    expect(chipsOf(fieldOf(localized)).at(-1)!.getAttribute('aria-label')).toBe('3 ta yana');
+    expect(pillsOf(fieldOf(localized)).at(-1)!.getAttribute('aria-label')).toBe('3 ta yana');
   });
 });
 
-describe('ChipSelect panel', () => {
+describe('PillSelect panel', () => {
   it('opens a listbox of every option in order, with its icon, label and count', async () => {
     const { wrapper } = mountSelect();
     expect(listbox()).toBeNull();
@@ -372,16 +372,16 @@ describe('ChipSelect panel', () => {
     expect(listbox()!.getAttribute('aria-multiselectable')).toBe('true');
     expect(rows().map((node) => node.getAttribute('role'))).toEqual(Array(5).fill('option'));
     expect(rowLabels()).toEqual(['Conference', 'Fair', 'Expo', 'Forum', 'Online']);
-    const counts = rows().map((node) => node.querySelector('[data-chip-select-count]')?.textContent?.trim() ?? null);
+    const counts = rows().map((node) => node.querySelector('[data-pill-select-count]')?.textContent?.trim() ?? null);
     expect(counts).toEqual(['9', '0', '3', '5', null]);
-    expect(rows().map((node) => node.querySelector('svg:not([data-chip-select-check])') !== null)).toEqual([
+    expect(rows().map((node) => node.querySelector('svg:not([data-pill-select-check])') !== null)).toEqual([
       true,
       true,
       true,
       false,
       true,
     ]);
-    const count = rows()[0]!.querySelector('[data-chip-select-count]')!;
+    const count = rows()[0]!.querySelector('[data-pill-select-count]')!;
     expect(count.classList.contains('tabular-nums')).toBe(true);
     expect(count.classList.contains('text-muted-foreground')).toBe(true);
   });
@@ -389,7 +389,7 @@ describe('ChipSelect panel', () => {
   it('formats a count in the reader locale', async () => {
     const { wrapper } = mountSelect([], { options: [{ value: 'a', label: 'A', count: 12000 }] });
     await openField(fieldOf(wrapper));
-    expect(row('A').querySelector('[data-chip-select-count]')!.textContent!.trim()).toBe('12,000');
+    expect(row('A').querySelector('[data-pill-select-count]')!.textContent!.trim()).toBe('12,000');
   });
 
   it('marks a chosen option aria-selected with a check mark', async () => {
@@ -402,7 +402,7 @@ describe('ChipSelect panel', () => {
       'false',
       'false',
     ]);
-    expect(rows().map((node) => node.querySelector('[data-chip-select-check]') !== null)).toEqual([
+    expect(rows().map((node) => node.querySelector('[data-pill-select-check]') !== null)).toEqual([
       false,
       false,
       true,
@@ -434,7 +434,7 @@ describe('ChipSelect panel', () => {
     await settle();
     expect(listbox()).not.toBeNull();
     expect(value.value).toEqual(['conference', 'expo']);
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Conference', 'Expo']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Conference', 'Expo']);
 
     row('Conference').click();
     await settle();
@@ -457,7 +457,7 @@ describe('ChipSelect panel', () => {
     expect(value.value).toBe('open');
     await panelClosed();
     expect(fieldOf(wrapper).getAttribute('aria-expanded')).toBe('false');
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Open']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Open']);
 
     await openField(fieldOf(wrapper));
     expect(row('Open').getAttribute('aria-selected')).toBe('true');
@@ -465,14 +465,14 @@ describe('ChipSelect panel', () => {
     row('Closed').click();
     await settle();
     expect(value.value).toBe('closed');
-    expect(chipsOf(fieldOf(wrapper))[0]!.textContent!.trim()).toBe('Closed');
+    expect(pillsOf(fieldOf(wrapper))[0]!.textContent!.trim()).toBe('Closed');
 
     await openField(fieldOf(wrapper));
     row('Any').click();
     await settle();
     expect(value.value).toBeNull();
     await panelClosed();
-    expect(chipsOf(fieldOf(wrapper))).toHaveLength(0);
+    expect(pillsOf(fieldOf(wrapper))).toHaveLength(0);
   });
 
   it('closes a single panel on a click of the chosen row and keeps the choice', async () => {
@@ -485,21 +485,21 @@ describe('ChipSelect panel', () => {
   });
 
   it('owns its choice when uncontrolled, starting from defaultValue', async () => {
-    const wrapper = mount(ChipSelect, {
+    const wrapper = mount(PillSelect, {
       props: { options: formatOptions(), isMultiple: true, label: 'Format', defaultValue: ['expo'] },
       attachTo: document.body,
     });
     wrappers.push(wrapper);
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Expo']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Expo']);
     await openField(fieldOf(wrapper));
     row('Fair').click();
     await settle();
-    expect(chipNames(fieldOf(wrapper))).toEqual(['Fair', 'Expo']);
+    expect(pillNames(fieldOf(wrapper))).toEqual(['Fair', 'Expo']);
     expect(wrapper.emitted('update:modelValue')).toEqual([[['expo', 'fair']]]);
   });
 });
 
-describe('ChipSelect keyboard', () => {
+describe('PillSelect keyboard', () => {
   it('opens on the arrow keys and moves focus into the listbox', async () => {
     const { wrapper } = mountSelect();
     fieldOf(wrapper).focus();
@@ -568,7 +568,7 @@ describe('ChipSelect keyboard', () => {
   it('keeps focus inside the panel while it is open, as a modal popover does', async () => {
     const { wrapper } = mountSelect();
     await openField(fieldOf(wrapper));
-    expect(document.querySelector('[data-chip-select-panel]')!.getAttribute('aria-modal')).toBe('true');
+    expect(document.querySelector('[data-pill-select-panel]')!.getAttribute('aria-modal')).toBe('true');
     expect(fieldOf(wrapper).closest('[inert]')).not.toBeNull();
 
     const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
@@ -579,10 +579,10 @@ describe('ChipSelect keyboard', () => {
 });
 
 function hintCard(): HTMLElement | null {
-  return document.querySelector<HTMLElement>('[role=tooltip] [data-chip-select-hint]');
+  return document.querySelector<HTMLElement>('[role=tooltip] [data-pill-select-hint]');
 }
 
-describe('ChipSelect option hints', () => {
+describe('PillSelect option hints', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   });
@@ -606,12 +606,12 @@ describe('ChipSelect option hints', () => {
 
     const card = hintCard()!;
     expect(card).not.toBeNull();
-    expect(card.querySelector('[data-chip-select-hint-label]')!.textContent).toBe('Conference');
-    expect(card.querySelector('[data-chip-select-hint-description]')!.textContent).toBe(
+    expect(card.querySelector('[data-pill-select-hint-label]')!.textContent).toBe('Conference');
+    expect(card.querySelector('[data-pill-select-hint-description]')!.textContent).toBe(
       'Talks and panels over one or more days.',
     );
-    expect(card.querySelector('[data-chip-select-hint-count]')!.textContent!.trim()).toBe('9');
-    expect(card.querySelector('[data-chip-select-hint-icon]')).not.toBeNull();
+    expect(card.querySelector('[data-pill-select-hint-count]')!.textContent!.trim()).toBe('9');
+    expect(card.querySelector('[data-pill-select-hint-icon]')).not.toBeNull();
     expect(conference.getAttribute('aria-describedby')).toBe(document.querySelector('[role=tooltip]')!.id);
 
     conference.dispatchEvent(new PointerEvent('pointerleave'));
@@ -620,7 +620,7 @@ describe('ChipSelect option hints', () => {
   });
 
   it('shows the image instead of the icon, with its alt text, and leaves the count line out without a count', async () => {
-    const options: ChipSelectOption[] = [
+    const options: PillSelectOption[] = [
       {
         value: 'fair',
         label: 'Fair',
@@ -637,14 +637,14 @@ describe('ChipSelect option hints', () => {
     const image = hintCard()!.querySelector('img')!;
     expect(image.getAttribute('src')).toBe('/fair.png');
     expect(image.getAttribute('alt')).toBe('A fair stall');
-    expect(hintCard()!.querySelector('[data-chip-select-hint-icon]')).toBeNull();
-    expect(hintCard()!.querySelector('[data-chip-select-hint-count]')!.textContent!.trim()).toBe('0');
+    expect(hintCard()!.querySelector('[data-pill-select-hint-icon]')).toBeNull();
+    expect(hintCard()!.querySelector('[data-pill-select-hint-count]')!.textContent!.trim()).toBe('0');
 
     row('Fair').dispatchEvent(new PointerEvent('pointerleave'));
     await vi.advanceTimersByTimeAsync(0);
     row('Forum').dispatchEvent(new PointerEvent('pointerenter'));
     await vi.advanceTimersByTimeAsync(0);
-    expect(hintCard()!.querySelector('[data-chip-select-hint-count]')).toBeNull();
+    expect(hintCard()!.querySelector('[data-pill-select-hint-count]')).toBeNull();
   });
 
   it('opens the card of the option the keyboard moves to, and closes it when the keyboard moves on', async () => {
@@ -655,7 +655,7 @@ describe('ChipSelect option hints', () => {
     // The first option is active when the panel opens by keyboard, and it has a hint.
     await vi.advanceTimersByTimeAsync(100);
     expect(hintCard()).not.toBeNull();
-    expect(hintCard()!.querySelector('[data-chip-select-hint-label]')!.textContent).toBe('Conference');
+    expect(hintCard()!.querySelector('[data-pill-select-hint-label]')!.textContent).toBe('Conference');
 
     listbox()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
     await vi.advanceTimersByTimeAsync(0);
@@ -684,7 +684,7 @@ describe('ChipSelect option hints', () => {
     await vi.advanceTimersByTimeAsync(349);
     expect(document.querySelector('[role=tooltip]')).toBeNull();
     await vi.advanceTimersByTimeAsync(1);
-    expect(hintCard()!.querySelector('[data-chip-select-hint-count]')!.textContent!.trim()).toBe('9 shows');
+    expect(hintCard()!.querySelector('[data-pill-select-hint-count]')!.textContent!.trim()).toBe('9 shows');
     expect(document.querySelector<HTMLElement>('[role=tooltip]')!.style.transition).toBe('opacity 200ms ease-out');
   });
 
@@ -704,7 +704,7 @@ describe('ChipSelect option hints', () => {
     expect(document.querySelector('[role=tooltip]')).toBeNull();
   });
 
-  it('opens the selected chip’s hint after the delay and dismisses it when the panel opens', async () => {
+  it('opens the selected pill’s hint after the delay and dismisses it when the panel opens', async () => {
     const { wrapper } = mountSelect(['conference'], { hintOpenDelay: 200 });
     const field = fieldOf(wrapper);
     field.dispatchEvent(new PointerEvent('pointerenter'));
@@ -712,12 +712,12 @@ describe('ChipSelect option hints', () => {
     await vi.advanceTimersByTimeAsync(200);
     expect(hintCard()).toBeNull();
 
-    const [chip] = chipsOf(field);
-    chip!.dispatchEvent(new PointerEvent('pointerenter'));
+    const [pill] = pillsOf(field);
+    pill!.dispatchEvent(new PointerEvent('pointerenter'));
     await vi.advanceTimersByTimeAsync(199);
     expect(hintCard()).toBeNull();
     await vi.advanceTimersByTimeAsync(1);
-    expect(hintCard()!.querySelector('[data-chip-select-hint-label]')!.textContent).toBe('Conference');
+    expect(hintCard()!.querySelector('[data-pill-select-hint-label]')!.textContent).toBe('Conference');
 
     await openPanel(wrapper);
     expect(listbox()).not.toBeNull();
@@ -725,8 +725,8 @@ describe('ChipSelect option hints', () => {
     expect(hintCard()).toBeNull();
   });
 
-  it('lets a parent replace just the chip hint while the row uses the default card', async () => {
-    const wrapper = mount(ChipSelect, {
+  it('lets a parent replace just the pill hint while the row uses the default card', async () => {
+    const wrapper = mount(PillSelect, {
       attachTo: document.body,
       props: {
         options: formatOptions(),
@@ -735,22 +735,22 @@ describe('ChipSelect option hints', () => {
         hintOpenDelay: 0,
       },
       slots: {
-        hint: ({ option, surface }: { option: ChipSelectOption; surface: 'chip' | 'row' }) =>
-          surface === 'chip' ? h('span', `${option.label} chip hint`) : [],
+        hint: ({ option, surface }: { option: PillSelectOption; surface: 'pill' | 'row' }) =>
+          surface === 'pill' ? h('span', `${option.label} pill hint`) : [],
       },
     });
     wrappers.push(wrapper);
     await settle();
 
-    const [chip] = chipsOf(fieldOf(wrapper));
-    chip!.dispatchEvent(new PointerEvent('pointerenter'));
+    const [pill] = pillsOf(fieldOf(wrapper));
+    pill!.dispatchEvent(new PointerEvent('pointerenter'));
     await vi.advanceTimersByTimeAsync(0);
-    expect(document.querySelector('[role=tooltip]')?.textContent).toBe('Conference chip hint');
+    expect(document.querySelector('[role=tooltip]')?.textContent).toBe('Conference pill hint');
 
     await openPanel(wrapper);
     row('Conference').dispatchEvent(new PointerEvent('pointerenter'));
     await vi.advanceTimersByTimeAsync(0);
-    expect(hintCard()?.querySelector('[data-chip-select-hint-description]')?.textContent).toBe(
+    expect(hintCard()?.querySelector('[data-pill-select-hint-description]')?.textContent).toBe(
       'Talks and panels over one or more days.',
     );
   });

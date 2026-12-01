@@ -6,7 +6,7 @@ import { findArchetype } from '../content/layouts';
 import { Screens, findScreen } from '../content/screens';
 import { OptionLabels } from '../content/model';
 import { href, replaceQuery, route } from '../router';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import LayoutWire from '../wire/LayoutWire.vue';
 import { ScreenViews } from '../screens/views';
 
@@ -100,13 +100,13 @@ watch([density, device], ([nextDensity, nextDevice]) => {
     </section>
 
     <div class="flex flex-wrap gap-6">
-      <ChoiceChips
+      <ChoicePills
         label="Device"
         :options="OptionLabels.device"
         :model-value="device"
         @update:model-value="(value) => (device = readDevice(value))"
       />
-      <ChoiceChips
+      <ChoicePills
         label="Density"
         :options="OptionLabels.density"
         :model-value="density"

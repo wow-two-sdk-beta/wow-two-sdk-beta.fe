@@ -68,7 +68,7 @@ foundation/storage     localStorageStorageBroker, StorageBroker*
 foundation/utils       ButtonType, ColorTone, Orientation, SizePreset, SurfaceVariant
 presentation/actions   Button, ButtonVariant, CopyButton, OptionTile, OptionTileGroup,
                        ToggleButton, ToggleButtonGroup, ToggleButtonGroupVariant, ToggleMode
-presentation/display   Accordion, AccordionType, Badge, BadgeVariant, Card, CellsGlyph, DotsGlyph,
+presentation/display   Accordion, AccordionType, InertPill, InertPillVariant, Card, CellsGlyph, DotsGlyph,
                        EmptyState, FeatureCard, FrameGlyph, Heading, HeadingSize, HorizontalBarsGlyph,
                        PricingCard, RadiusGlyph, Separator, Sortable, StepCard, Table, TableBody,
                        TableCell, TableHead, TableHeaderCell, TableRow, Text, VerticalBarsGlyph

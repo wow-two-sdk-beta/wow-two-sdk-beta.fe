@@ -6,7 +6,7 @@ Consumer-facing changes per published version, newest first. The package was `@w
 `0.0.17`; `@wow-two-beta/fe` continues the same `0.0.y` sequence. React is parked and has a different public API;
 importing the Vue package is not a symbol-for-symbol package swap.
 
-## Next release — balanced badge icons
+## Next release — balanced pill icons
 
 New in `foundation/formatters`: `StringExtensions.toLowerLabel` (trimmed, lowercased, `undefined` when blank).
 
@@ -14,8 +14,16 @@ Breaks:
 
 | Was (`0.0.81`) | Now |
 |---|---|
-| A `Badge` with a leading icon took a tighter start padding (`ps-1` · `ps-1.5` · `ps-2`); a caller's `px-*` widened only the text side | Padding is symmetric per size and the icon pulls back 1.5 px to its glyph's ink; a caller's `px-*` widens both sides, so drop any `ps-*` workaround |
-| `badgeVariants({ hasLeading })` | The `hasLeading` axis is removed from `badgeVariants` and `BadgeVariants`; drop the option |
+| An `InertPill` with a leading icon took a tighter start padding (`ps-1` · `ps-1.5` · `ps-2`); a caller's `px-*` widened only the text side | Padding is symmetric per size and the icon pulls back 1.5 px to its glyph's ink; a caller's `px-*` widens both sides, so drop any `ps-*` workaround |
+| `inertPillVariants({ hasLeading })` | The `hasLeading` axis is removed from `inertPillVariants` and `InertPillVariants`; drop the option |
+| `Badge` · `BadgeProps` (`presentation/display/badge`) | `InertPill` · `InertPillProps` (`presentation/display/inertPill`) |
+| `badgeVariants` · `BadgeVariants` · `BadgeVariant` · `BadgeBorderStyle` | `inertPillVariants` · `InertPillVariants` · `InertPillVariant` · `InertPillBorderStyle` |
+| `data-badge-leading` · `data-badge-label` | `data-pill-leading` · `data-pill-label` |
+| `ChipSelect` · `ChipSelectProps` · `ChipSelectOption` · `ChipSelectOptionHint` (`presentation/forms/chipSelect`) | `PillSelect` · `PillSelectProps` · `PillSelectOption` · `PillSelectOptionHint` (`presentation/forms/pillSelect`) |
+| `ChipSelectChip` · `ChipSelectHint` (internal parts) | `PillSelectPill` · `PillSelectHint` |
+| `data-chip-select*` attributes (`data-chip-select-chip`, `-chips`, `-more`, `-hint*`, …) | `data-pill-select*` (`data-pill-select-pill`, `-pills`, `-more`, `-hint*`, …) |
+| Locale keys `ChipSelect.anyLabel` · `ChipSelect.selectedLabel` · `ChipSelect.moreLabel` · `ChipSelect.hintCountLabel` | `PillSelect.anyLabel` · `PillSelect.selectedLabel` · `PillSelect.moreLabel` · `PillSelect.hintCountLabel`; a `LocaleProvider` override under the old keys stops applying |
+| The `hint` slot's `surface` value `'chip'` | `'pill'` |
 
 ## `0.0.72` — load more
 
@@ -135,7 +143,7 @@ optional. Everything else is new; apps delete their copies when they adopt it.
 
 | Area | Change |
 |---|---|
-| `Badge` | A `leading` icon slot, `detail` (prop and slot) after the label, `isOutlined` (the tint's border), `borderStyle` (`solid` · `dashed` · `dotted`), `isSpinning` (the icon turns, still under reduced motion), and the `surface` and `quiet` variants. A plain label renders as before. [Spec](src/presentation/display/badge/Badge.spec.md) |
+| `Badge` | A `leading` icon slot, `detail` (prop and slot) after the label, `isOutlined` (the tint's border), `borderStyle` (`solid` · `dashed` · `dotted`), `isSpinning` (the icon turns, still under reduced motion), and the `surface` and `quiet` variants. A plain label renders as before. [Spec](src/presentation/display/inertPill/InertPill.spec.md) |
 | `RefreshButton` | `presentation/actions`: a neutral `Button` preset with the refresh icon; `isRefreshing` (from `useRefresh`) swaps the icon for the spinner and swallows clicks; `isIconOnly` squares it and names it by `label`. [Spec](src/presentation/actions/refreshButton/RefreshButton.spec.md) |
 | `RowsField` | `presentation/forms`: a list of records as rows of cells — headings, a remove control per row, the list's refusals, an add control; stacked blocks below `sm`. Engine-free: a `cell` slot, `rows` from `useFieldArray`, `@add` / `@remove`. [Spec](src/presentation/forms/rowsField/RowsField.spec.md) |
 | `CardLink` | `presentation/display`: the card's one link stretched over its `Card`; `asChild` merges onto a `RouterLink`. The `Card` turns `relative` and draws the focus ring. [Spec](src/presentation/display/card/CardLink.spec.md) |

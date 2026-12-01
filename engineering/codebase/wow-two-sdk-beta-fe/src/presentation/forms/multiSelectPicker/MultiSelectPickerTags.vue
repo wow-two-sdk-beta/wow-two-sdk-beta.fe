@@ -4,11 +4,11 @@ export interface MultiSelectPickerTagsProps {
   readonly placeholder?: string | number;
 
   /**
-   * The number of chips rendered before the rest collapse into a `+N` block. Omit to render
+   * The number of pills rendered before the rest collapse into a `+N` block. Omit to render
    * every selection (the React original's only behaviour).
    *
    * A declarative budget rather than a measured fit: the trigger wraps by default, so a
-   * measured overflow would never trigger, and measuring would put the chip strip behind a
+   * measured overflow would never trigger, and measuring would put the pill strip behind a
    * `ResizeObserver` frame — invisible until the browser paints. Capping is deterministic,
    * renders identically on the server, and is the axis a caller actually wants to control.
    */
@@ -22,7 +22,7 @@ import { X } from 'lucide-vue-next';
 import { cn } from '../../../foundation/styles';
 import { useMultiSelectContext } from './MultiSelectPickerContext';
 
-/** Renders the selections as removable chips inside the trigger, collapsing the tail past `maxVisible` into `+N`. */
+/** Renders the selections as removable pills inside the trigger, collapsing the tail past `maxVisible` into `+N`. */
 defineOptions({ name: 'MultiSelectPickerTags' });
 
 const props = defineProps<MultiSelectPickerTagsProps>();
@@ -75,7 +75,7 @@ const CloseIcon = X;
   <span v-else :class="stripClass">
     <!-- `border-border` is load-bearing, not decoration: `bg-muted` resolves to the same
          color as the trigger's `bg-field` in several shipped themes (smart-qr among
-         them), and a chip with no edge reads as a bare trigger. -->
+         them), and a pill with no edge reads as a bare trigger. -->
     <span
       v-for="v in visibleValues"
       :key="v"
@@ -95,8 +95,8 @@ const CloseIcon = X;
       </span>
     </span>
 
-    <!-- Deliberately NOT chip-shaped: no radius, no fill, no remove control. A `+N` that
-         borrows the chip's surface reads as one more removable selection; the rule and the
+    <!-- Deliberately NOT pill-shaped: no radius, no fill, no remove control. A `+N` that
+         borrows the pill's surface reads as one more removable selection; the rule and the
          bare count read as the summary it is. -->
     <span v-if="overflowCount > 0" class="ml-0.5 flex shrink-0 items-center gap-1.5">
       <span aria-hidden="true" class="h-4 w-px shrink-0 bg-border" />

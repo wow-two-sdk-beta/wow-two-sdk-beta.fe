@@ -18,7 +18,7 @@ Internal implementation: compose through the family’s public exports in [index
 | `entry` | `EmojiCatalogEntry` | yes | — | The catalog emoji this tile renders. |
 | `selected` | `boolean` | yes | — | Whether this tile is the active selection. |
 | `size` | `EmojiPickerSize` | yes | — | The tile scale. |
-| `shape` | `EmojiTileShape` | yes | — | The tile frame — rounded chip or circle. |
+| `shape` | `EmojiTileShape` | yes | — | The tile frame — rounded pill or circle. |
 | `isActive` | `boolean` | yes | — | Whether this tile holds the grid's single roving tab stop. |
 
 ## Emits

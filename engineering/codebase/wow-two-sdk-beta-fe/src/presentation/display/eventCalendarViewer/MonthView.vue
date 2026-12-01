@@ -182,9 +182,9 @@ function barLabel(event: EventCalendarViewerEvent, first: Temporal.PlainDate, la
   );
 }
 
-/* An event spanning more than one day draws as one bar per week row it touches; the rest draw as chips in their
+/* An event spanning more than one day draws as one bar per week row it touches; the rest draw as pills in their
    day. Bars take the lowest free lane, in order of first day (longer first), so none overlap in a row. Lanes then
-   chips share the day cell's `MaxSlots`: what does not fit, bars included, counts into "+N more". */
+   pills share the day cell's `MaxSlots`: what does not fit, bars included, counts into "+N more". */
 const weeks = computed<ReadonlyArray<WeekRow>>(() => {
   const compare = TemporalValue.PlainDate.compare;
   const bars: Array<{ event: EventCalendarViewerEvent; first: Temporal.PlainDate; last: Temporal.PlainDate }> = [];
@@ -286,7 +286,7 @@ function eventClass(e: EventCalendarViewerEvent): string {
   );
 }
 
-/* A consumer-colored chip gets the text pole that reads on its color; a theme-colored one keeps the soft tokens. */
+/* A consumer-colored pill gets the text pole that reads on its color; a theme-colored one keeps the soft tokens. */
 function eventStyle(e: EventCalendarViewerEvent): StyleValue {
   return { background: e.color, color: readableForeground(e.color) ?? undefined };
 }
@@ -321,7 +321,7 @@ function barStyle(bar: BarSegment): StyleValue {
   };
 }
 
-/* One explicit row for the date numbers, one per lane, and a last one that takes the rest for the chips — so the
+/* One explicit row for the date numbers, one per lane, and a last one that takes the rest for the pills — so the
    bars line up across the week and the cell backgrounds can span every row. */
 function rowStyle(week: WeekRow): StyleValue {
   // On a phone the button spans every track, so reserve room for its date and dots above the bars.

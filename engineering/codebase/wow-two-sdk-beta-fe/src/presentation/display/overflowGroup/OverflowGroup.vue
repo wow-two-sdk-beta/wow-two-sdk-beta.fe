@@ -26,7 +26,7 @@ import { cn } from '../../../foundation/styles';
 
 /**
  * Renders the first items of a list in one row and a single marker counting the rest — tag lists, assignee
- * rows and chip filters that must not wrap.
+ * rows and pill filters that must not wrap.
  */
 defineOptions({ name: 'OverflowGroup', inheritAttrs: false });
 

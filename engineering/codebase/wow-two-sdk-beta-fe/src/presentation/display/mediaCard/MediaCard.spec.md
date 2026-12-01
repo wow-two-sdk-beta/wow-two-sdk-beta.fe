@@ -17,7 +17,7 @@ Public import: `import { MediaCard } from '@wow-two-beta/fe/presentation/display
   (default `8.5rem`, the foot padding included): a shorter text gives a shorter panel, and text beyond the most is cut
   at its top edge. The text stays anchored to the card's foot either way, so the cards of a row line up on it. It is a
   dark stage in both themes: white text, and the `dark` class, so tokens inside it — a `MetaInlineItem` tone, a plain
-  `Badge` — resolve to their dark values.
+  `InertPill` — resolve to their dark values.
 - The blur belongs to the content block, the panel: it is the panel's child, `absolute inset-x-0 bottom-0 -top-8`, so
   its top sits `2rem` above the top of the text's first row — pills included — and its bottom is the card's foot. A
   taller or wrapped text carries the blur up with it; a fixed share of the card never decides where it starts.

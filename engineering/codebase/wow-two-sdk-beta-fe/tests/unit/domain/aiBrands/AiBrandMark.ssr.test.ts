@@ -12,7 +12,7 @@ describe('domain/aiBrands — server render', () => {
     });
   }
 
-  it('renders the drawn mark and the chip as markup, with no placeholder left', async () => {
+  it('renders the drawn mark and the pill as markup, with no placeholder left', async () => {
     const drawn = await renderToString(
       createSSRApp({ render: () => h(AiBrandMark, { brand: 'gemini', label: 'Gemini' }) }),
     );
@@ -21,9 +21,9 @@ describe('domain/aiBrands — server render', () => {
     expect(drawn).toContain('<linearGradient');
     expect(drawn).not.toContain('@@ID@@');
 
-    const chip = await renderToString(createSSRApp({ render: () => h(AiBrandMark, { provider: 'acme' }) }));
-    expect(chip).toContain('data-ai-brand="unknown"');
-    expect(chip).toContain('<svg');
+    const pill = await renderToString(createSSRApp({ render: () => h(AiBrandMark, { provider: 'acme' }) }));
+    expect(pill).toContain('data-ai-brand="unknown"');
+    expect(pill).toContain('<svg');
   });
 
   it('gives two marks in one server render different gradient ids', async () => {

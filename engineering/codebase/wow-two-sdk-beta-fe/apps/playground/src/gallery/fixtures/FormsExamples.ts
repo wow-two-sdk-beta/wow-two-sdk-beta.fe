@@ -4,7 +4,7 @@ import {
   ToggleInput,
   ToggleGroup,
   ToggleGroupItem,
-  ChipSelect,
+  PillSelect,
   CountryPicker,
   OptionTilePicker,
   OptionTileGroupField,
@@ -455,7 +455,7 @@ export const formsExamples: readonly SmokeCase[] = [
 
   smokeCase('ToggleGroupItem', ToggleGroupItem, { value: 'talks', label: 'Talks', count: 12 }, { slot: true }),
 
-  smokeCase('ChipSelect', ChipSelect, {
+  smokeCase('PillSelect', PillSelect, {
     options: [
       { value: 'conference', label: 'Conference', count: 9, icon: Star, hint: { description: 'Talks and panels.' } },
       { value: 'fair', label: 'Fair', count: 0, icon: Star },

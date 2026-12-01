@@ -78,7 +78,7 @@ describe('Avatar', () => {
     expect(decorative.attributes('role')).toBeUndefined();
   });
 
-  it('names the group overflow chip by what it counts', () => {
+  it('names the group overflow pill by what it counts', () => {
     const group = render(
       AvatarGroup,
       { max: 2 },
@@ -86,9 +86,9 @@ describe('Avatar', () => {
         default: () => ['Ada', 'Bo', 'Cy', 'Di'].map((name) => h(Avatar, { name })),
       },
     );
-    const chip = group.findAll('[role=img]').at(-1)!;
-    expect(chip.text()).toBe('+2');
-    expect(chip.attributes('aria-label')).toBe('2 more');
+    const pill = group.findAll('[role=img]').at(-1)!;
+    expect(pill.text()).toBe('+2');
+    expect(pill.attributes('aria-label')).toBe('2 more');
   });
 });
 

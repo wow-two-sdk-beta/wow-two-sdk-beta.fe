@@ -19,7 +19,7 @@ export interface EmojiTileProps {
   /** The tile scale. */
   readonly size: EmojiPickerSize;
 
-  /** The tile frame — rounded chip or circle. */
+  /** The tile frame — rounded pill or circle. */
   readonly shape: EmojiTileShape;
 
   /** Whether this tile holds the grid's single roving tab stop. */
@@ -56,7 +56,7 @@ const tileClass = computed(
 );
 
 /* A circle must read as round: pin it to a `tile`×`tile` square (so `rounded-full` is a circle,
-   not a pill) and center it in its grid cell. A rounded chip stretches to fill the column, so
+   not a pill) and center it in its grid cell. A rounded pill stretches to fill the column, so
    only its height is fixed. */
 const tileStyle = computed<CSSProperties>(() =>
   isCircle.value

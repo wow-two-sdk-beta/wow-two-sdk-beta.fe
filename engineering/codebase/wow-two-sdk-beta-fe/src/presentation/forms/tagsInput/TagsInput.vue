@@ -46,7 +46,7 @@ export interface TagsInputProps {
   readonly name?: string;
 
   /**
-   * The chip variant.
+   * The pill variant.
    *
    * The NAMED type, not `TagVariants['variant']` — the SFC prop resolver cannot follow
    * an indexed access into an imported interface, and the build fails on it while
@@ -86,7 +86,7 @@ import { useFormControl } from '../../../foundation/primitives';
 import Tag from '../../display/tag/Tag.vue';
 import { inputBaseVariants, InputState as InputStateValue } from '../InputStyles';
 
-/** Renders committed tags as chips beside a free-form input — Enter, comma or Tab commits the next one. */
+/** Renders committed tags as pills beside a free-form input — Enter, comma or Tab commits the next one. */
 /* `inheritAttrs: false` so `class` folds into the container's own `cn()` call — plain fallthrough
    appends outside it and loses tailwind-merge conflict resolution. */
 defineOptions({ name: 'TagsInput', inheritAttrs: false });

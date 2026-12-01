@@ -11,11 +11,11 @@ Internal implementation: compose through the family’s public exports in [index
 - Compose using the props, slots and events below. Preserve the rendered element’s native semantics and provide the required content/data.
 - Undeclared attributes follow Vue fallthrough to the rendered root when the component has a single element root.
 - Weekday headers are `weekdayName` short names, rotated to start on `weekStart`; a bar's date range names its months through the viewer's date names. Where the runtime has no data for the locale (Chrome has none for Uzbek) the SDK's own names stand in.
-- The grid is a weekday header and six week rows. Each row is one seven-column grid with explicit rows: dates first, then one row per bar lane, then the single-day chips, so a bar can span the days of its row.
+- The grid is a weekday header and six week rows. Each row is one seven-column grid with explicit rows: dates first, then one row per bar lane, then the single-day pills, so a bar can span the days of its row.
 
 ## Multi-day bars
 
-An event that touches more than one calendar day in `timeZone` is multi-day; every other event is a single-day chip in its day. The shared boundary rule applies: the end instant is exclusive, so an event ending at midnight leaves that day, and a zero-duration event stays on its start day.
+An event that touches more than one calendar day in `timeZone` is multi-day; every other event is a single-day pill in its day. The shared boundary rule applies: the end instant is exclusive, so an event ending at midnight leaves that day, and a zero-duration event stays on its start day.
 
 - A multi-day event draws as one bar per week row it touches, clipped to the visible grid. A bar covers the columns of its days, starting at column `data-bar-column` (1-based) for `data-bar-span` columns, and carries its text once per row segment, truncated.
 - Only the event's own first day starts a bar rounded (`data-bar-start`) and only its own last day ends one rounded (`data-bar-end`). An edge that continues past the row stays square and flush with the cell border; the corners are logical (`rounded-s` / `rounded-e`), so right-to-left grids round the right end.
@@ -25,11 +25,11 @@ An event that touches more than one calendar day in `timeZone` is multi-day; eve
 
 ## Overflow
 
-A day cell draws at most 4 items — bar lanes and single-day chips together. The drawn lanes are the row's lane count up to 4, in every column of the row, so the chips share what the lanes leave: with two lanes, two chips per day.
+A day cell draws at most 4 items — bar lanes and single-day pills together. The drawn lanes are the row's lane count up to 4, in every column of the row, so the pills share what the lanes leave: with two lanes, two pills per day.
 
 - A bar that needs a lane past the fourth is not drawn.
-- `+N more` (`MonthView.more`) counts the hidden bars and chips. Activating it opens every event touching that day in a dialog.
-- A row with no bars draws four chips, and the rest count into `+N more`.
+- `+N more` (`MonthView.more`) counts the hidden bars and pills. Activating it opens every event touching that day in a dialog.
+- A row with no bars draws four pills, and the rest count into `+N more`.
 
 ## Phone layout
 
@@ -38,7 +38,7 @@ A day cell draws at most 4 items — bar lanes and single-day chips together. Th
   A desktop or tablet class keeps the wide layout in a narrow viewport.
 - Under a coarse pointer the wide layout's date buttons are at least 44px tall, the number centred, and take the tap
   across an invisible area at least 44px wide that runs from the date's start into its cell, so the number keeps its
-  place; its chips, bars and `+N more` buttons are at least 44px tall. A fine pointer keeps the dense cells.
+  place; its pills, bars and `+N more` buttons are at least 44px tall. A fine pointer keeps the dense cells.
 - Below `sm`, compact weeks reserve space for the dates and single-day event dots above the decorative multi-day bars. The whole date cell opens a bottom sheet. Its accessible name includes the event count.
 - The sheet shows the date and matching event count, including ongoing multi-day events and items beyond the grid's display limit. Each event opens through `event-click`. Dismissing returns focus to the date.
 
@@ -64,7 +64,7 @@ A day cell draws at most 4 items — bar lanes and single-day chips together. Th
 | ----------------------------- | -------------------------- | ---------------------------------------------------------- |
 | `MonthView.eventRange`        | `{title}, {start} – {end}` | A bar segment's accessible name; the dates carry the year. |
 | `MonthView.more`              | `+{count} more`            | The events a day holds beyond what fits.                   |
-| `EventCalendarViewer.eventAt` | `{title} at {time}`        | A single-day chip's accessible name.                       |
+| `EventCalendarViewer.eventAt` | `{title} at {time}`        | A single-day pill's accessible name.                       |
 
 ## Slots
 
@@ -77,5 +77,5 @@ No explicit exposed handle.
 ## Verification
 
 - This internal part is exercised through its owning family; no independent public render fixture is claimed.
-- Focused tests: [MonthViewBars.dom.test.ts](../../../../tests/unit/presentation/display/MonthViewBars.dom.test.ts) covers a three-week event's bar per row and column spans, rounded and square ends, lane assignment and reuse, the no-overlap invariant, single-day chips under the lanes, and the overflow counts. The bars' placement is read from `data-bar-*` attributes and the grid styles; the tests do not measure rendered pixels.
+- Focused tests: [MonthViewBars.dom.test.ts](../../../../tests/unit/presentation/display/MonthViewBars.dom.test.ts) covers a three-week event's bar per row and column spans, rounded and square ends, lane assignment and reuse, the no-overlap invariant, single-day pills under the lanes, and the overflow counts. The bars' placement is read from `data-bar-*` attributes and the grid styles; the tests do not measure rendered pixels.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.

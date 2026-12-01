@@ -4,7 +4,7 @@ import { Check } from 'lucide-vue-next';
 import { THEMES, type Theme } from '@wow-two-beta/fe/foundation/themes';
 import { findArchetype } from '../content/layouts';
 import { isDark, themeId } from '../theme';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import LayoutWire from '../wire/LayoutWire.vue';
 
 const Swatches = [
@@ -109,8 +109,8 @@ const previewSpecs = [findArchetype('studio-three-pane')!, findArchetype('canvas
     </section>
 
     <div class="flex flex-wrap gap-6">
-      <ChoiceChips v-model="status" label="Status" :options="statusOptions" />
-      <ChoiceChips v-model="tag" label="Tag" :options="tagOptions" />
+      <ChoicePills v-model="status" label="Status" :options="statusOptions" />
+      <ChoicePills v-model="tag" label="Tag" :options="tagOptions" />
     </div>
 
     <p class="text-sm text-muted-foreground">{{ visible.length }} themes</p>

@@ -29,7 +29,7 @@ interface ConsolePreviewPost {
 import { computed, ref } from 'vue';
 import { CalendarDays, Clock3, LayoutList, ListFilter } from 'lucide-vue-next';
 
-import { Badge, Card, EmptyState } from '@wow-two-beta/fe/presentation/display';
+import { InertPill, Card, EmptyState } from '@wow-two-beta/fe/presentation/display';
 import { SearchInput, ToggleGroup, ToggleInput } from '@wow-two-beta/fe/presentation/forms';
 
 import organ from './assets/organ.webp';
@@ -108,7 +108,7 @@ const shown = computed(() => {
       <ul aria-label="Posts" class="divide-y divide-border">
         <li v-for="post in shown" :key="post.title" class="flex flex-wrap items-center justify-between gap-2 p-3">
           <span class="text-sm font-medium">{{ post.title }}</span>
-          <Badge variant="outline">{{ post.category }}</Badge>
+          <InertPill variant="outline">{{ post.category }}</InertPill>
         </li>
       </ul>
     </Card>
@@ -125,13 +125,13 @@ const shown = computed(() => {
             class="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black/95 via-black/70 to-transparent"
           ></div>
           <div class="relative flex min-h-29 flex-col items-start gap-2 p-4 text-white">
-            <Badge
+            <InertPill
               size="sm"
               :variant="post.category === 'Event' ? 'success' : 'neutral'"
               class="bg-black/45 text-white ring-1 ring-inset ring-white/30"
             >
               {{ post.category }}
-            </Badge>
+            </InertPill>
             <h3 class="line-clamp-2 text-sm leading-snug font-semibold">{{ post.title }}</h3>
             <div class="mt-auto flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/85">
               <span v-if="post.date" class="inline-flex items-center gap-1">

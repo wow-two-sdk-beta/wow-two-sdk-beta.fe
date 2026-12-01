@@ -212,8 +212,8 @@ describe('MultiSelectPicker closed trigger', () => {
       ]);
   }
 
-  function chips(): string[] {
-    return [...document.querySelectorAll('button span.bg-muted')].map((chip) => chip.textContent!.trim());
+  function pills(): string[] {
+    return [...document.querySelectorAll('button span.bg-muted')].map((pill) => pill.textContent!.trim());
   }
 
   it('labels preselected rows before any open', async () => {
@@ -221,7 +221,7 @@ describe('MultiSelectPicker closed trigger', () => {
     await nextTick();
 
     expect(document.querySelector('[role=listbox]')).toBeNull();
-    expect(chips()).toEqual(['Alpha', 'Beta']);
+    expect(pills()).toEqual(['Alpha', 'Beta']);
   });
 
   it('follows outside value changes and async rows', async () => {
@@ -232,10 +232,10 @@ describe('MultiSelectPicker closed trigger', () => {
 
     rows.value = Rows;
     await nextTick();
-    expect(chips()).toEqual(['Gamma']);
+    expect(pills()).toEqual(['Gamma']);
 
     values.value = ['b', 'c'];
     await nextTick();
-    expect(chips()).toEqual(['Beta', 'Gamma']);
+    expect(pills()).toEqual(['Beta', 'Gamma']);
   });
 });

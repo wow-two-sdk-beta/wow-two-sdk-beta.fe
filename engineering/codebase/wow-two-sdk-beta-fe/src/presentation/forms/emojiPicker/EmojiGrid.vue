@@ -13,7 +13,7 @@ export interface EmojiGridProps {
   /** The tile scale. */
   readonly size: EmojiPickerSize;
 
-  /** The tile frame — rounded chip or circle. */
+  /** The tile frame — rounded pill or circle. */
   readonly shape: EmojiTileShape;
 
   /** The muted hint shown when `emojis` is empty. */

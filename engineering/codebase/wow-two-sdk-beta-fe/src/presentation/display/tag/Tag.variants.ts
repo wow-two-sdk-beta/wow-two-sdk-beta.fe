@@ -2,7 +2,7 @@ import { tv, type VariantProps } from '../../../foundation/styles';
 
 /** Defines the Tag color treatment. */
 export const TagVariant = {
-  /** Refers to the neutral bordered chip. */
+  /** Refers to the neutral bordered pill. */
   Neutral: 'neutral',
   /** Refers to the primary brand tint. */
   Brand: 'brand',

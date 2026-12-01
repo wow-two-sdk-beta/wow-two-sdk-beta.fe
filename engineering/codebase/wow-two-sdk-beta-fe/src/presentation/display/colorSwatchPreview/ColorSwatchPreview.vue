@@ -32,7 +32,7 @@ import type { ClassValue } from 'clsx';
 import { cn } from '../../../foundation/styles';
 import { colorSwatchVariants } from './ColorSwatchPreview.variants';
 
-/** Renders a color chip over a checkerboard backdrop — a `<button>` when given a click listener, else a `<div>`. */
+/** Renders a color pill over a checkerboard backdrop — a `<button>` when given a click listener, else a `<div>`. */
 /* `inheritAttrs: false` so `class` folds into the component's own `cn()` call — plain fallthrough
    appends outside it and loses tailwind-merge conflict resolution. */
 defineOptions({ name: 'ColorSwatchPreview', inheritAttrs: false });

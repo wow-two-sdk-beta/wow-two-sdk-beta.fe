@@ -12,7 +12,7 @@ export const ButtonVariant = {
   Outline: 'outline',
   /** Refers to a borderless, transparent-at-rest button. */
   Ghost: 'ghost',
-  /** Refers to a borderless button that reveals a bordered chip on hover/focus. */
+  /** Refers to a borderless button that reveals a bordered pill on hover/focus. */
   Reveal: 'reveal',
   /** Refers to an inline text link. */
   Link: 'link',
@@ -69,7 +69,7 @@ export const buttonVariants = tv({
       surface: '',
       outline: 'bg-transparent',
       ghost: 'bg-transparent',
-      // Borderless + transparent at rest; on hover / focus-visible a bordered chip is
+      // Borderless + transparent at rest; on hover / focus-visible a bordered pill is
       // revealed (border + bg + foreground text). Per-tone reveal target set via
       // compoundVariants below. Pairs with `hoverSlot` for the icon-swap affordance.
       reveal: 'bg-transparent border-transparent',
@@ -261,9 +261,9 @@ export const buttonVariants = tv({
       class: 'text-warning-soft-foreground hover:bg-warning/10 active:bg-warning/15',
     },
 
-    // === REVEAL × tone (idle: muted transparent · hover/focus-visible: bordered chip revealed) ===
+    // === REVEAL × tone (idle: muted transparent · hover/focus-visible: bordered pill revealed) ===
     // Idle text sits at reduced emphasis (muted-foreground / tone-tinted); hover & focus-visible
-    // resolve the border + a surface background + full-emphasis foreground so a bordered chip
+    // resolve the border + a surface background + full-emphasis foreground so a bordered pill
     // "appears". neutral is the common case (borderless icon affordance).
     /* The `/70` idle alpha is the intended de-emphasis and is kept; only the token under it
        changes, which is what lifts idle `warning` off 1.56:1. */

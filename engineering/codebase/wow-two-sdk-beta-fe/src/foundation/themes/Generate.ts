@@ -197,7 +197,7 @@ function buildMode(
   const mutedFg = nudgeForeground({ l: isDark ? 0.72 : 0.5, c: nc * 2.5, h: nh }, muted, AaText);
   const subtleFg = nudgeForeground({ l: isDark ? 0.55 : 0.62, c: nc * 2, h: nh }, background, AaText);
 
-  // Inverse = flipped surface (dark chip on light theme, light chip on dark theme).
+  // Inverse = flipped surface (dark pill on light theme, light pill on dark theme).
   const inverse: Oklch = isDark ? { l: 0.96, c: nc, h: nh } : { l: 0.2, c: nc * 2, h: nh };
   const inverseFg = nudgeForeground({ l: isDark ? 0.18 : 0.97, c: nc, h: nh }, inverse, AaText);
 

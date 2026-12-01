@@ -5,7 +5,7 @@ import { Archetypes, findArchetype } from '../content/layouts';
 import { OptionLabels, type Device, type LayoutSpec } from '../content/model';
 import { SpecKeys, SpecOptions, specFromQuery, specToQuery } from '../content/specQuery';
 import { href, replaceQuery, route } from '../router';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import LayoutWire from '../wire/LayoutWire.vue';
 import ExportBlock from '../shell/ExportBlock.vue';
 import { scaffold } from '../content/scaffold';
@@ -104,8 +104,8 @@ const frameWidth = computed(() =>
           </option>
         </select>
       </label>
-      <ChoiceChips v-model="device" label="Device" :options="OptionLabels.device" />
-      <ChoiceChips
+      <ChoicePills v-model="device" label="Device" :options="OptionLabels.device" />
+      <ChoicePills
         v-for="key in SpecKeys"
         :key="key"
         :label="Labels[key]"

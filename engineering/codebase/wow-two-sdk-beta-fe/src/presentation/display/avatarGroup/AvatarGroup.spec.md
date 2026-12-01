@@ -1,6 +1,6 @@
 # AvatarGroup
 
-Renders a stack of overlapping `Avatar` children, with a "+N more" chip once they exceed `max`.
+Renders a stack of overlapping `Avatar` children, with a "+N more" pill once they exceed `max`.
 
 Source: [AvatarGroup.vue](AvatarGroup.vue).
 

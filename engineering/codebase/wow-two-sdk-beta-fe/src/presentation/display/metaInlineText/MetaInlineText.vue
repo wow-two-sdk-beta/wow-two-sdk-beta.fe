@@ -13,7 +13,7 @@ import InlineLayout from '../../layout/inlineLayout/InlineLayout.vue';
 /**
  * Renders an inline row of meta items with an optional trailing actions slot.
  *
- * The recurring drawer / card "meta row": badges, metric chips and status left, action buttons right.
+ * The recurring drawer / card "meta row": badges, metric pills and status left, action buttons right.
  */
 defineOptions({ name: 'MetaInlineText', inheritAttrs: false });
 

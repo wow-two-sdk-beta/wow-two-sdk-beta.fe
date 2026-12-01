@@ -131,7 +131,7 @@
   background: var(--w-accent);
   border-color: transparent;
 }
-.wchip {
+.wpill {
   display: block;
   flex-shrink: 0;
   width: calc(var(--u) * 3.4);
@@ -140,7 +140,7 @@
   background: var(--w-ink-soft);
   border: 1px solid var(--w-line);
 }
-.wchip-on {
+.wpill-on {
   background: var(--w-accent-soft);
   border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
 }

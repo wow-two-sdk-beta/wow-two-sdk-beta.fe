@@ -2,7 +2,7 @@
 import type { AiBrand } from './AiBrands';
 
 export interface AiBrandMarkProps {
-  /** The brand to draw. Wins over `provider` and `model`; `null` draws the neutral chip. */
+  /** The brand to draw. Wins over `provider` and `model`; `null` draws the neutral pill. */
   readonly brand?: AiBrand | null;
 
   /** The operator's provider key (`anthropic`, `openai`…), resolved to a brand when `brand` is absent. */
@@ -34,7 +34,7 @@ import { aiBrandIdToken, aiBrandMarkData } from './AiBrandMarkData';
 
 /**
  * Draws the mark of the AI brand that named a model — Claude, Gemini, OpenAI and the other providers — or, for a brand
- * it does not know, a neutral chip with a processor glyph, never an empty box.
+ * it does not know, a neutral pill with a processor glyph, never an empty box.
  *
  * - `brand` draws that brand; without it, `provider` and `model` resolve one (`resolveAiBrand`).
  * - Without `label` the mark is decorative (`aria-hidden`); with it, `role="img"` and `aria-label`.
@@ -56,7 +56,7 @@ const resolvedBrand = computed<AiBrand | null>(() =>
   props.brand !== undefined ? props.brand : resolveAiBrand({ provider: props.provider, model: props.model }),
 );
 
-/** The drawn art, or `null` for the chip. A brand without a color mark draws its mono art under `color`. */
+/** The drawn art, or `null` for the pill. A brand without a color mark draws its mono art under `color`. */
 const drawn = computed(() => {
   if (resolvedBrand.value === null) return null;
   const entry = aiBrandMarkData[resolvedBrand.value];

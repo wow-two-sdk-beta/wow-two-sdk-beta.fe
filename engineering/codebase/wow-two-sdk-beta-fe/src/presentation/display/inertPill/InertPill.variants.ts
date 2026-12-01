@@ -1,7 +1,7 @@
 import { tv, Size, type VariantProps } from '../../../foundation/styles';
 
-/** Defines the Badge color treatment. */
-export const BadgeVariant = {
+/** Defines the InertPill color treatment. */
+export const InertPillVariant = {
   /** Refers to the neutral grey fill. */
   Neutral: 'neutral',
   /** Refers to the primary brand tint. */
@@ -26,10 +26,10 @@ export const BadgeVariant = {
   GlassSuccess: 'glassSuccess',
 } as const;
 
-export type BadgeVariant = (typeof BadgeVariant)[keyof typeof BadgeVariant];
+export type InertPillVariant = (typeof InertPillVariant)[keyof typeof InertPillVariant];
 
-/** Defines the Badge outline's line style; it shows wherever the pill draws a border. */
-export const BadgeBorderStyle = {
+/** Defines the InertPill outline's line style; it shows wherever the pill draws a border. */
+export const InertPillBorderStyle = {
   /** Refers to a solid outline. */
   Solid: 'solid',
   /** Refers to a dashed outline — a state that has not happened, such as nothing applied. */
@@ -38,9 +38,9 @@ export const BadgeBorderStyle = {
   Dotted: 'dotted',
 } as const;
 
-export type BadgeBorderStyle = (typeof BadgeBorderStyle)[keyof typeof BadgeBorderStyle];
+export type InertPillBorderStyle = (typeof InertPillBorderStyle)[keyof typeof InertPillBorderStyle];
 
-export const badgeVariants = tv({
+export const inertPillVariants = tv({
   base: 'inline-flex max-w-full items-center rounded-full font-semibold',
   variants: {
     variant: {
@@ -98,31 +98,36 @@ export const badgeVariants = tv({
 });
 
 /** Pulls the leading icon back by its glyph's side bearing, so its ink gap matches the label's end gap. */
-export const badgeLeadingInset = '-ms-[1.5px]';
+export const inertPillLeadingInset = '-ms-[1.5px]';
 
 /** The leading icon's box per size step; an icon the caller sizes itself keeps its own size. */
-export const badgeLeadingSize = {
+export const inertPillLeadingSize = {
   sm: '[&>svg]:size-3',
   md: '[&>svg]:size-3.5',
   lg: '[&>svg]:size-4',
 } as const;
 
 /** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — glass included. */
-export function isTintedBadge(variant: BadgeVariant): boolean {
+export function isTintedInertPill(variant: InertPillVariant): boolean {
   return variant !== 'neutral' && variant !== 'outline' && variant !== 'surface' && variant !== 'quiet';
 }
 
-export type BadgeVariants = VariantProps<typeof badgeVariants>;
+export type InertPillVariants = VariantProps<typeof inertPillVariants>;
 
 /* Compile-time lock: enum values ≡ tv variant value-set (drift = type error). */
 type AssertExact<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
-const _assertBadgeVariant: AssertExact<BadgeVariant, NonNullable<VariantProps<typeof badgeVariants>['variant']>> = true;
-const _assertBadgeBorderStyle: AssertExact<
-  BadgeBorderStyle,
-  NonNullable<VariantProps<typeof badgeVariants>['borderStyle']>
+const _assertInertPillVariant: AssertExact<
+  InertPillVariant,
+  NonNullable<VariantProps<typeof inertPillVariants>['variant']>
+> = true;
+const _assertInertPillBorderStyle: AssertExact<
+  InertPillBorderStyle,
+  NonNullable<VariantProps<typeof inertPillVariants>['borderStyle']>
 > = true;
 /* `size` prop adopts the shared 5-member `Size`; the tv axis only styles sm/md/lg (widening is intentional). */
-const _assertBadgeSize: [NonNullable<VariantProps<typeof badgeVariants>['size']>] extends [Size] ? true : never = true;
-void _assertBadgeVariant;
-void _assertBadgeBorderStyle;
-void _assertBadgeSize;
+const _assertInertPillSize: [NonNullable<VariantProps<typeof inertPillVariants>['size']>] extends [Size]
+  ? true
+  : never = true;
+void _assertInertPillVariant;
+void _assertInertPillBorderStyle;
+void _assertInertPillSize;

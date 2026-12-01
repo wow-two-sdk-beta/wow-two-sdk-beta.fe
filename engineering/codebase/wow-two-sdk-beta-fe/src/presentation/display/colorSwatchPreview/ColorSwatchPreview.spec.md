@@ -1,6 +1,6 @@
 # ColorSwatchPreview
 
-Renders a color chip over a checkerboard backdrop — a `<button>` when given a click listener, else a `<div>`.
+Renders a color pill over a checkerboard backdrop — a `<button>` when given a click listener, else a `<div>`.
 
 Source: [ColorSwatchPreview.vue](ColorSwatchPreview.vue).
 

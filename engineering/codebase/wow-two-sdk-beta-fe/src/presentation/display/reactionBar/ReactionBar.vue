@@ -3,7 +3,7 @@ export interface Reaction {
   /** Stable id (typically the emoji or shortcode). */
   readonly key: string;
 
-  /** Emoji displayed in the chip. Rich content → the `emoji` scoped slot. */
+  /** Emoji displayed in the pill. Rich content → the `emoji` scoped slot. */
   readonly emoji: string | number;
 
   /** Total count of users who reacted. */
@@ -12,7 +12,7 @@ export interface Reaction {
   /** Whether the current viewer has reacted with this. */
   readonly isReactedByMe?: boolean;
 
-  /** Optional list of user names — surfaced in the chip's `title`. */
+  /** Optional list of user names — surfaced in the pill's `title`. */
   readonly users?: ReadonlyArray<string>;
 }
 
@@ -25,7 +25,7 @@ export interface ReactionBarProps {
   /** The compact mode — emoji only, no counts. */
   readonly isCompact?: boolean;
 
-  /** The empty-chip visibility — renders chips with `count === 0`. Default false. */
+  /** The empty-pill visibility — renders pills with `count === 0`. Default false. */
   readonly hasEmpty?: boolean;
 }
 </script>
@@ -40,20 +40,20 @@ import { dataAttr } from '../../../foundation/dom';
 const locale = useLocale();
 
 /**
- * Renders a row of reaction chips with an optional trailing add-reaction button.
+ * Renders a row of reaction pills with an optional trailing add-reaction button.
  *
- * Each chip emits `@react` with its key; the trailing `+` emits `@add` to open a picker. Pair with
+ * Each pill emits `@react` with its key; the trailing `+` emits `@add` to open a picker. Pair with
  * `forms/ReactionPicker` to wire the add flow.
  */
 defineOptions({ name: 'ReactionBar', inheritAttrs: false });
 
 /**
- * React typed `Reaction.emoji` as a `ReactNode`, so a chip could hold a custom
+ * React typed `Reaction.emoji` as a `ReactNode`, so a pill could hold a custom
  * glyph. The prop keeps the scalar form and the per-row node becomes a scoped
  * slot whose fallback is the default rendering.
  */
 defineSlots<{
-  /** The chip glyph override, per reaction. */
+  /** The pill glyph override, per reaction. */
   emoji(props: { reaction: Reaction; index: number }): unknown;
 }>();
 
@@ -68,7 +68,7 @@ const props = withDefaults(defineProps<ReactionBarProps>(), {
 });
 
 const emit = defineEmits<{
-  /** Fires when the reader toggles a reaction chip, with that chip's key. */
+  /** Fires when the reader toggles a reaction pill, with that pill's key. */
   react: [key: string];
 
   /** Fires when the trailing "add" button is activated (opens a picker). */
@@ -88,8 +88,8 @@ const hasAdd = () => props.hasAddButton && Boolean(instance?.vnode.props?.onAdd)
 
 const visible = computed(() => (props.hasEmpty ? props.reactions : props.reactions.filter((r) => r.count > 0)));
 
-/** Was React's private `ReactionChip` component — a class map is all it carried. */
-const chipClasses = (reaction: Reaction): string =>
+/** Was React's private `ReactionPill` component — a class map is all it carried. */
+const pillClasses = (reaction: Reaction): string =>
   cn(
     'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs leading-none transition-colors',
     'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
@@ -98,7 +98,7 @@ const chipClasses = (reaction: Reaction): string =>
       : 'border-border bg-background hover:bg-muted active:bg-muted',
   );
 
-const chipTitle = (reaction: Reaction): string | undefined =>
+const pillTitle = (reaction: Reaction): string | undefined =>
   reaction.users?.length ? reaction.users.join(', ') : undefined;
 
 const classes = computed(() => cn('inline-flex flex-wrap items-center gap-1', attrs.class as string | undefined));
@@ -125,8 +125,8 @@ defineExpose({ el });
       :key="reaction.key"
       type="button"
       :data-active="dataAttr(reaction.isReactedByMe)"
-      :title="chipTitle(reaction)"
-      :class="chipClasses(reaction)"
+      :title="pillTitle(reaction)"
+      :class="pillClasses(reaction)"
       @click="emit('react', reaction.key)"
     >
       <span class="text-sm leading-none">

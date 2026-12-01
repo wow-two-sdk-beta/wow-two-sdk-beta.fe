@@ -49,24 +49,24 @@ describe('MultiSelectPickerTags', () => {
 
   /*
    * Rows register their label only while the panel is mounted, so before the first open the
-   * trigger had nothing but the raw key — and the chip carried `bg-muted` on a `bg-popover`
+   * trigger had nothing but the raw key — and the pill carried `bg-muted` on a `bg-popover`
    * trigger, which is the same color in several shipped themes. Selections read as an empty
    * trigger. `getOptionLabel` is the closed-trigger resolver; the border is what keeps the
-   * chip visible when the two surfaces collide.
+   * pill visible when the two surfaces collide.
    */
-  it('labels a preselected value from getOptionLabel and gives the chip an edge', async () => {
+  it('labels a preselected value from getOptionLabel and gives the pill an edge', async () => {
     const wrapper = mountTrigger(['a', 'b']);
     await nextTick();
 
-    const chips = wrapper.findAll('span.bg-muted');
-    expect(chips).toHaveLength(2);
-    expect(chips.map((c) => c.text().trim())).toEqual(['Alpha', 'Beta']);
-    expect(chips[0]?.classes(), 'chip has no border to separate it from the trigger').toContain('border-border');
+    const pills = wrapper.findAll('span.bg-muted');
+    expect(pills).toHaveLength(2);
+    expect(pills.map((c) => c.text().trim())).toEqual(['Alpha', 'Beta']);
+    expect(pills[0]?.classes(), 'pill has no border to separate it from the trigger').toContain('border-border');
   });
 
   /*
    * Past the budget the rest collapse into a `+N` summary. It must not be reachable or
-   * chip-shaped: a rounded, filled, removable-looking `+N` reads as one more selection.
+   * pill-shaped: a rounded, filled, removable-looking `+N` reads as one more selection.
    */
   it('collapses past max-visible-tags into a non-interactive +N block', async () => {
     const wrapper = mountTrigger(['a', 'b', 'c', 'd', 'e'], 2);
@@ -80,11 +80,11 @@ describe('MultiSelectPickerTags', () => {
     expect(overflow?.attributes('role'), '+N is exposed as a control').toBeUndefined();
     expect(overflow?.classes().join(' ')).not.toMatch(/rounded|bg-muted/);
 
-    /* One remove button per VISIBLE chip — the collapsed values contribute none. */
+    /* One remove button per VISIBLE pill — the collapsed values contribute none. */
     expect(wrapper.findAll('[role="button"]')).toHaveLength(2);
   });
 
-  it('renders every chip when no budget is set', async () => {
+  it('renders every pill when no budget is set', async () => {
     const wrapper = mountTrigger(['a', 'b', 'c', 'd', 'e']);
     await nextTick();
 

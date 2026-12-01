@@ -14,7 +14,7 @@ import AutoGroup from '../gallery/AutoGroup.vue';
 import { displayExamples } from '../gallery/fixtures/DisplayExamples';
 
 const {
-  Badge,
+  InertPill,
   CountBadge,
   Tag,
   Avatar,
@@ -131,7 +131,7 @@ function applyMove(move: {
 }
 
 const covered = [
-  'Badge',
+  'InertPill',
   'CountBadge',
   'Tag',
   'Avatar',
@@ -276,15 +276,15 @@ const mediaIndex = ref(0);
   <div class="space-y-6">
     <h2 class="font-mono text-sm font-bold uppercase tracking-wide">display</h2>
 
-    <Demo name="Badge" note="variant × size">
+    <Demo name="InertPill" note="variant × size">
       <Matrix row-axis="variant" col-axis="size" :rows="BADGE_VARIANTS" :cols="['sm', 'md', 'lg']">
         <template #default="{ row, col }">
-          <Badge :variant="row as never" :size="col as never">badge</Badge>
+          <InertPill :variant="row as never" :size="col as never">badge</InertPill>
         </template>
       </Matrix>
     </Demo>
 
-    <Demo name="Badge glass" note="glass · glassSuccess over imagery, light and dark; isShrinkable in a 120 px row">
+    <Demo name="InertPill glass" note="glass · glassSuccess over imagery, light and dark; isShrinkable in a 120 px row">
       <div class="flex flex-wrap gap-3">
         <div
           v-for="theme in ['', 'dark']"
@@ -294,17 +294,17 @@ const mediaIndex = ref(0);
           style="background: linear-gradient(135deg, #f5d0a9, #7fb6e8 55%, #3b3f6b)"
         >
           <div class="flex flex-nowrap items-center gap-1.5" style="width: 120px">
-            <Badge variant="glass"
-              ><template #leading><Icon :icon="Calendar" :size="14" /></template>event</Badge
+            <InertPill variant="glass"
+              ><template #leading><Icon :icon="Calendar" :size="14" /></template>event</InertPill
             >
-            <Badge variant="glassSuccess" is-shrinkable
+            <InertPill variant="glassSuccess" is-shrinkable
               ><template #leading><Icon :icon="Shapes" :size="14" /></template>contemporary exhibitions and
-              installations</Badge
+              installations</InertPill
             >
           </div>
           <div class="mt-2 flex gap-1.5">
-            <Badge variant="glass" is-outlined detail="3">posts</Badge>
-            <Badge variant="glassSuccess" is-outlined border-style="dashed">ok</Badge>
+            <InertPill variant="glass" is-outlined detail="3">posts</InertPill>
+            <InertPill variant="glassSuccess" is-outlined border-style="dashed">ok</InertPill>
           </div>
         </div>
       </div>
@@ -320,7 +320,7 @@ const mediaIndex = ref(0);
 
     <Demo
       name="AiBrandMark"
-      note="brand × variant (color draws the mono mark where the source has no color one) · resolved from provider and model · the neutral chip"
+      note="brand × variant (color draws the mono mark where the source has no color one) · resolved from provider and model · the neutral pill"
     >
       <Matrix row-axis="brand" col-axis="variant" :rows="AiBrandIds" :cols="['color', 'mono']">
         <template #default="{ row, col }">
@@ -464,7 +464,7 @@ const mediaIndex = ref(0);
         </div>
       </Demo>
 
-      <Demo name="AvatarGroup" note="max 3 — overflow becomes a +N chip">
+      <Demo name="AvatarGroup" note="max 3 — overflow becomes a +N pill">
         <AvatarGroup :max="3">
           <Avatar name="Ada Lovelace" />
           <Avatar name="Grace Hopper" />

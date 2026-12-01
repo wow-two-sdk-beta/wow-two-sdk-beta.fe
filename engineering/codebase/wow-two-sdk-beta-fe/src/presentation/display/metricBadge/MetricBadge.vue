@@ -17,11 +17,11 @@ export type MetricBadgeTone = (typeof MetricBadgeTone)[keyof typeof MetricBadgeT
 
 /** Defines the MetricBadge visual size. */
 export const MetricBadgeSize = {
-  /** Refers to the extra-small chip. */
+  /** Refers to the extra-small pill. */
   Xs: 'xs',
-  /** Refers to the small chip. */
+  /** Refers to the small pill. */
   Sm: 'sm',
-  /** Refers to the medium chip. */
+  /** Refers to the medium pill. */
   Md: 'md',
 } as const;
 
@@ -44,7 +44,7 @@ export interface MetricBadgeProps {
 /**
  * Tints the icon *and* the value.
  *
- * Tinting only the icon made `tone` a no-op on the icon-less chip — every tone
+ * Tinting only the icon made `tone` a no-op on the icon-less pill — every tone
  * emitted an identical class string. The value is the part a reader scans, so it
  * carries the tone whether or not an icon is supplied.
  *
@@ -71,7 +71,7 @@ import { computed, useAttrs, useTemplateRef } from 'vue';
 import { cn } from '../../../foundation/styles';
 
 /**
- * Renders an inline-flex label-value chip with a tone-tinted leading icon and an uppercase label.
+ * Renders an inline-flex label-value pill with a tone-tinted leading icon and an uppercase label.
  *
  * Used for stat strips. Distinct from `StatCard` (large KPI tile), `InfoRow` (justify-between two-column row), and
  * `Status` (dot + text).

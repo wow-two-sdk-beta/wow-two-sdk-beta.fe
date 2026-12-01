@@ -4,7 +4,7 @@ import { Guides, recommend } from '../content/guides';
 import { findArchetype } from '../content/layouts';
 import { specToQuery } from '../content/specQuery';
 import { href, route } from '../router';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import LayoutWire from '../wire/LayoutWire.vue';
 
 const guide = computed(() => Guides.find((entry) => entry.id === route.value.id) ?? Guides[0]!);
@@ -68,7 +68,7 @@ function optionsOf(index: number): Record<string, string> {
     <div class="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
       <section class="flex flex-col gap-4">
         <p class="text-sm text-muted-foreground">{{ guide.intro }}</p>
-        <ChoiceChips
+        <ChoicePills
           v-for="(question, index) in guide.questions"
           :key="question.id"
           :label="question.text"

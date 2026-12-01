@@ -111,7 +111,7 @@ describe('AiBrandMark — which brand', () => {
     byProvider.unmount();
   });
 
-  it('lets `brand` win over provider and model, and `null` force the chip', () => {
+  it('lets `brand` win over provider and model, and `null` force the pill', () => {
     const named = mount(AiBrandMark, { props: { brand: 'google', provider: 'anthropic', model: 'claude-haiku-5-5' } });
     expect(named.get('svg').attributes('data-ai-brand')).toBe('google');
     named.unmount();
@@ -134,21 +134,21 @@ describe('AiBrandMark — which brand', () => {
   });
 });
 
-describe('AiBrandMark — the neutral chip', () => {
+describe('AiBrandMark — the neutral pill', () => {
   it('draws a muted circle with a glyph for an unknown brand, never an empty box', () => {
     const wrapper = mount(AiBrandMark, { props: { provider: 'acme', size: 30 } });
-    const chip = wrapper.get('span');
-    expect(chip.attributes('data-ai-brand')).toBe('unknown');
-    expect(chip.classes()).toEqual(expect.arrayContaining(['rounded-full', 'bg-muted', 'text-muted-foreground']));
-    expect(chip.attributes('style')).toContain('width: 30px');
-    expect(chip.attributes('style')).toContain('height: 30px');
-    const glyph = chip.get('svg');
+    const pill = wrapper.get('span');
+    expect(pill.attributes('data-ai-brand')).toBe('unknown');
+    expect(pill.classes()).toEqual(expect.arrayContaining(['rounded-full', 'bg-muted', 'text-muted-foreground']));
+    expect(pill.attributes('style')).toContain('width: 30px');
+    expect(pill.attributes('style')).toContain('height: 30px');
+    const glyph = pill.get('svg');
     expect(glyph.attributes('width')).toBe('18');
     expect(glyph.attributes('aria-hidden')).toBe('true');
     wrapper.unmount();
   });
 
-  it('draws the chip when nothing names a brand', () => {
+  it('draws the pill when nothing names a brand', () => {
     const wrapper = mount(AiBrandMark);
     expect(wrapper.get('span').element.children.length).toBeGreaterThan(0);
     wrapper.unmount();
@@ -168,7 +168,7 @@ describe('AiBrandMark — accessible name', () => {
     }
   });
 
-  it('is an image named by the label, on a drawn mark and on the chip', () => {
+  it('is an image named by the label, on a drawn mark and on the pill', () => {
     const named: AiBrandMarkProps[] = [
       { brand: 'claude', label: 'Claude Haiku 5.5' },
       { provider: 'acme', label: 'Acme model' },

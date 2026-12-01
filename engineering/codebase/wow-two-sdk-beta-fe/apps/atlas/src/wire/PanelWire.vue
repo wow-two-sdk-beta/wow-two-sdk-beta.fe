@@ -62,8 +62,8 @@ defineProps<{
       <span class="wdot" />
     </div>
     <div v-if="role === 'detail'" class="wrow">
-      <span class="wchip wchip-on" />
-      <span class="wchip" />
+      <span class="wpill wpill-on" />
+      <span class="wpill" />
     </div>
     <span v-if="role === 'detail' && !isShort" class="wimg" style="height: calc(var(--u) * 6)" />
     <div v-for="section in range(isShort ? 1 : 3)" :key="section" class="wcol">

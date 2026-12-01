@@ -1,6 +1,6 @@
 # MultiSelectPickerTags
 
-Renders the selections as removable chips inside the trigger, collapsing the tail past `maxVisible` into `+N`.
+Renders the selections as removable pills inside the trigger, collapsing the tail past `maxVisible` into `+N`.
 
 Source: [MultiSelectPickerTags.vue](MultiSelectPickerTags.vue).
 
@@ -16,7 +16,7 @@ Public import: `import { MultiSelectPickerTags } from '@wow-two-beta/fe/presenta
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `placeholder` | `string \| number` | no | — | The content shown when no values are selected. Fill the `placeholder` slot for richer content. |
-| `maxVisible` | `number` | no | — | The number of chips rendered before the rest collapse into a `+N` block. Omit to render every selection. A declarative budget rather than a measured fit: the trigger wraps by default, so a measured overflow would never trigger, and measuring would put the chip strip behind a `ResizeObserver` frame — invisible until the browser paints. Capping is deterministic, renders identically on the server, and is the axis a caller actually wants to control. |
+| `maxVisible` | `number` | no | — | The number of pills rendered before the rest collapse into a `+N` block. Omit to render every selection. A declarative budget rather than a measured fit: the trigger wraps by default, so a measured overflow would never trigger, and measuring would put the pill strip behind a `ResizeObserver` frame — invisible until the browser paints. Capping is deterministic, renders identically on the server, and is the axis a caller actually wants to control. |
 
 ## Emits
 

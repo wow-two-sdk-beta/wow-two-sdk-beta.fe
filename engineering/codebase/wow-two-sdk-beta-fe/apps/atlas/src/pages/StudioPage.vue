@@ -2,7 +2,7 @@
 import { computed, shallowRef, watch } from 'vue';
 import { generateTheme, themeToCss, type ThemeSeed } from '@wow-two-beta/fe/foundation/themes';
 import { Button, CopyButton } from '@wow-two-beta/fe/presentation/actions';
-import { Badge, TabsGroup, TabsGroupList, TabsGroupPanel, TabsGroupTab } from '@wow-two-beta/fe/presentation/display';
+import { InertPill, TabsGroup, TabsGroupList, TabsGroupPanel, TabsGroupTab } from '@wow-two-beta/fe/presentation/display';
 import { SliderInput, TextInput } from '@wow-two-beta/fe/presentation/forms';
 import {
   DefaultSeed,
@@ -19,7 +19,7 @@ import {
 } from '../content/seedQuery';
 import { replaceQuery, route } from '../router';
 import { applyGeneratedSeed, generatedSeed, isDark, themeId, useThemePreviewCss } from '../theme';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import ContrastPanel from '../shell/ContrastPanel.vue';
 import ExportBlock from '../shell/ExportBlock.vue';
 import PreviewBoard from '../shell/PreviewBoard.vue';
@@ -139,25 +139,25 @@ const modeOptions = { light: 'Light', dark: 'Dark' };
             />
             <div class="h-2 rounded-full" :style="{ background: HueTrack }" aria-hidden="true" />
           </div>
-          <ChoiceChips
+          <ChoicePills
             label="Neutral temperature"
             :options="SeedOptions.neutralTemp"
             :model-value="seed.neutralTemp ?? 'neutral'"
             @update:model-value="(value) => update({ neutralTemp: value as ThemeSeed['neutralTemp'] })"
           />
-          <ChoiceChips
+          <ChoicePills
             label="Accent"
             :options="SeedOptions.accentMode"
             :model-value="seed.accentMode ?? 'complementary'"
             @update:model-value="(value) => update({ accentMode: value as ThemeSeed['accentMode'] })"
           />
-          <ChoiceChips
+          <ChoicePills
             label="Surface"
             :options="SeedOptions.surface"
             :model-value="seed.surface ?? 'crisp'"
             @update:model-value="(value) => update({ surface: value as ThemeSeed['surface'] })"
           />
-          <ChoiceChips
+          <ChoicePills
             label="Radius"
             :options="SeedOptions.radius"
             :model-value="seed.radius ?? 'md'"
@@ -168,9 +168,9 @@ const modeOptions = { light: 'Light', dark: 'Dark' };
         <section class="rounded-lg border border-border bg-card p-4" aria-label="Contrast">
           <div class="mb-3 flex items-center justify-between gap-2">
             <h2 class="text-sm font-semibold">Contrast</h2>
-            <Badge :variant="theme.meta.contrastAA ? 'success' : 'danger'" size="sm">
+            <InertPill :variant="theme.meta.contrastAA ? 'success' : 'danger'" size="sm">
               {{ theme.meta.contrastAA ? 'AA in both modes' : `${theme.meta.failures?.length ?? 0} failing` }}
-            </Badge>
+            </InertPill>
           </div>
           <ContrastPanel :theme="theme" />
         </section>
@@ -178,7 +178,7 @@ const modeOptions = { light: 'Light', dark: 'Dark' };
 
       <div class="flex min-w-0 flex-col gap-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <ChoiceChips
+          <ChoicePills
             label="Preview"
             :options="modeOptions"
             :model-value="previewMode"

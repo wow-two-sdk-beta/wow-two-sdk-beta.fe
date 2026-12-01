@@ -16,7 +16,7 @@ const event = (id: string, start: string, end: string): EventCalendarViewerEvent
   end: at(end),
 });
 
-/** Five events on one day, so a month cell draws four chips and a "+1 more", and one event spanning three days. */
+/** Five events on one day, so a month cell draws four pills and a "+1 more", and one event spanning three days. */
 const events = [
   ...Array.from({ length: 5 }, (_, index) =>
     event(`Talk ${index + 1}`, `2026-09-16T0${index + 1}:00Z`, `2026-09-16T0${index + 1}:30Z`),
@@ -59,11 +59,11 @@ describe('EventCalendarViewer under a fine pointer', () => {
     expect(box(named(buttons, 'Today')).height).toBe(28);
     expect(box(named(buttons, 'Previous'))).toEqual({ width: 28, height: 28 });
     expect(box(named(buttons, 'Next'))).toEqual({ width: 28, height: 28 });
-    // A date number is a small text button, and a chip a one-line label: neither grows without a finger.
+    // A date number is a small text button, and a pill a one-line label: neither grows without a finger.
     const date = buttons.find((button) => button.textContent?.trim() === '16')!;
     expect(box(date).height).toBeLessThan(24);
-    const chip = buttons.find((button) => button.getAttribute('aria-label')?.startsWith('Talk 1'))!;
-    expect(box(chip).height).toBeLessThan(24);
+    const pill = buttons.find((button) => button.getAttribute('aria-label')?.startsWith('Talk 1'))!;
+    expect(box(pill).height).toBeLessThan(24);
   });
 });
 
@@ -83,7 +83,7 @@ describe.skipIf(!canEmulateCoarsePointer)('EventCalendarViewer under a coarse po
   ]) {
     it(`gives every toolbar and month button a 44 x 44px hit area at ${size.width}px`, async () => {
       const buttons = await mountMonth(size);
-      // Toolbar: Today, previous, next, the five views. Grid: dates, chips, the bar, "+1 more".
+      // Toolbar: Today, previous, next, the five views. Grid: dates, pills, the bar, "+1 more".
       expect(buttons.some((button) => button.textContent?.includes('+1 more'))).toBe(true);
       expect(buttons.some((button) => button.hasAttribute('data-event-bar'))).toBe(true);
       expect(buttons.length).toBeGreaterThan(50);

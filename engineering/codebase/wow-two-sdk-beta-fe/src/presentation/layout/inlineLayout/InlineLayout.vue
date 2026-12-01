@@ -54,7 +54,7 @@ import { computed, useAttrs, useTemplateRef } from 'vue';
 import { cn } from '../../../foundation/styles';
 
 /**
- * Renders a wrapping horizontal row with a consistent gap. Use for chips/tag rows,
+ * Renders a wrapping horizontal row with a consistent gap. Use for pills/tag rows,
  * inline button groups, breadcrumb-like sequences.
  */
 defineOptions({ name: 'InlineLayout', inheritAttrs: false });

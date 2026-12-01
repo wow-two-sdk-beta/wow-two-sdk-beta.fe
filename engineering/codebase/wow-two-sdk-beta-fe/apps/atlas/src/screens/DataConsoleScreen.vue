@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, h, ref, shallowRef, watch } from 'vue';
 import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Badge, DataTable } from '@wow-two-beta/fe/presentation/display';
+import { InertPill, DataTable } from '@wow-two-beta/fe/presentation/display';
 import { SearchInput, ToggleGroup, ToggleInput } from '@wow-two-beta/fe/presentation/forms';
 import { Pagination } from '@wow-two-beta/fe/presentation/nav';
 
@@ -40,7 +40,7 @@ const Columns = [
     key: 'status',
     header: 'Status',
     accessor: (row: Listing) => row.status,
-    cell: (row: Listing) => h(Badge, { variant: StatusBadge[row.status], size: 'sm' }, () => row.status),
+    cell: (row: Listing) => h(InertPill, { variant: StatusBadge[row.status], size: 'sm' }, () => row.status),
   },
   {
     key: 'price',

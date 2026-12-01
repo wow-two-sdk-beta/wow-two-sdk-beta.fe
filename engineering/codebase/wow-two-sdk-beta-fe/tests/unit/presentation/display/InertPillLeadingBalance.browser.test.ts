@@ -3,7 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { h } from 'vue';
 import { Calendar, House, Tag } from 'lucide-vue-next';
 import { Icon, type IconAdapter } from '@src/foundation/icons';
-import { Badge, type BadgeProps } from '@src/presentation/display';
+import { InertPill, type InertPillProps } from '@src/presentation/display';
 import '@src/index.css';
 
 // Forced colours replace fills and borders with system colours, so the pill edge is not the one a reader sees.
@@ -36,15 +36,15 @@ function inkExtent(svg: SVGSVGElement): { left: number; right: number } {
 }
 
 /** Mounts one leading-icon pill and measures its ink gaps. */
-function measure(props: BadgeProps & { class?: string }, icon: IconAdapter): InkGaps {
+function measure(props: InertPillProps & { class?: string }, icon: IconAdapter): InkGaps {
   wrapper = mount(
-    { render: () => h(Badge, props, { default: () => 'events', leading: () => h(Icon, { icon }) }) },
+    { render: () => h(InertPill, props, { default: () => 'events', leading: () => h(Icon, { icon }) }) },
     { attachTo: document.body },
   );
-  const pill = document.body.querySelector<HTMLElement>('[data-badge-leading]')!.parentElement!;
-  const svg = pill.querySelector<SVGSVGElement>('[data-badge-leading] svg')!;
+  const pill = document.body.querySelector<HTMLElement>('[data-pill-leading]')!.parentElement!;
+  const svg = pill.querySelector<SVGSVGElement>('[data-pill-leading] svg')!;
   const range = document.createRange();
-  range.selectNodeContents(pill.querySelector('[data-badge-label]')!);
+  range.selectNodeContents(pill.querySelector('[data-pill-label]')!);
   const text = range.getBoundingClientRect();
   const box = pill.getBoundingClientRect();
   const style = getComputedStyle(pill);
@@ -68,23 +68,23 @@ const cases = [
     variants.flatMap((variant) =>
       Object.entries(icons).map(([iconName, icon]) => ({
         name: `${size} ${variant.name} ${iconName}`,
-        props: { ...variant.props, size } as BadgeProps & { class?: string },
+        props: { ...variant.props, size } as InertPillProps & { class?: string },
         icon,
       })),
     ),
   ),
   ...Object.entries(icons).map(([iconName, icon]) => ({
     name: `sm glass outlined px-2.5 ${iconName}`,
-    props: { variant: 'glass', isOutlined: true, size: 'sm', class: 'px-2.5' } as BadgeProps & { class?: string },
+    props: { variant: 'glass', isOutlined: true, size: 'sm', class: 'px-2.5' } as InertPillProps & { class?: string },
     icon,
   })),
 ];
 
-describe.skipIf(isForcedColors)('a badge with a leading icon', () => {
+describe.skipIf(isForcedColors)('a pill with a leading icon', () => {
   it.each(cases)('balances the icon side against the text side: $name', ({ name, props, icon }) => {
     const gaps = measure(props, icon);
     console.info(
-      `[badge-balance] ${name}: icon side ${gaps.iconSide.toFixed(2)}px, text side ${gaps.textSide.toFixed(2)}px, ` +
+      `[pill-balance] ${name}: icon side ${gaps.iconSide.toFixed(2)}px, text side ${gaps.textSide.toFixed(2)}px, ` +
         `icon to text ${gaps.between.toFixed(2)}px`,
     );
 

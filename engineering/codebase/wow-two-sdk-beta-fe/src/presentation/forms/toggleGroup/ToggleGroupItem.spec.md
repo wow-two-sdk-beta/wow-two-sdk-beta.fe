@@ -1,6 +1,6 @@
 # ToggleGroupItem
 
-Renders one toggle button of a `ToggleGroup` — a label with an optional leading icon and a trailing count, for facet and filter chips.
+Renders one toggle button of a `ToggleGroup` — a label with an optional leading icon and a trailing count, for facet and filter pills.
 
 Source: [ToggleGroupItem.vue](ToggleGroupItem.vue).
 

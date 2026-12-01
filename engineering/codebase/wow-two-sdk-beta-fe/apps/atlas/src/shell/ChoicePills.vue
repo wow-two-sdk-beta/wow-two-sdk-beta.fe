@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue';
 
-/** A labelled row of single-choice chips — the lab's and guides' option control. */
+/** A labelled row of single-choice pills — the lab's and guides' option control. */
 const props = defineProps<{
   label: string;
   options: Readonly<Record<string, string>>;

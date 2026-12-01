@@ -1,18 +1,18 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { Badge } from '@src/presentation/display';
+import { InertPill } from '@src/presentation/display';
 
-describe('Badge status form', () => {
-  it('keeps a plain label unwrapped, so existing badges render as before', () => {
-    const wrapper = mount(Badge, { slots: { default: 'Beta' } });
+describe('InertPill status form', () => {
+  it('keeps a plain label unwrapped, so existing pills render as before', () => {
+    const wrapper = mount(InertPill, { slots: { default: 'Beta' } });
     expect(wrapper.element.children).toHaveLength(0);
     expect(wrapper.text()).toBe('Beta');
     expect(wrapper.classes()).not.toContain('border');
   });
 
   it('puts a decorative leading icon before the label and the detail after it', () => {
-    const wrapper = mount(Badge, {
+    const wrapper = mount(InertPill, {
       props: { variant: 'warning', isOutlined: true, detail: 'v1.4.2' },
       slots: { default: 'prod', leading: () => h('svg', { 'data-icon': 'alert' }) },
     });
@@ -25,14 +25,14 @@ describe('Badge status form', () => {
   });
 
   it('mutes the detail on a neutral fill and keeps the tint on a tinted one', () => {
-    const neutral = mount(Badge, { props: { variant: 'surface', detail: '3' }, slots: { default: 'Hosts' } });
-    const tinted = mount(Badge, { props: { variant: 'danger', detail: 'failed' }, slots: { default: 'dev' } });
+    const neutral = mount(InertPill, { props: { variant: 'surface', detail: '3' }, slots: { default: 'Hosts' } });
+    const tinted = mount(InertPill, { props: { variant: 'danger', detail: 'failed' }, slots: { default: 'dev' } });
     expect(neutral.get('[data-detail]').classes()).toContain('text-muted-foreground');
     expect(tinted.get('[data-detail]').classes()).not.toContain('text-muted-foreground');
   });
 
   it('takes the detail slot over the prop', () => {
-    const wrapper = mount(Badge, {
+    const wrapper = mount(InertPill, {
       props: { detail: 'plain' },
       slots: { default: 'dev', detail: () => h('em', 'rich') },
     });
@@ -43,7 +43,7 @@ describe('Badge status form', () => {
     ['dashed', 'border-dashed'],
     ['dotted', 'border-dotted'],
   ] as const)('draws a %s outline', (borderStyle, className) => {
-    const wrapper = mount(Badge, {
+    const wrapper = mount(InertPill, {
       props: { variant: 'quiet', isOutlined: true, borderStyle },
       slots: { default: 'x' },
     });
@@ -51,11 +51,11 @@ describe('Badge status form', () => {
   });
 
   it('spins only the leading icon, and holds it still under reduced motion', () => {
-    const wrapper = mount(Badge, {
+    const wrapper = mount(InertPill, {
       props: { isSpinning: true },
       slots: { default: 'deploying', leading: () => h('svg') },
     });
-    const leading = wrapper.get('[data-badge-leading]');
+    const leading = wrapper.get('[data-pill-leading]');
     expect(leading.classes()).toEqual(expect.arrayContaining(['animate-spin', 'motion-reduce:animate-none']));
     expect(wrapper.classes()).not.toContain('animate-spin');
   });
@@ -66,12 +66,12 @@ describe('Badge status form', () => {
       ['md', 'px-2.5'],
       ['lg', 'px-3'],
     ] as const) {
-      const plain = mount(Badge, { props: { size }, slots: { default: 'x' } });
-      const withIcon = mount(Badge, { props: { size }, slots: { default: 'x', leading: () => h('svg') } });
+      const plain = mount(InertPill, { props: { size }, slots: { default: 'x' } });
+      const withIcon = mount(InertPill, { props: { size }, slots: { default: 'x', leading: () => h('svg') } });
       expect(plain.classes()).toContain(padding);
       expect(withIcon.classes()).toContain(padding);
       expect(withIcon.classes().filter((name) => name.startsWith('ps-'))).toEqual([]);
-      expect(withIcon.get('[data-badge-leading]').classes()).toContain('-ms-[1.5px]');
+      expect(withIcon.get('[data-pill-leading]').classes()).toContain('-ms-[1.5px]');
     }
   });
 });

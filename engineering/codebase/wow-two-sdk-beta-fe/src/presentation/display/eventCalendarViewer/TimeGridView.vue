@@ -132,9 +132,9 @@ function dayListTimeLabel(e: EventCalendarViewerEvent): string {
 }
 
 /*
- * The all-day strip grows to `MaxAllDayRows` rows of chips before folding the rest behind "+N more" — the
- * row count comes from measuring real wrapped layout (chip widths vary with their titles and the locale),
- * not an estimate. Every chip renders until measured (`allDayVisible` has no entry yet for the day), then
+ * The all-day strip grows to `MaxAllDayRows` rows of pills before folding the rest behind "+N more" — the
+ * row count comes from measuring real wrapped layout (pill widths vary with their titles and the locale),
+ * not an estimate. Every pill renders until measured (`allDayVisible` has no entry yet for the day), then
  * the measured count takes over; the "+N more" badge itself is excluded from the count via
  * `data-allday-more`, so re-measuring after it appears does not fold it into its own row.
  */
@@ -149,16 +149,16 @@ const gridEl = useTemplateRef<HTMLDivElement>('gridEl');
 function measureAllDay(): void {
   const next: Record<string, number> = {};
   for (const [day, el] of allDayRefs) {
-    const chips = Array.from(el.children).filter(
+    const pills = Array.from(el.children).filter(
       (child): child is HTMLElement => child instanceof HTMLElement && !child.hasAttribute('data-allday-more'),
     );
-    let visible = chips.length;
+    let visible = pills.length;
     let rows = 0;
     let lastTop = Number.NaN;
-    for (const [index, chip] of chips.entries()) {
-      if (chip.offsetTop !== lastTop) {
+    for (const [index, pill] of pills.entries()) {
+      if (pill.offsetTop !== lastTop) {
         rows += 1;
-        lastTop = chip.offsetTop;
+        lastTop = pill.offsetTop;
       }
       if (rows > MaxAllDayRows) {
         visible = index;
@@ -219,8 +219,8 @@ function dayHeaderLabel(d: Temporal.PlainDate): string {
   return formatDay(d, locale.locale.value, { weekday: 'short', day: 'numeric' });
 }
 
-/* A fixed chip height per breakpoint (`h-5` desktop, `max-sm:h-7` — 28px — phone, fix #6) gives the
-   measured-row logic a deterministic row boundary — a content-driven height would make every chip its
+/* A fixed pill height per breakpoint (`h-5` desktop, `max-sm:h-7` — 28px — phone, fix #6) gives the
+   measured-row logic a deterministic row boundary — a content-driven height would make every pill its
    own ambiguous "row". */
 function allDayClass(e: EventCalendarViewerEvent): string {
   return cn(
@@ -240,8 +240,8 @@ function eventStyle(item: CalendarEventLayout): StyleValue {
   };
 }
 
-/* A consumer-colored all-day chip gets the text pole that reads on its color. */
-function chipStyle(e: EventCalendarViewerEvent): StyleValue {
+/* A consumer-colored all-day pill gets the text pole that reads on its color. */
+function pillStyle(e: EventCalendarViewerEvent): StyleValue {
   return { background: e.color, color: readableForeground(e.color) ?? undefined };
 }
 
@@ -288,7 +288,7 @@ function onEvent(ev: MouseEvent, e: EventCalendarViewerEvent): void {
               class="flex w-full items-start gap-2 rounded-md p-2 text-left transition-colors hover:bg-muted active:bg-muted"
               @click="onEvent($event, e)"
             >
-              <span aria-hidden="true" class="mt-1 h-2 w-2 shrink-0 rounded-full" :style="chipStyle(e)" />
+              <span aria-hidden="true" class="mt-1 h-2 w-2 shrink-0 rounded-full" :style="pillStyle(e)" />
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-medium">{{
                   e.title ?? locale.t('EventCalendarViewer.untitled', undefined, '(no title)')
@@ -323,8 +323,8 @@ function onEvent(ev: MouseEvent, e: EventCalendarViewerEvent): void {
           <div v-for="d in dayDates" :key="`h-${d.toString()}`" :class="dayHeaderClass(d)">
             {{ dayHeaderLabel(d) }}
           </div>
-          <!-- All-day row: grows to `MaxAllDayRows` rows of chips, the rest behind "+N more"; never a fixed
-             height, so overflowing chips can never bleed into the hour grid below. -->
+          <!-- All-day row: grows to `MaxAllDayRows` rows of pills, the rest behind "+N more"; never a fixed
+             height, so overflowing pills can never bleed into the hour grid below. -->
           <div
             v-for="d in dayDates"
             :key="`ad-${d.toString()}`"
@@ -336,7 +336,7 @@ function onEvent(ev: MouseEvent, e: EventCalendarViewerEvent): void {
                 v-for="e in allDayVisibleEvents(d.toString())"
                 :key="e.id"
                 type="button"
-                :style="chipStyle(e)"
+                :style="pillStyle(e)"
                 :class="allDayClass(e)"
                 @click="onEvent($event, e)"
               >

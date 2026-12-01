@@ -18,7 +18,7 @@ Public import: `import { CountBadge } from '@wow-two-beta/fe/presentation/displa
 | `value` | `number` | yes | — | The numeric count. |
 | `max` | `number` | no | `99` | The cap value — shows "max+" when exceeded. Default 99. |
 | `canHideZero` | `boolean` | no | `true` | The hide-when-zero mode — hides entirely when count is 0. Default true. |
-| `variant` | `BadgeVariant` | no | `BadgeVariantValue.Danger` | The color treatment. the named `BadgeVariant` union it resolves to is used directly, because the SFC compiler cannot follow an indexed access into an imported interface. |
+| `variant` | `InertPillVariant` | no | `InertPillVariantValue.Danger` | The color treatment. the named `InertPillVariant` union it resolves to is used directly, because the SFC compiler cannot follow an indexed access into an imported interface. |
 
 ## Emits
 

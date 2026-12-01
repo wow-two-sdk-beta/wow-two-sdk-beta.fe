@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import type { VueWrapper } from '@vue/test-utils';
 import { Avatar } from '@src/presentation/display/avatar';
-import { Badge } from '@src/presentation/display/badge';
+import { InertPill } from '@src/presentation/display/inertPill';
 import { Card, CardBody, CardDescription, CardHeader, CardTitle } from '@src/presentation/display/card';
 import { Heading } from '@src/presentation/display/heading';
 import { LabelText } from '@src/presentation/display/labelText';
@@ -45,21 +45,21 @@ describe('text keeps its loaded box as a skeleton', () => {
 });
 
 describe('boxed components keep their size and radius', () => {
-  it('keeps a badge, a button and an icon button', async () => {
+  it('keeps a pill, a button and an icon button', async () => {
     wrapper = await expectRegionShapeParity(
       () =>
         h('div', { class: 'flex items-center gap-2' }, [
-          h(Badge, { class: 'badge', variant: 'success' }, () => 'Online'),
+          h(InertPill, { class: 'pill', variant: 'success' }, () => 'Online'),
           h(Button, { class: 'button' }, () => 'Add host'),
           h(Button, { class: 'icon', shape: 'circle', 'aria-label': 'Add' }, () =>
             h('svg', { class: 'size-4', viewBox: '0 0 16 16' }, h('path', { d: 'M8 2v12M2 8h12' })),
           ),
         ]),
-      ['.badge', '.button', '.icon'],
+      ['.pill', '.button', '.icon'],
     );
-    const badge = wrapper.element.querySelector('.badge')!;
-    if (isForcedColors) expect(getComputedStyle(badge).outlineStyle).toBe('solid');
-    else expect(getComputedStyle(badge).color).toBe('rgba(0, 0, 0, 0)');
+    const pill = wrapper.element.querySelector('.pill')!;
+    if (isForcedColors) expect(getComputedStyle(pill).outlineStyle).toBe('solid');
+    else expect(getComputedStyle(pill).color).toBe('rgba(0, 0, 0, 0)');
   });
 
   it('keeps an avatar disc and an avatar square', async () => {

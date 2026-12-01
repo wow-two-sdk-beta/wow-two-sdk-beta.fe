@@ -1,6 +1,6 @@
 # MultiSelectPickerItem
 
-Renders one togglable row of the panel, and registers the chip text the trigger shows for it.
+Renders one togglable row of the panel, and registers the pill text the trigger shows for it.
 
 Source: [MultiSelectPickerItem.vue](MultiSelectPickerItem.vue).
 
@@ -19,7 +19,7 @@ Public import: `import { MultiSelectPickerItem } from '@wow-two-beta/fe/presenta
 |---|---|---|---|---|
 | `value` | `string` | yes | — | The value this row contributes to the selection. |
 | `isDisabled` | `boolean` | no | `false` | The disabled state for this row. |
-| `label` | `string \| number` | no | — | The chip text registered for the trigger. Defaults to `value`. a slot cannot be captured into the label registry, so the scalar lives here and the default slot renders the row. |
+| `label` | `string \| number` | no | — | The pill text registered for the trigger. Defaults to `value`. a slot cannot be captured into the label registry, so the scalar lives here and the default slot renders the row. |
 
 ## Emits
 

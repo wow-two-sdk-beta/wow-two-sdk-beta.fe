@@ -2,7 +2,7 @@
 import type { IconAdapter } from '../../../foundation/icons';
 
 /** Defines the hint card for an option. */
-export interface ChipSelectOptionHint {
+export interface PillSelectOptionHint {
   /** The one-line definition under the label. */
   readonly description: string;
 
@@ -13,28 +13,28 @@ export interface ChipSelectOptionHint {
   readonly imageAlt?: string;
 }
 
-/** Defines one choice of a `ChipSelect`. */
-export interface ChipSelectOption {
+/** Defines one choice of a `PillSelect`. */
+export interface PillSelectOption {
   /** The value stored in the selection. */
   readonly value: string;
 
-  /** The text of the row and the accessible name of the option's chip. */
+  /** The text of the row and the accessible name of the option's pill. */
   readonly label: string;
 
   /** How many rows this value would match. The consumer counts; the control only renders it. */
   readonly count?: number;
 
-  /** The icon of the row and, alone, of the option's chip. An option without one shows its label on the chip. */
+  /** The icon of the row and, alone, of the option's pill. An option without one shows its label on the pill. */
   readonly icon?: IconAdapter;
 
-  /** The hint card for the row and its chip. Without it, the chip uses the label as its native title. */
-  readonly hint?: ChipSelectOptionHint;
+  /** The hint card for the row and its pill. Without it, the pill uses the label as its native title. */
+  readonly hint?: PillSelectOptionHint;
 }
 
-/** Defines props for the chip select. */
-export interface ChipSelectProps {
+/** Defines props for the pill select. */
+export interface PillSelectProps {
   /** The choices, in display order. */
-  readonly options: ReadonlyArray<ChipSelectOption>;
+  readonly options: ReadonlyArray<PillSelectOption>;
 
   /**
    * The chosen value of a single select (`null` for none), or the chosen values of a multiple one — the `v-model`
@@ -70,7 +70,7 @@ export interface ChipSelectProps {
   readonly selectedLabel?: string;
 
   /**
-   * The `+N` chip's accessible name; `{count}` marks the number of chosen options it stands for. Default
+   * The `+N` pill's accessible name; `{count}` marks the number of chosen options it stands for. Default
    * `"{count} more selected"`, localized.
    */
   readonly moreLabel?: string;
@@ -81,7 +81,7 @@ export interface ChipSelectProps {
   /** Whether dropdown rows show option hints. Default `true`. */
   readonly showRowHints?: boolean;
 
-  /** How long a chip or row waits before its hint card opens, in ms. Default: the tooltip's own, 700. */
+  /** How long a pill or row waits before its hint card opens, in ms. Default: the tooltip's own, 700. */
   readonly hintOpenDelay?: number;
 
   /** How long a hint card takes to fade in and out, in ms. Default: none — it appears and vanishes at once. */
@@ -91,14 +91,14 @@ export interface ChipSelectProps {
 /** The most chosen labels the field's accessible name lists; past it the name carries their number instead. */
 const NamedUpTo = 3;
 
-/** The slack, in px, a sub-pixel layout gets before a chip counts as not fitting. */
+/** The slack, in px, a sub-pixel layout gets before a pill counts as not fitting. */
 const FitTolerance = 0.5;
 
 /**
- * How many chips fit a field `available` px wide, or `null` when every one does. With some hidden the `+N` chip
- * takes `moreWidth` and one `gap` before it, so it counts against the room the visible chips share.
+ * How many pills fit a field `available` px wide, or `null` when every one does. With some hidden the `+N` pill
+ * takes `moreWidth` and one `gap` before it, so it counts against the room the visible pills share.
  */
-function chipsThatFit(widths: ReadonlyArray<number>, gap: number, moreWidth: number, available: number): number | null {
+function pillsThatFit(widths: ReadonlyArray<number>, gap: number, moreWidth: number, available: number): number | null {
   const total = widths.reduce((sum, width) => sum + width, 0) + gap * (widths.length - 1);
   if (total <= available + FitTolerance) return null;
   let used = moreWidth;
@@ -125,19 +125,19 @@ import { cn } from '../../../foundation/styles';
 import { Popover, PopoverContent, PopoverTrigger } from '../../overlays';
 import { ListboxPicker, ListboxPickerIndicator, ListboxPickerItem } from '../listboxPicker';
 import { selectTriggerVariants } from '../selectPicker/SelectPicker.variants';
-import ChipSelectChip from './ChipSelectChip.vue';
-import ChipSelectHint from './ChipSelectHint.vue';
+import PillSelectPill from './PillSelectPill.vue';
+import PillSelectHint from './PillSelectHint.vue';
 
 /**
- * Renders a choice as a single field — a combobox button holding the chosen options as chips, and a panel that lists
- * every option with its icon, label, count and a check. The chips are icons only; the ones the field has no room for
- * collapse into one `+N` chip, measured against the field's width. A multiple select toggles an option per click and
+ * Renders a choice as a single field — a combobox button holding the chosen options as pills, and a panel that lists
+ * every option with its icon, label, count and a check. The pills are icons only; the ones the field has no room for
+ * collapse into one `+N` pill, measured against the field's width. A multiple select toggles an option per click and
  * keeps the panel open; a single one picks one and closes, its "Any" row clearing the choice. An option's hint opens
- * when its chip is hovered. Rows show hints on hover and keyboard navigation when enabled.
+ * when its pill is hovered. Rows show hints on hover and keyboard navigation when enabled.
  */
-defineOptions({ name: 'ChipSelect', inheritAttrs: false });
+defineOptions({ name: 'PillSelect', inheritAttrs: false });
 
-const componentProps = withDefaults(defineProps<ChipSelectProps>(), {
+const componentProps = withDefaults(defineProps<PillSelectProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   isMultiple: false,
@@ -148,7 +148,7 @@ const componentProps = withDefaults(defineProps<ChipSelectProps>(), {
   hintOpenDelay: undefined,
   hintFadeDuration: undefined,
 });
-const props = useLocaleDefaults(componentProps, 'ChipSelect', {
+const props = useLocaleDefaults(componentProps, 'PillSelect', {
   anyLabel: 'Any',
   selectedLabel: '{count} selected',
   moreLabel: '{count} more selected',
@@ -162,12 +162,12 @@ const emit = defineEmits<{
 
 defineSlots<{
   /** Custom content for an option's hint. The surface identifies the tooltip's anchor. */
-  hint?(props: { option: ChipSelectOption; surface: 'chip' | 'row' }): unknown;
+  hint?(props: { option: PillSelectOption; surface: 'pill' | 'row' }): unknown;
 }>();
 
 const attrs = useAttrs();
 const formatters = useLocaleFormatters();
-const listboxId = useId('chip-select');
+const listboxId = useId('pill-select');
 
 const valueCtl = useControlled<string | ReadonlyArray<string> | null>({
   controlled: () => props.modelValue,
@@ -182,7 +182,7 @@ const chosenValues = computed<ReadonlyArray<string>>(() => {
   return typeof value === 'string' ? [value] : value;
 });
 
-/** The chosen options, in the select's display order — the chips and the field's name read this. */
+/** The chosen options, in the select's display order — the pills and the field's name read this. */
 const chosenOptions = computed(() => props.options.filter((option) => chosenValues.value.includes(option.value)));
 
 /** The listbox's value: the set when `isMultiple`, the key otherwise, where the empty key is the "Any" row. */
@@ -207,7 +207,7 @@ const fieldName = computed(() => {
 const isOpen = shallowRef(false);
 
 /** Whether the option is not chosen and holds no rows — its `count` is exactly `0` — so its row reads muted. */
-function isEmpty(option: ChipSelectOption): boolean {
+function isEmpty(option: PillSelectOption): boolean {
   return option.count === 0 && !chosenValues.value.includes(option.value);
 }
 
@@ -224,8 +224,8 @@ const strip = useTemplateRef<HTMLElement>('strip');
 const probe = useTemplateRef<HTMLElement>('probe');
 
 /**
- * How many chips the field has room for: `null` while every one fits, or before a measure. The off-screen `probe` row
- * lays every chosen chip and a `+N` chip out in a line at their natural widths, so a chip is measured whether or not
+ * How many pills the field has room for: `null` while every one fits, or before a measure. The off-screen `probe` row
+ * lays every chosen pill and a `+N` pill out in a line at their natural widths, so a pill is measured whether or not
  * the visible row shows it.
  */
 const fitCount = shallowRef<number | null>(null);
@@ -239,15 +239,15 @@ const moreName = computed(() => interpolate(props.moreLabel, { count: formatters
 function measure(): void {
   const row = probe.value;
   const room = strip.value;
-  const chips = row ? Array.from(row.children) : [];
-  const more = chips.pop();
-  if (!row || !room || !more || chips.length === 0) {
+  const pills = row ? Array.from(row.children) : [];
+  const more = pills.pop();
+  if (!row || !room || !more || pills.length === 0) {
     fitCount.value = null;
     return;
   }
   const gap = Number.parseFloat(getComputedStyle(row).columnGap) || 0;
-  fitCount.value = chipsThatFit(
-    chips.map((chip) => chip.getBoundingClientRect().width),
+  fitCount.value = pillsThatFit(
+    pills.map((pill) => pill.getBoundingClientRect().width),
     gap,
     more.getBoundingClientRect().width,
     room.getBoundingClientRect().width,
@@ -360,7 +360,7 @@ const chevronClass = computed(() =>
         :aria-label="fieldName"
         :disabled="isDisabled"
         :class="fieldClass"
-        data-chip-select
+        data-pill-select
         v-bind="rest"
         @click="onFieldClick"
         @keydown="onFieldKeydown"
@@ -368,17 +368,17 @@ const chevronClass = computed(() =>
         <span
           ref="strip"
           class="relative flex h-full min-w-0 flex-1 items-center gap-1 overflow-hidden"
-          data-chip-select-chips
+          data-pill-select-pills
         >
           <span
             v-if="chosenOptions.length === 0"
             class="truncate ps-1.5 text-muted-foreground"
-            data-chip-select-placeholder
+            data-pill-select-placeholder
           >
             {{ placeholderText }}
           </span>
           <template v-else>
-            <ChipSelectHint
+            <PillSelectHint
               v-for="option in shownOptions"
               :key="option.value"
               :option="option"
@@ -387,20 +387,20 @@ const chevronClass = computed(() =>
               :hint-fade-duration="hintFadeDuration"
               :is-disabled="isOpen || isDisabled"
             >
-              <ChipSelectChip :option="option" :is-empty="option.count === 0" />
+              <PillSelectPill :option="option" :is-empty="option.count === 0" />
               <template v-if="$slots.hint" #content>
-                <slot name="hint" :option="option" surface="chip" />
+                <slot name="hint" :option="option" surface="pill" />
               </template>
-            </ChipSelectHint>
-            <ChipSelectChip v-if="hiddenCount > 0" :more-count="hiddenCount" :more-label="moreName" />
+            </PillSelectHint>
+            <PillSelectPill v-if="hiddenCount > 0" :more-count="hiddenCount" :more-label="moreName" />
             <span
               ref="probe"
               aria-hidden="true"
               class="pointer-events-none invisible absolute start-0 top-0 flex w-max items-center gap-1"
-              data-chip-select-probe
+              data-pill-select-probe
             >
-              <ChipSelectChip v-for="option in chosenOptions" :key="option.value" :option="option" />
-              <ChipSelectChip :more-count="chosenOptions.length" />
+              <PillSelectPill v-for="option in chosenOptions" :key="option.value" :option="option" />
+              <PillSelectPill :more-count="chosenOptions.length" />
             </span>
           </template>
         </span>
@@ -411,7 +411,7 @@ const chevronClass = computed(() =>
       padding="none"
       :aria-label="label ?? placeholder"
       class="w-auto max-w-[calc(100vw-2.5rem)] min-w-(--anchor-width) overflow-hidden"
-      data-chip-select-panel
+      data-pill-select-panel
     >
       <ListboxPicker
         :id="listboxId"
@@ -426,13 +426,13 @@ const chevronClass = computed(() =>
         @keydown="onListKeydown"
         @pointermove="onListPointerMove"
       >
-        <ListboxPickerItem v-if="!isMultiple" value="" class="max-lg:min-h-10" data-chip-select-any @click="onRowClick">
+        <ListboxPickerItem v-if="!isMultiple" value="" class="max-lg:min-h-10" data-pill-select-any @click="onRowClick">
           <span class="min-w-0 flex-1 truncate">{{ props.anyLabel }}</span>
           <span class="size-4 shrink-0">
-            <Check v-if="chosenOptions.length === 0" class="size-4" data-chip-select-check />
+            <Check v-if="chosenOptions.length === 0" class="size-4" data-pill-select-check />
           </span>
         </ListboxPickerItem>
-        <ChipSelectHint
+        <PillSelectHint
           v-for="option in options"
           :key="option.value"
           :option="showRowHints ? option : undefined"
@@ -451,19 +451,19 @@ const chevronClass = computed(() =>
             <span class="min-w-0 flex-1 truncate">{{ option.label }}</span>
             <span
               v-if="option.count !== undefined"
-              data-chip-select-count
+              data-pill-select-count
               class="min-w-[2ch] text-end tabular-nums text-muted-foreground"
             >
               {{ countText(option.count) }}
             </span>
             <span class="size-4 shrink-0">
-              <Check v-if="isChosen(option.value)" class="size-4" data-chip-select-check />
+              <Check v-if="isChosen(option.value)" class="size-4" data-pill-select-check />
             </span>
           </ListboxPickerItem>
           <template v-if="$slots.hint" #content>
             <slot name="hint" :option="option" surface="row" />
           </template>
-        </ChipSelectHint>
+        </PillSelectHint>
       </ListboxPicker>
     </PopoverContent>
   </Popover>

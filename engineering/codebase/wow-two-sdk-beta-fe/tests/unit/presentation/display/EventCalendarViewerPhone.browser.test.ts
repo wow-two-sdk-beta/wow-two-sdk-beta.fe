@@ -158,13 +158,13 @@ describe('EventCalendarViewer on a phone (390×800)', () => {
     expect(document.querySelector('[data-time-grid-daylist]')).toBeNull();
   });
 
-  it('keeps all-day and timed day-view chips at least 28px tall (row #6)', async () => {
+  it('keeps all-day and timed day-view pills at least 28px tall (row #6)', async () => {
     const allDay = { ...event('Holiday', '2026-09-25T00:00Z', '2026-09-26T00:00Z'), isAllDay: true };
     mountViewer({ view: 'day', events: [...events, allDay] });
     await expect.poll(() => document.querySelector('[data-all-day-cell] button') !== null).toBe(true);
-    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-all-day-cell] button'));
-    expect(chips.length).toBeGreaterThan(0);
-    for (const chip of chips) expect(chip.getBoundingClientRect().height).toBeGreaterThanOrEqual(28);
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-all-day-cell] button'));
+    expect(pills.length).toBeGreaterThan(0);
+    for (const pill of pills) expect(pill.getBoundingClientRect().height).toBeGreaterThanOrEqual(28);
     const timed = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-time-grid] button')).find((b) =>
       b.textContent?.includes('Standup'),
     )!;
@@ -180,10 +180,10 @@ describe('EventCalendarViewer on a phone (390×800)', () => {
         ),
       )
       .not.toBeUndefined();
-    const chip = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-time-grid] button')).find((b) =>
+    const pill = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-time-grid] button')).find((b) =>
       b.textContent?.includes('Ping'),
     )!;
-    expect(chip.scrollHeight).toBeLessThanOrEqual(chip.clientHeight);
+    expect(pill.scrollHeight).toBeLessThanOrEqual(pill.clientHeight);
   });
 
   it('opens all events for a month date from the full cell and returns focus on close', async () => {
@@ -228,13 +228,13 @@ describe('EventCalendarViewer all-day strip and zero-length events (1440×900)',
     await page.viewport(Desktop.width, Desktop.height);
   });
 
-  it('grows the all-day strip to 3 rows of chips and summarizes the rest as "+N more"', async () => {
-    // The week view's 7 narrow columns, not the day view's one wide one, are what force chips to wrap.
-    const chips = Array.from({ length: 12 }, (_, i) => ({
+  it('grows the all-day strip to 3 rows of pills and summarizes the rest as "+N more"', async () => {
+    // The week view's 7 narrow columns, not the day view's one wide one, are what force pills to wrap.
+    const pills = Array.from({ length: 12 }, (_, i) => ({
       ...event(`AllDay${i}`, '2026-09-23T00:00Z', '2026-09-24T00:00Z', '#336699'),
       isAllDay: true,
     }));
-    mountViewer({ view: 'week', events: chips });
+    mountViewer({ view: 'week', events: pills });
     await expect.poll(() => document.querySelector('[data-allday-more]') !== null).toBe(true);
     const more = document.querySelector('[data-allday-more]')!;
     expect(more.textContent).toMatch(/\+\d+ more/);
@@ -267,12 +267,12 @@ describe('EventCalendarViewer all-day strip and zero-length events (1440×900)',
         ),
       )
       .not.toBeUndefined();
-    const chip = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-time-grid] button')).find((b) =>
+    const pill = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-time-grid] button')).find((b) =>
       b.textContent?.includes('Ping'),
     )!;
     // HourPx(48) * 30 minutes / 60 = 24px.
-    expect(Math.round(chip.getBoundingClientRect().height)).toBe(24);
-    const timeMatches = chip.textContent?.match(/\d{1,2}:\d{2}/g) ?? [];
+    expect(Math.round(pill.getBoundingClientRect().height)).toBe(24);
+    const timeMatches = pill.textContent?.match(/\d{1,2}:\d{2}/g) ?? [];
     expect(timeMatches).toHaveLength(1);
   });
 });

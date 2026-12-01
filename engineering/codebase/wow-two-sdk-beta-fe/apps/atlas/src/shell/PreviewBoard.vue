@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { Button } from '@wow-two-beta/fe/presentation/actions';
 import {
-  Badge,
+  InertPill,
   Card,
   StatCard,
   Table,
@@ -82,11 +82,11 @@ const digest = ref(false);
         </div>
         <ProgressBar :value="64" label="Storage used" />
         <div class="flex flex-wrap items-center gap-2">
-          <Badge variant="brand">Brand</Badge>
-          <Badge variant="success">Success</Badge>
-          <Badge variant="warning">Warning</Badge>
-          <Badge variant="danger">Danger</Badge>
-          <Badge variant="info">Info</Badge>
+          <InertPill variant="brand">Brand</InertPill>
+          <InertPill variant="success">Success</InertPill>
+          <InertPill variant="warning">Warning</InertPill>
+          <InertPill variant="danger">Danger</InertPill>
+          <InertPill variant="info">Info</InertPill>
           <Tag variant="brand">design</Tag>
           <Tag>ui</Tag>
         </div>
@@ -113,7 +113,7 @@ const digest = ref(false);
                   <TableCell class="font-medium">{{ row.id }}</TableCell>
                   <TableCell>{{ row.plan }}</TableCell>
                   <TableCell>
-                    <Badge :variant="StatusBadge[row.status]" size="sm">{{ row.status }}</Badge>
+                    <InertPill :variant="StatusBadge[row.status]" size="sm">{{ row.status }}</InertPill>
                   </TableCell>
                   <TableCell class="text-right tabular-nums">{{ row.amount }}</TableCell>
                 </TableRow>

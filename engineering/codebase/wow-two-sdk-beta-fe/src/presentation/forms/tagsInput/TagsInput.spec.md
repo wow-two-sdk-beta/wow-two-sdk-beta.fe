@@ -1,6 +1,6 @@
 # TagsInput
 
-Renders committed tags as chips beside a free-form input — Enter, comma or Tab commits the next one.
+Renders committed tags as pills beside a free-form input — Enter, comma or Tab commits the next one.
 
 Source: [TagsInput.vue](TagsInput.vue).
 
@@ -33,7 +33,7 @@ Public import: `import { TagsInput } from '@wow-two-beta/fe/presentation/forms';
 | `max` | `number` | no | — | The cap on committed tags. |
 | `isInvalid` | `boolean` | no | `undefined` | The invalid surface override. Falls back to the surrounding form control's `isInvalid`. |
 | `name` | `string` | no | — | The hidden input name; the hidden input emits the comma-joined value. |
-| `tagVariant` | `TagVariant` | no | `'neutral'` | The chip variant. The NAMED type, not `TagVariants['variant']` — the SFC prop resolver cannot follow an indexed access into an imported interface, and the build fails on it while `vue-tsc` stays green. |
+| `tagVariant` | `TagVariant` | no | `'neutral'` | The pill variant. The NAMED type, not `TagVariants['variant']` — the SFC prop resolver cannot follow an indexed access into an imported interface, and the build fails on it while `vue-tsc` stays green. |
 | `id` | `string` | no | — | The control's id. Auto-filled from `FormControl` context when omitted. |
 | `isDisabled` | `boolean` | no | `undefined` | The disabled state. Falls back to the surrounding field's `isDisabled`. |
 | `disabled` | `boolean` | no | `undefined` | Deprecated alias of `isDisabled`; removed next release. |

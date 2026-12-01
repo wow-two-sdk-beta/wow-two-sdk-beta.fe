@@ -20,7 +20,7 @@ import { renderableChildren } from '../../../foundation/primitives';
 import Avatar from '../avatar/Avatar.vue';
 import { useLocale } from '../../../foundation/i18n';
 
-/** Renders a stack of overlapping `Avatar` children, with a "+N more" chip once they exceed `max`. */
+/** Renders a stack of overlapping `Avatar` children, with a "+N more" pill once they exceed `max`. */
 defineOptions({ name: 'AvatarGroup', inheritAttrs: false });
 
 /** The `Avatar` children — React's `children`. */
@@ -79,7 +79,7 @@ defineExpose({ el });
       <!-- Force consistent size -->
       <component :is="child" />
     </div>
-    <!-- "+3" is the chip's look; its name says what it counts. -->
+    <!-- "+3" is the pill's look; its name says what it counts. -->
     <Avatar
       v-if="overflow > 0"
       :size="props.size"

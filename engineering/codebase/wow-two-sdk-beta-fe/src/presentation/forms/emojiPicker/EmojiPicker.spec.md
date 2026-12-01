@@ -22,7 +22,7 @@ Public import: `import { EmojiPicker } from '@wow-two-beta/fe/presentation/forms
 | `storage` | `StorageBroker` | yes | — | The persistence contract backing the "recently used" list — required, so the picker stays pure and storage-agnostic. Plug `localStorageStorageBroker` for browser persistence, `memoryStorageBroker()` for a throwaway in-memory store, or a custom `StorageBroker` (Redux, IndexedDB, …). |
 | `categoryNavVariant` | `CategoryNavVariant` | no | `CategoryNavVariantValue.Strip` | The category-navigation affordance. Default `strip`. |
 | `size` | `EmojiPickerSizeInput` | no | — | The element scale — one value for every element, or a per-element `{ search, nav, tile }`. Default `md`. |
-| `tileShape` | `EmojiTileShape` | no | `EmojiTileShapeValue.Rounded` | The emoji-tile frame — rounded chip or circle. Default `rounded`. |
+| `tileShape` | `EmojiTileShape` | no | `EmojiTileShapeValue.Rounded` | The emoji-tile frame — rounded pill or circle. Default `rounded`. |
 | `rowsCount` | `number` | no | `6` | The scrollable tile viewport's height, in tile rows. Default `6`. |
 | `label` | `string` | no | `'Emoji'` | The heading rendered above the picker. Default `Emoji`. |
 | `showFirstCategoryWhenRecentsEmpty` | `boolean` | no | `false` | With recents still empty, opens on the first real category instead of the recents bucket. Default `false`. |

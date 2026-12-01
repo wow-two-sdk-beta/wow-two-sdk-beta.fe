@@ -2,7 +2,7 @@
 import { computed, h, shallowRef } from 'vue';
 import { Activity, Boxes, Gauge, Rocket, Settings } from 'lucide-vue-next';
 import { Button } from '@wow-two-beta/fe/presentation/actions';
-import { Badge, CountBadge, DataTable, Sparkline, StatCard } from '@wow-two-beta/fe/presentation/display';
+import { InertPill, CountBadge, DataTable, Sparkline, StatCard } from '@wow-two-beta/fe/presentation/display';
 import { Alert } from '@wow-two-beta/fe/presentation/feedback';
 import { ToggleGroup, ToggleInput } from '@wow-two-beta/fe/presentation/forms';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wow-two-beta/fe/presentation/nav';
@@ -47,7 +47,7 @@ const Columns = [
     key: 'outcome',
     header: 'Outcome',
     accessor: (row: Deployment) => row.outcome,
-    cell: (row: Deployment) => h(Badge, { variant: OutcomeBadge[row.outcome], size: 'sm' }, () => row.outcome),
+    cell: (row: Deployment) => h(InertPill, { variant: OutcomeBadge[row.outcome], size: 'sm' }, () => row.outcome),
   },
   {
     key: 'minutes',

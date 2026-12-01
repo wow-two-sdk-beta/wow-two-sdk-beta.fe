@@ -40,7 +40,7 @@ export interface DataTableColumn<T> {
   readonly header: string | number;
   readonly accessor?: (row: T) => unknown;
   /**
-   * The per-cell renderer — this column's rich override. Returns text, a number, a VNode (`h(Badge, …)`) or an
+   * The per-cell renderer — this column's rich override. Returns text, a number, a VNode (`h(InertPill, …)`) or an
    * array of VNodes; any other value renders as its display string. The `cell` scoped slot overrides every
    * column at once.
    */

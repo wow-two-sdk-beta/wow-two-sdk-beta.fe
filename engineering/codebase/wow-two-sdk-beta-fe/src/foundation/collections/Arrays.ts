@@ -175,7 +175,7 @@ export function replaceAt<T>(items: ReadonlyArray<T>, index: number, value: T): 
 }
 
 /**
- * Adds an item when absent, removes it when present — the checkbox/chip/multi-select primitive.
+ * Adds an item when absent, removes it when present — the checkbox/pill/multi-select primitive.
  *
  * Equality defaults to `foundation/collections`' `Equality.strictEquals` (`Object.is`), which is reference
  * equality for objects; pass `Equality.byKey((row) => row.id)` (or any comparer) when the toggled value is

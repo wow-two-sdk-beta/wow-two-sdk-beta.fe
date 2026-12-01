@@ -1,6 +1,6 @@
 # MetricBadge
 
-Renders an inline-flex label-value chip with a tone-tinted leading icon and an uppercase label.
+Renders an inline-flex label-value pill with a tone-tinted leading icon and an uppercase label.
 
 Source: [MetricBadge.vue](MetricBadge.vue).
 

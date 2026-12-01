@@ -37,7 +37,7 @@ import { computed, useAttrs, useTemplateRef } from 'vue';
 import { Check } from 'lucide-vue-next';
 import { cn } from '../../../foundation/styles';
 import { Icon } from '../../../foundation/icons';
-import Badge from '../badge/Badge.vue';
+import InertPill from '../inertPill/InertPill.vue';
 import Card from '../card/Card.vue';
 import Heading from '../heading/Heading.vue';
 import Text from '../text/Text.vue';
@@ -112,14 +112,14 @@ defineExpose({ el: rootElement });
 
 <template>
   <Card ref="el" variant="outline" radius="2xl" :elevation="0" v-bind="rest" :class="classes">
-    <Badge
+    <InertPill
       v-if="isFeaturedTier"
       variant="brand"
       size="md"
       class="absolute -top-3 left-6 bg-primary px-3 py-1 text-xs font-medium text-primary-foreground"
     >
       <slot name="badgeLabel">{{ props.badgeLabel }}</slot>
-    </Badge>
+    </InertPill>
     <Heading :level="3" size="md" class="tracking-normal">
       <slot name="name">{{ props.name }}</slot>
     </Heading>

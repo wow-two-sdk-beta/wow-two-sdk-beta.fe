@@ -29,7 +29,7 @@ export interface MultiSelectPickerProps {
   readonly placement?: Placement;
 
   /**
-   * Resolves a chip label for a value no row carries, and for the server render — `null` when unknown.
+   * Resolves a pill label for a value no row carries, and for the server render — `null` when unknown.
    *
    * A closed panel mounts its `MultiSelectPickerItem` rows off-document, so rows already label a
    * preselected value before the first open. The mirror of `SelectPicker`'s prop of the same name.

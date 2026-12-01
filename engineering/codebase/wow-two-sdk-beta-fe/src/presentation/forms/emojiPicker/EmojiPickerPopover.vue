@@ -26,7 +26,7 @@ export interface EmojiPickerPopoverProps {
   /** The element scale — one value for every element, or a per-element `{ search, nav, tile }`. Default `md`. */
   readonly size?: EmojiPickerSizeInput;
 
-  /** The emoji-tile frame — rounded chip or circle. Default `rounded`. */
+  /** The emoji-tile frame — rounded pill or circle. Default `rounded`. */
   readonly tileShape?: EmojiTileShape;
 
   /** The scrollable tile viewport's height, in tile rows. Default `6`. */

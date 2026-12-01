@@ -5,7 +5,7 @@ import { DataRegion } from '@src/presentation/feedback/dataRegion';
 import { MeterBar, useSkeletonItems } from '@src/presentation/feedback';
 import {
   Avatar,
-  Badge,
+  InertPill,
   DataTable,
   DescriptionGroup,
   ListGroup,
@@ -69,7 +69,10 @@ describe('collections keep their rows', () => {
             { label: 'Status', value: 'online' },
           ],
         },
-        { value: ({ index }: { index: number }) => (index === 1 ? h(Badge, { class: 'status' }, () => 'Online') : '') },
+        {
+          value: ({ index }: { index: number }) =>
+            index === 1 ? h(InertPill, { class: 'status' }, () => 'Online') : '',
+        },
       ),
     );
     expect(wrapper.findAll('dt [data-skeleton-line]')).toHaveLength(2);
@@ -88,7 +91,7 @@ describe('collections keep their rows', () => {
               rows.value.map((row, index) =>
                 h(TableRow, { key: row?.id ?? index }, () => [
                   h(TableCell, { class: 'name' }, () => row?.name),
-                  h(TableCell, { class: 'state' }, () => h(Badge, () => 'Online')),
+                  h(TableCell, { class: 'state' }, () => h(InertPill, () => 'Online')),
                 ]),
               ),
             ),

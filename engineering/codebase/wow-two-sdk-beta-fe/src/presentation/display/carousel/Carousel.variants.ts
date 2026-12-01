@@ -15,9 +15,9 @@ export type CarouselControls = (typeof CarouselControls)[keyof typeof CarouselCo
 
 /** Defines the surface a carousel arrow sits on. */
 export const CarouselNavVariant = {
-  /** Refers to the page-surface chip with a hairline ring — arrows over flat content. */
+  /** Refers to the page-surface pill with a hairline ring — arrows over flat content. */
   Surface: 'surface',
-  /** Refers to a frosted dark chip with light text — arrows that must read over any photo, in either theme. */
+  /** Refers to a frosted dark pill with light text — arrows that must read over any photo, in either theme. */
   Glass: 'glass',
 } as const;
 

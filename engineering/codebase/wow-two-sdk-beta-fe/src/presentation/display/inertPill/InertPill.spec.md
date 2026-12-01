@@ -1,11 +1,11 @@
-# Badge
+# InertPill
 
 Renders a non-interactive pill marking a status or category — optionally with a leading icon and a quieter detail
 after the label.
 
-Source: [Badge.vue](Badge.vue).
+Source: [InertPill.vue](InertPill.vue).
 
-Public import: `import { Badge } from '@wow-two-beta/fe/presentation/display';`.
+Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display';`.
 
 ## Contract
 
@@ -16,7 +16,7 @@ Public import: `import { Badge } from '@wow-two-beta/fe/presentation/display';`.
 - A status pill pairs a leading icon with the label, so the state reads by shape as well as colour; the icon is
   decorative (`aria-hidden`) and the label carries the meaning.
 - The inline padding is the same on both sides at every size (`px-2` · `px-2.5` · `px-3`), with or without a leading
-  icon. The leading slot (`data-badge-leading`) pulls back 1.5 px (`-ms-[1.5px]`), the side bearing of a lucide glyph,
+  icon. The leading slot (`data-pill-leading`) pulls back 1.5 px (`-ms-[1.5px]`), the side bearing of a lucide glyph,
   so the ink gap before the icon matches the gap after the label within 1 px. A caller's `px-*` class widens both
   sides alike; a leading node with no side bearing sits 1.5 px closer to the edge.
 - `isOutlined` draws the border in the tint's colour, `borderStyle` dashes or dots any border the pill draws.
@@ -29,19 +29,19 @@ Public import: `import { Badge } from '@wow-two-beta/fe/presentation/display';`.
 - Glass pills over images use a dark tint under the pill. The neutral `glass` variant uses `bg-black/60`, white text
   and `backdrop-blur-md` in both themes. `glassSuccess` uses a dark success tint with light text.
   `isOutlined` adds a hairline in the variant's colour. The detail keeps the light text.
-- `isShrinkable` lets the pill shrink below its copy in a flex row (`min-w-0 shrink`): the label (`data-badge-label`)
+- `isShrinkable` lets the pill shrink below its copy in a flex row (`min-w-0 shrink`): the label (`data-pill-label`)
   keeps one line and cuts with an ellipsis, and the leading icon stays at its full size. A row of pills that never
-  wraps is `flex flex-nowrap` with the long pills shrinkable. Without it a plain badge keeps its content width.
+  wraps is `flex flex-nowrap` with the long pills shrinkable. Without it a plain pill keeps its content width.
 - The glyph table stays in the app: the app picks each pill's icon and passes it through `Icon` in the `leading` slot.
 
 ## Props
 
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `variant` | `BadgeVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `glass` · `glassSuccess`. |
+| `variant` | `InertPillVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `glass` · `glassSuccess`. |
 | `size` | `Size` | no | — | The size step. |
 | `isOutlined` | `boolean` | no | `false` | Draws the border in the tint's colour. |
-| `borderStyle` | `BadgeBorderStyle` | no | `'solid'` | The border's line style: `solid` · `dashed` · `dotted`. |
+| `borderStyle` | `InertPillBorderStyle` | no | `'solid'` | The border's line style: `solid` · `dashed` · `dotted`. |
 | `detail` | `string` | no | `undefined` | The quieter text after the label; the `detail` slot is the rich override. |
 | `isSpinning` | `boolean` | no | `false` | Turns the leading icon slowly; still under reduced motion. |
 | `isSkeleton` | `boolean` | no | `undefined` | Draws the pill as its placeholder; defaults to the nearest `DataRegion` first load. |
@@ -60,24 +60,24 @@ None declared.
 | `detail` | `detail?(): unknown` | The rich override for `detail`. |
 
 ```vue
-<Badge variant="warning" is-outlined detail="v1.4.2">
+<InertPill variant="warning" is-outlined detail="v1.4.2">
   <template #leading><Icon :icon="TriangleAlert" /></template>
   prod
-</Badge>
+</InertPill>
 ```
 
 Glass pills over imagery; the second shrinks in a row that never wraps:
 
 ```vue
 <div class="flex min-w-0 flex-nowrap items-center gap-1.5">
-  <Badge variant="glass">
+  <InertPill variant="glass">
     <template #leading><Icon :icon="Calendar" /></template>
     event
-  </Badge>
-  <Badge variant="glassSuccess" is-shrinkable>
+  </InertPill>
+  <InertPill variant="glassSuccess" is-shrinkable>
     <template #leading><Icon :icon="Shapes" /></template>
     contemporary exhibitions and installations
-  </Badge>
+  </InertPill>
 </div>
 ```
 
@@ -88,10 +88,10 @@ Glass pills over imagery; the second shrinks in a row that never wraps:
 ## Verification
 
 - Public render fixture: [DisplayExamples.ts](../../../../apps/playground/src/gallery/fixtures/DisplayExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
-- Focused test references: [Badge.dom.test.ts](../../../../tests/unit/presentation/display/Badge.dom.test.ts) and
-  [BadgeShrinkable.browser.test.ts](../../../../tests/unit/presentation/display/BadgeShrinkable.browser.test.ts), which
-  puts a shrinkable badge in a 120 px row and reads the ellipsis and the full-width glyph in a real browser.
-- [BadgeLeadingBalance.browser.test.ts](../../../../tests/unit/presentation/display/BadgeLeadingBalance.browser.test.ts)
+- Focused test references: [InertPill.dom.test.ts](../../../../tests/unit/presentation/display/InertPill.dom.test.ts) and
+  [InertPillShrinkable.browser.test.ts](../../../../tests/unit/presentation/display/InertPillShrinkable.browser.test.ts), which
+  puts a shrinkable pill in a 120 px row and reads the ellipsis and the full-width glyph in a real browser.
+- [InertPillLeadingBalance.browser.test.ts](../../../../tests/unit/presentation/display/InertPillLeadingBalance.browser.test.ts)
   measures the ink gaps of icon pills per size, variant and icon, and with a caller's `px-2.5`: the icon side and the
   text side differ by at most 1 px, and the icon-to-label gap stays below them.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.

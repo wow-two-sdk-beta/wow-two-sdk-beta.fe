@@ -26,7 +26,8 @@ import { cn } from '../../../foundation/styles';
 /**
  * Renders a badge, dot, or icon pinned to a corner of whatever child it wraps.
  *
- * Attaches `CountBadge`, `NotificationIndicator`, or a `Badge` to an `Avatar`, an icon, or a square / circle `Button`.
+ * Attaches `CountBadge`, `NotificationIndicator`, or an `InertPill` to an `Avatar`, an icon, or a square / circle
+ * `Button`.
  */
 defineOptions({ name: 'BadgeOverlay', inheritAttrs: false });
 

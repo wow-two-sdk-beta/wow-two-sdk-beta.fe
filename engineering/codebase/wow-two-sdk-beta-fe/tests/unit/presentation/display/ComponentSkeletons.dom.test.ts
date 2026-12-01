@@ -4,7 +4,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { DataRegion } from '@src/presentation/feedback/dataRegion';
 import {
   Avatar,
-  Badge,
+  InertPill,
   Card,
   CardDescription,
   CardTitle,
@@ -88,7 +88,7 @@ describe('text components draw bars in their own element', () => {
 
 describe('boxed components keep their box and mask their content', () => {
   it('turns a badge into its own pill-shaped placeholder', () => {
-    const wrapper = inRegion(() => h(Badge, { variant: 'success', class: 'subject' }, () => 'Online'));
+    const wrapper = inRegion(() => h(InertPill, { variant: 'success', class: 'subject' }, () => 'Online'));
     const badge = wrapper.get('.subject');
     expect(badge.attributes('data-skeleton')).toBe('true');
     expect(badge.attributes('aria-hidden')).toBe('true');
@@ -98,7 +98,7 @@ describe('boxed components keep their box and mask their content', () => {
   });
 
   it('gives an empty badge a short stand-in width', () => {
-    const wrapper = standalone(Badge, { isSkeleton: true }, () => '');
+    const wrapper = standalone(InertPill, { isSkeleton: true }, () => '');
     expect(wrapper.get('span > span').classes()).toContain('w-[4ch]');
   });
 
@@ -132,7 +132,7 @@ describe('containers keep their chrome and switch what is inside', () => {
     const wrapper = standalone(Card, { isSkeleton: true, class: 'card' }, () => [
       h(CardTitle, () => 'Hosts'),
       h(CardDescription, () => 'All regions'),
-      h(Badge, { class: 'inner' }, () => '3'),
+      h(InertPill, { class: 'inner' }, () => '3'),
     ]);
     const card = wrapper.get('.card');
     expect(card.attributes('aria-busy')).toBe('true');

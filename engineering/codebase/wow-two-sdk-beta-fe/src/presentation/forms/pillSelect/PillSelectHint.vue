@@ -1,11 +1,11 @@
 <script lang="ts">
 import type { Placement } from '@floating-ui/vue';
-import type { ChipSelectOption } from './ChipSelect.vue';
+import type { PillSelectOption } from './PillSelect.vue';
 
-/** Defines props for the hint tooltip around one option's chip or row. */
-export interface ChipSelectHintProps {
+/** Defines props for the hint tooltip around one option's pill or row. */
+export interface PillSelectHintProps {
   /** The option whose hint the card shows. Omit it to render the child by itself. */
-  readonly option?: ChipSelectOption;
+  readonly option?: PillSelectOption;
 
   /** The count line of the card; `{count}` marks the number. */
   readonly hintCountLabel: string;
@@ -31,12 +31,12 @@ import { Icon } from '../../../foundation/icons';
 import { Tooltip } from '../../overlays';
 
 /**
- * Wraps an option's chip or row in a `Tooltip` with its image or icon, label, description and count. An option without
+ * Wraps an option's pill or row in a `Tooltip` with its image or icon, label, description and count. An option without
  * a hint renders the slot directly.
  */
-defineOptions({ name: 'ChipSelectHint' });
+defineOptions({ name: 'PillSelectHint' });
 
-const props = withDefaults(defineProps<ChipSelectHintProps>(), {
+const props = withDefaults(defineProps<PillSelectHintProps>(), {
   hintOpenDelay: undefined,
   hintFadeDuration: undefined,
   placement: undefined,
@@ -69,24 +69,24 @@ const countLine = computed(() => {
     <slot />
     <template #content>
       <slot name="content">
-        <div class="grid w-64 max-w-[calc(100vw-3rem)] gap-1.5" data-chip-select-hint>
+        <div class="grid w-64 max-w-[calc(100vw-3rem)] gap-1.5" data-pill-select-hint>
           <img
             v-if="option.hint.imageSrc"
             :src="option.hint.imageSrc"
             :alt="option.hint.imageAlt ?? ''"
             class="h-28 w-full rounded object-cover"
-            data-chip-select-hint-image
+            data-pill-select-hint-image
           />
           <Icon
             v-else-if="option.icon"
             :icon="option.icon"
             :size="28"
             class="text-muted-foreground"
-            data-chip-select-hint-icon
+            data-pill-select-hint-icon
           />
-          <span class="text-sm font-semibold" data-chip-select-hint-label>{{ option.label }}</span>
-          <span class="text-xs leading-snug" data-chip-select-hint-description>{{ option.hint.description }}</span>
-          <span v-if="countLine" class="text-xs tabular-nums text-muted-foreground" data-chip-select-hint-count>
+          <span class="text-sm font-semibold" data-pill-select-hint-label>{{ option.label }}</span>
+          <span class="text-xs leading-snug" data-pill-select-hint-description>{{ option.hint.description }}</span>
+          <span v-if="countLine" class="text-xs tabular-nums text-muted-foreground" data-pill-select-hint-count>
             {{ countLine }}
           </span>
         </div>

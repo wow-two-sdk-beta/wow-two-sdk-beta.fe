@@ -62,7 +62,7 @@ export interface ToggleGroupProps<T extends string = string> extends /* @vue-ign
    * - `segmented` — iOS-style connected pill row on a muted track; the active
    *   segment lifts to a `background` surface. Forces `isAttached`.
    * - `pill` — individually-separated rounded pills (each item its own detached
-   *   chip). Forces detached (never attaches). Mark a label with `data-toggle-label`
+   *   pill). Forces detached (never attaches). Mark a label with `data-toggle-label`
    *   to show it beside the pressed icon or on hover and keyboard focus.
    */
   readonly variant?: ToggleGroupVariant;
@@ -154,7 +154,7 @@ const isPill = computed(() => props.variant === ToggleGroupVariantValue.Pill);
 const isTablist = computed(() => props.itemRole === ToggleItemRoleValue.Tab);
 const isHorizontal = computed(() => props.orientation === OrientationValue.Horizontal);
 // Segmented is inherently an attached pill row — the muted track only reads as one control when its
-// segments touch. Pill is the inverse — always detached chips, never attached.
+// segments touch. Pill is the inverse — always detached pills, never attached.
 const attached = computed(() => (isPill.value ? false : isSegmented.value || props.isAttached));
 
 const singleCtl = useControlled<string | null>({
@@ -242,7 +242,7 @@ const rootClass = computed(() =>
     ],
     // Segmented skeleton: every segment lifts like the active one, so its label bar reads against the muted track.
     isSegmented.value && skeleton.isSkeleton.value && '[&>*]:bg-background!',
-    // Pill: fully-rounded detached chips (gap already applied via the non-attached branch above).
+    // Pill: fully-rounded detached pills (gap already applied via the non-attached branch above).
     isPill.value && [
       '[&>*]:rounded-full!',
       // Only pills that opt in with a label marker change. On touch, their labels stay inline.

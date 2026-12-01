@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { BadgeVariant } from '../badge/Badge.variants';
+import type { InertPillVariant } from '../inertPill/InertPill.variants';
 
 export interface CountBadgeProps {
   /** The numeric count. */
@@ -12,19 +12,19 @@ export interface CountBadgeProps {
   readonly canHideZero?: boolean;
 
   /**
-   * The color treatment. React spelled this `BadgeProps['variant']`; the named
-   * `BadgeVariant` union it resolves to is used directly, because the SFC
+   * The color treatment. React spelled this `InertPillProps['variant']`; the named
+   * `InertPillVariant` union it resolves to is used directly, because the SFC
    * compiler cannot follow an indexed access into an imported interface.
    */
-  readonly variant?: BadgeVariant;
+  readonly variant?: InertPillVariant;
 }
 </script>
 
 <script setup lang="ts">
 import { computed, useAttrs, useTemplateRef } from 'vue';
 import { cn, Size } from '../../../foundation/styles';
-import { BadgeVariant as BadgeVariantValue } from '../badge/Badge.variants';
-import Badge from '../badge/Badge.vue';
+import { InertPillVariant as InertPillVariantValue } from '../inertPill/InertPill.variants';
+import InertPill from '../inertPill/InertPill.vue';
 
 /**
  * Renders a numeric count badge showing `value` or `{max}+` past the cap, hidden at zero by default.
@@ -36,13 +36,13 @@ defineOptions({ name: 'CountBadge', inheritAttrs: false });
 const props = withDefaults(defineProps<CountBadgeProps>(), {
   max: 99,
   canHideZero: true,
-  variant: BadgeVariantValue.Danger,
+  variant: InertPillVariantValue.Danger,
 });
 
 const attrs = useAttrs();
-const inner = useTemplateRef<InstanceType<typeof Badge>>('inner');
+const inner = useTemplateRef<InstanceType<typeof InertPill>>('inner');
 
-/** The inner `Badge`'s root element — the React original's forwarded ref. */
+/** The inner `InertPill`'s root element — the React original's forwarded ref. */
 const el = computed(() => inner.value?.el ?? null);
 
 /** React returned `null` at zero; Vue renders nothing through `v-if`. */
@@ -62,7 +62,7 @@ defineExpose({ el });
 </script>
 
 <template>
-  <Badge v-if="isVisible" ref="inner" :variant="props.variant" :size="Size.Sm" v-bind="rest" :class="classes">{{
+  <InertPill v-if="isVisible" ref="inner" :variant="props.variant" :size="Size.Sm" v-bind="rest" :class="classes">{{
     display
-  }}</Badge>
+  }}</InertPill>
 </template>

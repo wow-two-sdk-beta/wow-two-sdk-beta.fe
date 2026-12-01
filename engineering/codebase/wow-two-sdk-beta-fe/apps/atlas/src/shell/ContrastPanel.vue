@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { Theme } from '@wow-two-beta/fe/foundation/themes';
-import { Badge } from '@wow-two-beta/fe/presentation/display';
+import { InertPill } from '@wow-two-beta/fe/presentation/display';
 import { contrastReport, type PairResult } from '../content/contrast';
 
 /** The live WCAG report for both modes: pass counts, failures first, then the pairs with the least headroom. */
@@ -19,9 +19,9 @@ function rows(report: { failures: ReadonlyArray<PairResult>; tightest: ReadonlyA
     <section v-for="report in reports" :key="report.mode" :aria-label="`${report.mode} contrast`">
       <div class="mb-2 flex items-center justify-between gap-2">
         <h3 class="text-sm font-semibold capitalize">{{ report.mode }}</h3>
-        <Badge :variant="report.failures.length === 0 ? 'success' : 'danger'" size="sm">
+        <InertPill :variant="report.failures.length === 0 ? 'success' : 'danger'" size="sm">
           {{ report.pairs.length - report.failures.length }} / {{ report.pairs.length }} pass
-        </Badge>
+        </InertPill>
       </div>
       <p class="mb-1 text-xs text-muted-foreground">
         {{ report.failures.length > 0 ? 'Failing pairs' : 'Least headroom' }}

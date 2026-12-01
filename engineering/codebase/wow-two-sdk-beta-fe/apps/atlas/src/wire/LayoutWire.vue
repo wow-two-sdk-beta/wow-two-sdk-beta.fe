@@ -134,7 +134,7 @@ const navItems = computed(() => (isTablet.value ? 3 : props.spec.density === 'sp
         </template>
         <template v-else-if="spec.local === 'filters'">
           <span class="winput" style="width: calc(var(--u) * 10)"><span class="wl wl-soft wgrow" /></span>
-          <span v-for="c in range(isPhone ? 1 : 3)" :key="c" class="wchip" :class="c === 0 && 'wchip-on'" />
+          <span v-for="c in range(isPhone ? 1 : 3)" :key="c" class="wpill" :class="c === 0 && 'wpill-on'" />
           <span class="wgrow" />
           <span class="wdot wdot-accent" />
           <span class="wdot" />

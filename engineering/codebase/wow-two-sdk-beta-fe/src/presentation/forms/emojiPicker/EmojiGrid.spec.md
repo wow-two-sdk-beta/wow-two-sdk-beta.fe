@@ -18,7 +18,7 @@ Internal implementation: compose through the family’s public exports in [index
 | `emojis` | `ReadonlyArray<EmojiCatalogEntry>` | yes | — | The emoji to lay out, in order. |
 | `selectedGlyph` | `string \| null` | yes | — | The selected emoji's glyph, or `null`. |
 | `size` | `EmojiPickerSize` | yes | — | The tile scale. |
-| `shape` | `EmojiTileShape` | yes | — | The tile frame — rounded chip or circle. |
+| `shape` | `EmojiTileShape` | yes | — | The tile frame — rounded pill or circle. |
 | `emptyLabel` | `string` | no | — | The muted hint shown when `emojis` is empty. |
 | `viewportRows` | `number` | no | — | The fixed viewport height, in tile rows; when set, the grid scrolls inside a constant-height box. |
 | `scrollThumbColor` | `string` | no | — | The scrollbar thumb color — any CSS color. Default `var(--color-border-strong)`. |

@@ -11,7 +11,7 @@ import { TabsGroup, TabsGroupList, TabsGroupTab } from '@src/presentation/displa
 import EventCalendarViewer from '@src/presentation/display/eventCalendarViewer/EventCalendarViewer.vue';
 import Toast from '@src/presentation/feedback/toast/Toast.vue';
 import {
-  ChipSelect,
+  PillSelect,
   DateRangePicker,
   FilterSummary,
   PasswordInput,
@@ -347,13 +347,13 @@ describe.skipIf(!canEmulateCoarsePointer)('a coarse pointer moves nothing the re
     }
   });
 
-  it('grows a chip select and a date range picker to 44px with 16px text, as declared', async () => {
+  it('grows a pill select and a date range picker to 44px with 16px text, as declared', async () => {
     await page.viewport(414, 896);
     expect(
       await placeUnderBothPointers(
         () =>
           h('div', { class: 'flex w-72 flex-col gap-6 p-6' }, [
-            h(ChipSelect as Component, {
+            h(PillSelect as Component, {
               label: 'Status',
               options: [
                 { value: 'open', label: 'Open' },

@@ -54,7 +54,7 @@ import { computed, useAttrs, useSlots, useTemplateRef } from 'vue';
 import { cn } from '../../../foundation/styles';
 
 /**
- * Renders a focusable annotation marker around content, or a bare numbered chip with `isPinOnly`.
+ * Renders a focusable annotation marker around content, or a bare numbered pill with `isPinOnly`.
  *
  * Click fires the open-thread flow. Pin-only suits margin markers or floating layers (position via `class`).
  */

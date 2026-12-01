@@ -2,7 +2,7 @@ import { afterEach, describe, it } from 'vitest';
 import { h, type Component } from 'vue';
 import type { VueWrapper } from '@vue/test-utils';
 import { Avatar } from '@src/presentation/display/avatar';
-import { Badge } from '@src/presentation/display/badge';
+import { InertPill } from '@src/presentation/display/inertPill';
 import { DataTable, type DataTableColumn } from '@src/presentation/display/dataTable';
 import { DescriptionGroup } from '@src/presentation/display/descriptionGroup';
 import { ListGroup, ListGroupItem } from '@src/presentation/display/listGroup';
@@ -104,7 +104,7 @@ describe('collections keep their rows as skeletons', () => {
             hosts.map((host) =>
               h(TableRow, { key: host.id, class: 'raw-row' }, () => [
                 h(TableCell, () => host.name),
-                h(TableCell, () => h(Badge, { variant: 'success' }, () => 'Online')),
+                h(TableCell, () => h(InertPill, { variant: 'success' }, () => 'Online')),
               ]),
             ),
           ),

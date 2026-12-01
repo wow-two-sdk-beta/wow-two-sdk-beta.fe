@@ -58,7 +58,7 @@ Regression: `tests/unit/presentation/display/CalendarAndTable.dom.test.ts`.
 ## Column renderers
 
 `DataTableColumn<T>.cell?: (row: T, index: number) => unknown` is one column's rich override: a VNode
-(`h(Badge, …)`) or an array of VNodes mounts as markup, and any other value renders as its display string,
+(`h(InertPill, …)`) or an array of VNodes mounts as markup, and any other value renders as its display string,
 like an accessor's. The `cell` scoped slot replaces every column at once.
 Regression: `tests/unit/presentation/display/DataTableDepth.dom.test.ts`.
 

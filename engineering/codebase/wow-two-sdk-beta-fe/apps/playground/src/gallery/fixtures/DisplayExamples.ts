@@ -25,7 +25,7 @@ import {
   AudioWaveformPreview,
   Avatar,
   AvatarGroup,
-  Badge,
+  InertPill,
   BadgeOverlay,
   Card,
   CardBody,
@@ -214,7 +214,7 @@ export const displayExamples: readonly SmokeCase[] = [
 
   smokeCase('Avatar', Avatar, {}),
 
-  smokeCase('Badge', Badge, {}, { slot: true }),
+  smokeCase('InertPill', InertPill, {}, { slot: true }),
 
   smokeCase('Tag', Tag, {}, { slot: true }),
 

@@ -3,7 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils';
 import { h, nextTick, ref, type Ref } from 'vue';
 import { page, userEvent } from 'vitest/browser';
 import { Calendar, Gem, Hammer, Heart, Landmark, Mic, Star, Store } from 'lucide-vue-next';
-import { ChipSelect, type ChipSelectOption } from '@src/presentation/forms/chipSelect';
+import { PillSelect, type PillSelectOption } from '@src/presentation/forms/pillSelect';
 import { nativeTab } from '../../../BrowserKeyboard';
 import '@src/index.css';
 
@@ -27,7 +27,7 @@ afterEach(() => {
 const KindIcons = [Mic, Landmark, Hammer, Store, Calendar, Star, Heart, Gem];
 
 /** Eight kinds, the shape of Ocharo's event-kind filter; the first two have a hint and the last holds nothing. */
-function kindOptions(): ChipSelectOption[] {
+function kindOptions(): PillSelectOption[] {
   return ['Conference', 'Exhibition', 'Workshop', 'Fair', 'Festival', 'Concert', 'Charity', 'Auction'].map(
     (label, at) => ({
       value: label.toLowerCase(),
@@ -51,7 +51,7 @@ function mountSelect(
     {
       render: () =>
         h('div', { 'data-frame': '', style: { width: typeof width === 'number' ? `${width}px` : width } }, [
-          h(ChipSelect, {
+          h(PillSelect, {
             options: kindOptions(),
             isMultiple: true,
             label: 'Kind',
@@ -68,52 +68,52 @@ function mountSelect(
 }
 
 function fieldOf(frame: HTMLElement): HTMLElement {
-  return frame.querySelector<HTMLElement>('[data-chip-select]')!;
+  return frame.querySelector<HTMLElement>('[data-pill-select]')!;
 }
 
-function chipsIn(frame: HTMLElement): HTMLElement[] {
+function pillsIn(frame: HTMLElement): HTMLElement[] {
   return [
     ...fieldOf(frame).querySelectorAll<HTMLElement>(
-      '[data-chip-select-chips] > [data-chip-select-chip], [data-chip-select-chips] > [data-chip-select-more]',
+      '[data-pill-select-pills] > [data-pill-select-pill], [data-pill-select-pills] > [data-pill-select-more]',
     ),
   ];
 }
 
-function moreChip(frame: HTMLElement): HTMLElement | null {
-  return fieldOf(frame).querySelector<HTMLElement>('[data-chip-select-chips] > [data-chip-select-more]');
+function morePill(frame: HTMLElement): HTMLElement | null {
+  return fieldOf(frame).querySelector<HTMLElement>('[data-pill-select-pills] > [data-pill-select-more]');
 }
 
 function stripOf(frame: HTMLElement): HTMLElement {
-  return fieldOf(frame).querySelector<HTMLElement>('[data-chip-select-chips]')!;
+  return fieldOf(frame).querySelector<HTMLElement>('[data-pill-select-pills]')!;
 }
 
-describe('ChipSelect field', () => {
-  it('shows every chip and no +N in a field wide enough, each chip inside the field', async () => {
+describe('PillSelect field', () => {
+  it('shows every pill and no +N in a field wide enough, each pill inside the field', async () => {
     const { frame } = mountSelect(1440);
-    await expect.poll(() => chipsIn(frame).length).toBe(8);
-    expect(moreChip(frame)).toBeNull();
+    await expect.poll(() => pillsIn(frame).length).toBe(8);
+    expect(morePill(frame)).toBeNull();
     const strip = stripOf(frame).getBoundingClientRect();
-    for (const chip of chipsIn(frame)) {
-      const rect = chip.getBoundingClientRect();
+    for (const pill of pillsIn(frame)) {
+      const rect = pill.getBoundingClientRect();
       expect(rect.width).toBeCloseTo(rect.height);
       expect(rect.left).toBeGreaterThanOrEqual(strip.left - 0.5);
       expect(rect.right).toBeLessThanOrEqual(strip.right + 0.5);
-      expect(chip.querySelector('svg')).not.toBeNull();
-      expect(chip.textContent!.trim()).toBe('');
+      expect(pill.querySelector('svg')).not.toBeNull();
+      expect(pill.textContent!.trim()).toBe('');
     }
   });
 
-  it('replaces the chips a narrow field has no room for with a +N chip that stays inside it', async () => {
+  it('replaces the pills a narrow field has no room for with a +N pill that stays inside it', async () => {
     const { frame } = mountSelect(200);
-    await expect.poll(() => moreChip(frame) !== null).toBe(true);
-    const shown = chipsIn(frame).length - 1;
+    await expect.poll(() => morePill(frame) !== null).toBe(true);
+    const shown = pillsIn(frame).length - 1;
     expect(shown).toBeGreaterThan(0);
     expect(shown).toBeLessThan(8);
-    expect(moreChip(frame)!.textContent!.trim()).toBe(`+${8 - shown}`);
-    expect(moreChip(frame)!.getAttribute('aria-label')).toBe(`${8 - shown} more selected`);
+    expect(morePill(frame)!.textContent!.trim()).toBe(`+${8 - shown}`);
+    expect(morePill(frame)!.getAttribute('aria-label')).toBe(`${8 - shown} more selected`);
     const strip = stripOf(frame).getBoundingClientRect();
-    for (const chip of chipsIn(frame)) {
-      const rect = chip.getBoundingClientRect();
+    for (const pill of pillsIn(frame)) {
+      const rect = pill.getBoundingClientRect();
       expect(rect.right).toBeLessThanOrEqual(strip.right + 0.5);
       expect(rect.left).toBeGreaterThanOrEqual(strip.left - 0.5);
     }
@@ -125,8 +125,8 @@ describe('ChipSelect field', () => {
 
   it('follows its container as it narrows and widens, with no fixed count', async () => {
     const { frame } = mountSelect(1440);
-    await expect.poll(() => chipsIn(frame).length).toBe(8);
-    const shown = (): number => chipsIn(frame).filter((chip) => chip.hasAttribute('data-chip-select-chip')).length;
+    await expect.poll(() => pillsIn(frame).length).toBe(8);
+    const shown = (): number => pillsIn(frame).filter((pill) => pill.hasAttribute('data-pill-select-pill')).length;
     // Each resize reaches the field through its observer, which a loaded host can delay, so each step polls.
     const patient = { timeout: 5000 };
 
@@ -137,11 +137,11 @@ describe('ChipSelect field', () => {
 
     frame.style.width = '150px';
     await expect.poll(shown, patient).toBeLessThan(atNarrow);
-    expect(moreChip(frame)).not.toBeNull();
+    expect(morePill(frame)).not.toBeNull();
 
     frame.style.width = '1440px';
     await expect.poll(shown, patient).toBe(8);
-    expect(moreChip(frame)).toBeNull();
+    expect(morePill(frame)).toBeNull();
   });
 
   it('keeps the field between 12rem and 18rem, and never wider than its container', async () => {
@@ -170,11 +170,11 @@ describe('ChipSelect field', () => {
     const { frame } = mountSelect(1440, []);
     await nextTick();
     expect(fieldOf(frame).textContent!.trim()).toBe('Kind');
-    expect(chipsIn(frame)).toHaveLength(0);
+    expect(pillsIn(frame)).toHaveLength(0);
   });
 });
 
-describe('ChipSelect panel', () => {
+describe('PillSelect panel', () => {
   function panelRows(): HTMLElement[] {
     return [...document.querySelectorAll<HTMLElement>('[role=listbox] [role=option]')];
   }
@@ -187,11 +187,11 @@ describe('ChipSelect panel', () => {
     expect(listbox.getAttribute('aria-multiselectable')).toBe('true');
     expect(fieldOf(frame).getAttribute('aria-expanded')).toBe('true');
     const field = fieldOf(frame).getBoundingClientRect();
-    const panelEl = document.querySelector<HTMLElement>('[data-chip-select-panel]')!;
+    const panelEl = document.querySelector<HTMLElement>('[data-pill-select-panel]')!;
     expect(panelEl.getBoundingClientRect().top).toBeGreaterThanOrEqual(field.bottom - 1);
     // The layout width, which the panel's pop-in scale does not touch, is at least the field's.
     expect(panelEl.offsetWidth).toBeGreaterThanOrEqual(field.width - 1);
-    expect(panelRows().map((row) => row.querySelector('[data-chip-select-check]') !== null)).toEqual([
+    expect(panelRows().map((row) => row.querySelector('[data-pill-select-check]') !== null)).toEqual([
       false,
       false,
       true,
@@ -269,14 +269,14 @@ describe('ChipSelect panel', () => {
     await expect.poll(() => document.querySelector('[role=tooltip]')).toBeNull();
   });
 
-  it('opens the selected chip’s rich hover card outside the clipped strip', async () => {
+  it('opens the selected pill’s rich hover card outside the clipped strip', async () => {
     const { frame } = mountSelect(1440, ['conference']);
-    const [chip] = chipsIn(frame);
-    await userEvent.hover(chip!);
+    const [pill] = pillsIn(frame);
+    await userEvent.hover(pill!);
     const tooltip = () => document.querySelector<HTMLElement>('[role=tooltip]');
     await expect.poll(() => tooltip()?.textContent ?? '').toContain('About conference events.');
     expect(fieldOf(frame).contains(tooltip())).toBe(false);
-    await userEvent.click(chip!);
+    await userEvent.click(pill!);
     await expect.poll(() => panelRows().length).toBe(8);
     await expect.poll(tooltip).toBeNull();
   });
@@ -286,7 +286,7 @@ describe('ChipSelect panel', () => {
     const { frame } = mountSelect('100%', ['conference']);
     fieldOf(frame).click();
     await expect.poll(() => panelRows().length).toBe(8);
-    const panel = document.querySelector<HTMLElement>('[data-chip-select-panel]')!.getBoundingClientRect();
+    const panel = document.querySelector<HTMLElement>('[data-pill-select-panel]')!.getBoundingClientRect();
     expect(panel.left).toBeGreaterThanOrEqual(0);
     expect(panel.right).toBeLessThanOrEqual(375);
     expect(fieldOf(frame).getBoundingClientRect().width).toBeLessThanOrEqual(18 * 16 + 1);

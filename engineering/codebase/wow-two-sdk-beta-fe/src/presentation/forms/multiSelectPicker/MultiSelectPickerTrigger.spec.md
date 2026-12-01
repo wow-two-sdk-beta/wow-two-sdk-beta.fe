@@ -1,6 +1,6 @@
 # MultiSelectPickerTrigger
 
-Renders the button that opens the dropdown, showing the selected chips and a chevron; Backspace drops the last.
+Renders the button that opens the dropdown, showing the selected pills and a chevron; Backspace drops the last.
 
 Source: [MultiSelectPickerTrigger.vue](MultiSelectPickerTrigger.vue).
 
@@ -10,7 +10,7 @@ Public import: `import { MultiSelectPickerTrigger } from '@wow-two-beta/fe/prese
 
 - Mount within the owner supplying `useMultiSelectContext`; a compound part is not an independent root.
 - Automatic attribute inheritance is disabled; the source explicitly forwards and merges supported fallthrough attributes.
-- Under a coarse pointer the trigger is at least 44px high (the shared input floor); a fine pointer keeps the 40px minimum. The chip remove marks inside it stay small: each value also has a panel row of at least 44px, and Backspace drops the last chip.
+- Under a coarse pointer the trigger is at least 44px high (the shared input floor); a fine pointer keeps the 40px minimum. The pill remove marks inside it stay small: each value also has a panel row of at least 44px, and Backspace drops the last pill.
 
 ## Props
 
@@ -18,7 +18,7 @@ Public import: `import { MultiSelectPickerTrigger } from '@wow-two-beta/fe/prese
 |---|---|---|---|---|
 | `size` | `SelectPickerSize` | no | — | The trigger size. |
 | `state` | `InputState` | no | — | The validity surface. |
-| `maxVisibleTags` | `number` | no | — | The chip budget handed to the default `<MultiSelectPickerTags />` — past it the rest collapse into a `+N` block. Ignored when the trigger's default slot is filled. |
+| `maxVisibleTags` | `number` | no | — | The pill budget handed to the default `<MultiSelectPickerTags />` — past it the rest collapse into a `+N` block. Ignored when the trigger's default slot is filled. |
 
 ## Emits
 

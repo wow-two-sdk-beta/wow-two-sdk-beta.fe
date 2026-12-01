@@ -25,7 +25,7 @@ const CloseIcon = X;
  *
  * The close button is a raw `<button>` to keep the strict atom rule — `Tag` is L3, so importing `Button` would make
  * this an atom-on-atom composition. It stays 16px: under a coarse pointer an invisible 44px square centred on it
- * (`pointer-coarse:after:`) takes the tap, so the dense chip keeps its height.
+ * (`pointer-coarse:after:`) takes the tap, so the dense pill keeps its height.
  */
 defineOptions({ name: 'Tag', inheritAttrs: false });
 

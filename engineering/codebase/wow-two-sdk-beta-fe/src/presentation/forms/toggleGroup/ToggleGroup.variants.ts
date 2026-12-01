@@ -12,7 +12,7 @@ export const ToggleGroupVariant = {
   Default: 'default',
   /** Refers to an iOS-style connected pill row on a muted track (active segment lifts). */
   Segmented: 'segmented',
-  /** Refers to individually-separated rounded pills (each item its own detached chip). */
+  /** Refers to individually-separated rounded pills (each item its own detached pill). */
   Pill: 'pill',
 } as const;
 

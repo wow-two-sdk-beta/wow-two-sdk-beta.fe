@@ -235,7 +235,7 @@ const FLEX_CASES = [
 
       <!-- `FlexLayout` declares ONE prop (`as`). It is a bare `display:flex` box, so the demo has to
            prove the two things it actually does: fall through utility classes via `cn`, and
-           re-tag through `as`. Two chips proved neither. -->
+           re-tag through `as`. Two pills proved neither. -->
       <Demo name="FlexLayout" note="bare flex box — utilities fall through cn(), `as` re-tags">
         <div class="space-y-2">
           <div v-for="f in FLEX_CASES" :key="f.label">
@@ -387,12 +387,12 @@ const FLEX_CASES = [
 
       <Demo name="InlineLayout" note="align variants, wrapping">
         <InlineLayout gap="2">
-          <span v-for="n in 12" :key="n" class="rounded-xs bg-muted px-1.5 py-0.5 text-xs"> chip {{ n }} </span>
+          <span v-for="n in 12" :key="n" class="rounded-xs bg-muted px-1.5 py-0.5 text-xs"> pill {{ n }} </span>
         </InlineLayout>
       </Demo>
 
       <!-- `ClusterLayout` has two axes (gap × justify) and the old demo exercised neither — two
-           centred chips look the same under every combination. -->
+           centred pills look the same under every combination. -->
       <Demo name="ClusterLayout" note="gap × justify — centres by default, unlike InlineLayout" is-wide>
         <Matrix row-axis="justify" col-axis="gap" :rows="['start', 'center', 'end']" :cols="['2', '3', '4', '6', '8']">
           <template #default="{ row, col }">

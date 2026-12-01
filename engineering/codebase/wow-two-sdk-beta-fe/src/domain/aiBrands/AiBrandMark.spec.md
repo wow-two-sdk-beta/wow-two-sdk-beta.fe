@@ -2,26 +2,26 @@
 
 Source: [AiBrandMark.vue](AiBrandMark.vue), [AiBrands.ts](AiBrands.ts), [AiBrandMarkData.ts](AiBrandMarkData.ts) (generated). Exported from `domain/aiBrands`, subpath `@wow-two-beta/fe/domain/aiBrands`; not part of the root barrel.
 
-Draws the mark of the AI brand that named a model — Claude, Gemini, OpenAI and the other providers — so a console can show which model processed a record. A brand the SDK does not know draws a neutral chip, never an empty box. Lucide has no brand logos, so the marks are vendored; the module has no runtime dependency beyond `lucide-vue-next` for the chip glyph.
+Draws the mark of the AI brand that named a model — Claude, Gemini, OpenAI and the other providers — so a console can show which model processed a record. A brand the SDK does not know draws a neutral pill, never an empty box. Lucide has no brand logos, so the marks are vendored; the module has no runtime dependency beyond `lucide-vue-next` for the pill glyph.
 
 ## Props
 
 | Prop       | Type                       | Default | Meaning                                                                                 |
 | ---------- | -------------------------- | ------- | --------------------------------------------------------------------------------------- |
-| `brand`    | `AiBrand \| null`          | —       | The brand to draw. Wins over `provider` and `model`; `null` draws the chip.             |
+| `brand`    | `AiBrand \| null`          | —       | The brand to draw. Wins over `provider` and `model`; `null` draws the pill.             |
 | `provider` | `string \| null`           | —       | The operator's provider key, resolved to a brand when `brand` is absent.                |
 | `model`    | `string \| null`           | —       | The model id, resolved to a brand when `brand` is absent.                               |
 | `size`     | `number`                   | `20`    | Pixel size of the square mark. A caller `class` (`size-8`) overrides it.                |
 | `variant`  | `'color' \| 'mono'`        | `color` | `color` draws the brand's own colors; `mono` paints with `currentColor`.                |
 | `label`    | `string`                   | —       | The accessible name. Absent or empty: decorative (`aria-hidden`).                       |
 
-Other attributes fall through to the root (`inheritAttrs: false`; `class` merges through `cn`). The root is an `<svg>` carrying `data-ai-brand` (the brand id) and `data-variant` (`color` or `mono`, whichever was drawn), or, for the chip, a `<span data-ai-brand="unknown">`.
+Other attributes fall through to the root (`inheritAttrs: false`; `class` merges through `cn`). The root is an `<svg>` carrying `data-ai-brand` (the brand id) and `data-variant` (`color` or `mono`, whichever was drawn), or, for the pill, a `<span data-ai-brand="unknown">`.
 
 A brand with no color mark in the source package draws its mono mark under `variant="color"`, painted with `currentColor`, so it follows the surrounding text color. Those brands are `anthropic`, `openai`, `chatgpt`, `grok`, `xai`, `groq` and `ollama`; `chatgpt` carries the OpenAI mark, which is the closest the package has.
 
 ## Accessibility
 
-Without `label` the mark is decorative: `aria-hidden="true"`, no role. With `label` it is `role="img"` with `aria-label`; the SVG is never focusable. The chip follows the same rule, and its glyph is always hidden. Place the text name beside the mark when it carries meaning on its own; the mark repeats it for recognition.
+Without `label` the mark is decorative: `aria-hidden="true"`, no role. With `label` it is `role="img"` with `aria-label`; the SVG is never focusable. The pill follows the same rule, and its glyph is always hidden. Place the text name beside the mark when it carries meaning on its own; the mark repeats it for recognition.
 
 ## Gradient ids
 
@@ -68,7 +68,7 @@ The inner markup is rendered with `v-html` on the `<svg>`. It is generated, allo
 
 ## Existing verification
 
-`tests/unit/domain/aiBrands/`: `AiBrands.test.ts` (resolver table, label table, brand tables, and the generated data: allowed elements, local references, instance-token ids, mono marks paint only `currentColor`), `AiBrandMark.dom.test.ts` (color and mono, brand-less color fallback, resolution, the chip, accessible name, unique gradient ids across marks in one app) and `AiBrandMark.ssr.test.ts` (server render with no DOM globals, two marks with distinct ids). The gallery shows every brand in both variants under `display` (`AiBrandMark`).
+`tests/unit/domain/aiBrands/`: `AiBrands.test.ts` (resolver table, label table, brand tables, and the generated data: allowed elements, local references, instance-token ids, mono marks paint only `currentColor`), `AiBrandMark.dom.test.ts` (color and mono, brand-less color fallback, resolution, the pill, accessible name, unique gradient ids across marks in one app) and `AiBrandMark.ssr.test.ts` (server render with no DOM globals, two marks with distinct ids). The gallery shows every brand in both variants under `display` (`AiBrandMark`).
 
 ## Placement
 

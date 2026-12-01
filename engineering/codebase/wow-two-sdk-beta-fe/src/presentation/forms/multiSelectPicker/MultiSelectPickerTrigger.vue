@@ -10,7 +10,7 @@ export interface MultiSelectPickerTriggerProps {
   readonly state?: InputState;
 
   /**
-   * The chip budget handed to the default `<MultiSelectPickerTags />` — past it the rest collapse
+   * The pill budget handed to the default `<MultiSelectPickerTags />` — past it the rest collapse
    * into a `+N` block. Ignored when the trigger's default slot is filled.
    */
   readonly maxVisibleTags?: number;
@@ -32,7 +32,7 @@ import { selectTriggerVariants } from '../selectPicker/SelectPicker.variants';
 import { useMultiSelectContext } from './MultiSelectPickerContext';
 import MultiSelectPickerTags from './MultiSelectPickerTags.vue';
 
-/** Renders the button that opens the dropdown, showing the selected chips and a chevron; Backspace drops the last. */
+/** Renders the button that opens the dropdown, showing the selected pills and a chevron; Backspace drops the last. */
 /* `inheritAttrs: false` so `class` folds into the component's own `cn()` call, and so the rest
    of the attrs land on the inner `<button>`. */
 defineOptions({ name: 'MultiSelectPickerTrigger', inheritAttrs: false });

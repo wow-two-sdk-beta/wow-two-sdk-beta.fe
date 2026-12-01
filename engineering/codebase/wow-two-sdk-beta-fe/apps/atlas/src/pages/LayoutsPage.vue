@@ -6,7 +6,7 @@ import { OptionLabels, type Device } from '../content/model';
 import { screenFor } from '../content/screens';
 import { specToQuery } from '../content/specQuery';
 import { href, route } from '../router';
-import ChoiceChips from '../shell/ChoiceChips.vue';
+import ChoicePills from '../shell/ChoicePills.vue';
 import Verdicts from '../shell/Verdicts.vue';
 import WireCard from '../shell/WireCard.vue';
 import LayoutWire from '../wire/LayoutWire.vue';
@@ -93,7 +93,7 @@ const axes = computed(() => {
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div class="flex flex-col gap-3">
-        <ChoiceChips v-model="device" label="Device" :options="OptionLabels.device" />
+        <ChoicePills v-model="device" label="Device" :options="OptionLabels.device" />
         <div
           :class="
             device === 'desktop'
@@ -166,7 +166,7 @@ const axes = computed(() => {
         shines, where it fails and which of our products uses it.
       </p>
     </header>
-    <ChoiceChips v-model="tag" label="Filter" :options="tagOptions" />
+    <ChoicePills v-model="tag" label="Filter" :options="tagOptions" />
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       <WireCard
         v-for="entry in visible"

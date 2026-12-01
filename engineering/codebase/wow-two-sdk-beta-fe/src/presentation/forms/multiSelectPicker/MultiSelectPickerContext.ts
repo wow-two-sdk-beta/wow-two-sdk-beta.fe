@@ -16,7 +16,7 @@ export interface MultiSelectPickerContextValue {
   setValues: (values: ReadonlyArray<string>) => void;
 
   /**
-   * The chip text per selected value.
+   * The pill text per selected value.
    *
    * React registered each item's `children` (a `ReactNode`) here. It is `string | number`
    * in this port for the same reason `SelectPickerOption.label` is: a slot cannot be captured into
@@ -28,7 +28,7 @@ export interface MultiSelectPickerContextValue {
   unregisterLabel: (value: string) => void;
 
   /**
-   * Resolves a chip label for a value no row carries, and for the server render — `null` when it cannot.
+   * Resolves a pill label for a value no row carries, and for the server render — `null` when it cannot.
    *
    * A closed panel mounts its rows off-document, so rows label a preselected value before the first
    * open; the registry wins where it has an entry.

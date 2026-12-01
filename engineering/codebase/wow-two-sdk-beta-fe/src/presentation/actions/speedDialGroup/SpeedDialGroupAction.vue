@@ -14,7 +14,7 @@ export interface SpeedDialGroupActionProps extends /* @vue-ignore */ SpeedDialGr
   /** The action's glyph. Prefer the `icon` named slot; this prop stays for parity with the React API. */
   readonly icon?: VNodeChild;
 
-  /** The label chip rendered beside the button. Prefer the `tooltip` named slot. */
+  /** The label pill rendered beside the button. Prefer the `tooltip` named slot. */
   readonly tooltip?: VNodeChild;
 
   /** The button type. Default `ButtonType.Button`. */
@@ -32,7 +32,7 @@ import { SpeedDialGroupDirection, useSpeedDialContext } from './SpeedDialGroupCo
 /* `aria-label` is deliberately NOT a declared prop: Vue camelizes prop keys, so a declared
    `'aria-label'` would arrive as `props.ariaLabel` and never render. It stays a fallthrough attr;
    the interface keeps the requirement through the `@vue-ignore`d heritage. */
-/** Renders one icon button of an open speed dial, with an optional label chip beside it. */
+/** Renders one icon button of an open speed dial, with an optional label pill beside it. */
 defineOptions({ name: 'SpeedDialGroupAction', inheritAttrs: false });
 
 const props = withDefaults(defineProps<SpeedDialGroupActionProps>(), {
@@ -54,7 +54,7 @@ defineSlots<{
   icon?(): unknown;
   /** The glyph, in the plain-children shape a Vue caller reaches for. Same slot as `icon`. */
   default?(): unknown;
-  /** The label chip beside the button. Preferred over the `tooltip` prop. */
+  /** The label pill beside the button. Preferred over the `tooltip` prop. */
   tooltip?(): unknown;
 }>();
 

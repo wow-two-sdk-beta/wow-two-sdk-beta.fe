@@ -40,7 +40,7 @@ import { Politeness } from '@wow-two-beta/fe/foundation/primitives';
 import { getTheme, themeToCss } from '@wow-two-beta/fe/foundation/themes';
 import { Button } from '@wow-two-beta/fe/presentation/actions';
 import {
-  Badge,
+  InertPill,
   Card,
   EmptyState,
   NotificationCenterGroup,
@@ -960,18 +960,18 @@ onUnmounted(() => {
               </div>
               <h1 class="flex min-w-0 flex-wrap items-center gap-2.5 text-2xl font-semibold tracking-tight">
                 {{ SourceHost }}
-                <Badge variant="info" is-outlined>harvesting</Badge>
+                <InertPill variant="info" is-outlined>harvesting</InertPill>
               </h1>
               <div class="col-span-full flex min-w-0 flex-wrap gap-2 @min-[36rem]:col-start-2">
-                <Badge variant="outline" size="lg"
-                  ><template #leading><ListFilter /></template>{{ SourceName }}</Badge
+                <InertPill variant="outline" size="lg"
+                  ><template #leading><ListFilter /></template>{{ SourceName }}</InertPill
                 >
-                <Badge variant="info" size="lg" is-outlined>
+                <InertPill variant="info" size="lg" is-outlined>
                   <template #leading><History /></template
                   >{{ queuedHarvestCount ? 'Harvest queued' : 'Last harvest 12 min ago' }}
-                </Badge>
-                <Badge variant="outline" size="lg"
-                  ><template #leading><Clock3 /></template>Next harvest in 1 hour 19 min</Badge
+                </InertPill>
+                <InertPill variant="outline" size="lg"
+                  ><template #leading><Clock3 /></template>Next harvest in 1 hour 19 min</InertPill
                 >
               </div>
             </div>
@@ -1008,7 +1008,7 @@ onUnmounted(() => {
                   :key="name"
                   class="flex items-center justify-between gap-3 py-2"
                 >
-                  {{ name }} <Badge variant="info">Harvesting</Badge>
+                  {{ name }} <InertPill variant="info">Harvesting</InertPill>
                 </li>
               </ul>
             </Card>
@@ -1027,7 +1027,7 @@ onUnmounted(() => {
           class="space-y-2"
         >
           <h2 class="text-base font-semibold">{{ activeTab === 'subscribers' ? 'Subscribers' : 'Access' }}</h2>
-          <Badge variant="outline">{{ activeTab === 'subscribers' ? SourceName : 'Test operator' }}</Badge>
+          <InertPill variant="outline">{{ activeTab === 'subscribers' ? SourceName : 'Test operator' }}</InertPill>
         </Card>
       </div>
 
@@ -1050,7 +1050,7 @@ onUnmounted(() => {
               :key="name"
               class="flex items-center justify-between gap-3 px-4 py-3"
             >
-              {{ name }} <Badge variant="outline">Draft</Badge>
+              {{ name }} <InertPill variant="outline">Draft</InertPill>
             </li>
           </ul>
         </Card>
@@ -1070,7 +1070,7 @@ onUnmounted(() => {
             :class="{ 'bg-muted font-medium': item.id === selectedActivity }"
           >
             <span>{{ item.label }}</span>
-            <Badge variant="outline">{{ item.state }}</Badge>
+            <InertPill variant="outline">{{ item.state }}</InertPill>
           </li>
         </ul>
       </Card>

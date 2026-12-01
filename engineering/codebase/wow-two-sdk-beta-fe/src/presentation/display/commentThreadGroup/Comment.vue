@@ -39,7 +39,7 @@ defineSlots<{
   /** The author-name override, when a plain string is not enough. */
   author(): unknown;
 
-  /** The trailing chip for badges (e.g. "OP", "Author"). */
+  /** The trailing pill for badges (e.g. "OP", "Author"). */
   badge(): unknown;
 
   /** The timestamp override, when a plain string is not enough. */

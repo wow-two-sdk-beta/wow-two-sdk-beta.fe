@@ -22,7 +22,7 @@ Public import: `import { EmojiPickerPopover } from '@wow-two-beta/fe/presentatio
 | `storage` | `StorageBroker` | yes | — | The persistence contract backing the "recently used" list. |
 | `categoryNavVariant` | `CategoryNavVariant` | no | — | The category-navigation affordance. Default `strip`. |
 | `size` | `EmojiPickerSizeInput` | no | — | The element scale — one value for every element, or a per-element `{ search, nav, tile }`. Default `md`. |
-| `tileShape` | `EmojiTileShape` | no | — | The emoji-tile frame — rounded chip or circle. Default `rounded`. |
+| `tileShape` | `EmojiTileShape` | no | — | The emoji-tile frame — rounded pill or circle. Default `rounded`. |
 | `rowsCount` | `number` | no | — | The scrollable tile viewport's height, in tile rows. Default `6`. |
 | `label` | `string` | no | — | The heading rendered above the picker. Default `Emoji`. |
 | `showFirstCategoryWhenRecentsEmpty` | `boolean` | no | — | When `true` and no emoji has been used yet, opens on the first real category. Default `false`. |
