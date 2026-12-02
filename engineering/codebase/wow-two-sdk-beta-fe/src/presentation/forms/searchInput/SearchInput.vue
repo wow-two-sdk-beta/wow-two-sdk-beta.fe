@@ -153,6 +153,9 @@ const wrapperClass = computed(() => cn('relative', attrs.class as ClassValue));
    a long query cuts off sooner); the dense `xs` field keeps its own height, so its button stays as it is. */
 const touchClearClass = computed(() => (props.size === 'xs' ? '' : CoarseHitArea.After));
 
+/* The clear button follows the field's silhouette: a pill-shaped field gets a round button. */
+const clearRadiusClass = computed(() => (props.shape === SearchInputShapeValue.Pill ? 'rounded-full' : 'rounded'));
+
 const inputClass = computed(() =>
   cn(
     inputBaseVariants({
@@ -202,8 +205,8 @@ const locale = useLocale();
       type="button"
       :disabled="finalDisabled"
       :aria-label="locale.t('SearchInput.clearSearch', undefined, 'Clear search')"
-      :class="touchClearClass"
-      class="absolute right-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded text-subtle-foreground hover:bg-muted active:bg-muted hover:text-muted-foreground active:text-muted-foreground"
+      :class="[touchClearClass, clearRadiusClass]"
+      class="absolute right-1 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center text-subtle-foreground hover:bg-muted active:bg-muted hover:text-muted-foreground active:text-muted-foreground"
       @click="handleClear"
     >
       <Icon :icon="ClearIcon" :size="14" />

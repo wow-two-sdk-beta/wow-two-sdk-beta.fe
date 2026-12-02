@@ -16,6 +16,8 @@ Public import: `import { SearchInput } from '@wow-two-beta/fe/presentation/forms
   44 x 44px area centred on it (`CoarseHitArea`), so the button and its icon keep their place; the text keeps its start
   and stops short of that area (`pointer-coarse:pr-11`). A fine pointer keeps the 40px field. The `xs` step stays
   dense.
+- The `pill` shape rounds the field and its clear button alike (`rounded-full`); the default keeps the control's own
+  corner on both (`rounded` on the button).
 
 ## Touch
 
@@ -32,7 +34,7 @@ Under a coarse pointer (a finger) at one viewport size, against a fine one (a mo
 | Prop           | Type               | Required | Default     | Meaning                                                                                       |
 | -------------- | ------------------ | -------- | ----------- | --------------------------------------------------------------------------------------------- |
 | `size`         | `InputSize`        | no       | —           | The control size.                                                                             |
-| `shape`        | `SearchInputShape` | no       | `'default'` | The silhouette: `default` · `pill` (the field's ends fully rounded).                          |
+| `shape`        | `SearchInputShape` | no       | `'default'` | The silhouette: `default` · `pill` (the field's ends and its clear button fully rounded).     |
 | `state`        | `InputState`       | no       | —           | The validity surface.                                                                         |
 | `border`       | `InputBorder`      | no       | —           | The border weight.                                                                            |
 | `ring`         | `InputRing`        | no       | —           | The focus-ring weight.                                                                        |
@@ -67,6 +69,9 @@ None declared.
 
 - Public render fixture: [FormsExamples.ts](../../../../apps/playground/src/gallery/fixtures/FormsExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
 - Focused test references: [Forms.contract.dom.test.ts](../../../../tests/unit/presentation/forms/Forms.contract.dom.test.ts). Consult the named test assertions for the behavior actually covered.
+- [SearchInputShape.dom.test.ts](../../../../tests/unit/presentation/forms/SearchInputShape.dom.test.ts) reads the pill
+  class on the field and on the clear button; [SearchInputShape.browser.test.ts](../../../../tests/unit/presentation/forms/SearchInputShape.browser.test.ts)
+  measures both radii in a real browser: the pill's clear button is a full circle, the default's stays at the control's corner.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
 
 Native input attributes and event listeners (including `name`, `form`, `autocomplete`, `onBlur`, `onInput` and keyboard/composition/clipboard events) are represented in the public props type. They remain fallthrough attrs at runtime. Canonical model value, visual size, fixed native type and declared Temporal bounds retain component ownership. Autocomplete accepts its native extensible token string.

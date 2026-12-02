@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { Size } from '../../../foundation/styles';
+import type { Size, SurfaceBlur } from '../../../foundation/styles';
 import type { InertPillBorderStyle, InertPillShape, InertPillVariant } from './InertPill.variants';
 
 export interface InertPillProps {
@@ -21,6 +21,8 @@ export interface InertPillProps {
   readonly isShrinkable?: boolean;
   /** The silhouette: `default`, or `square` / `circle` for an icon-only pill as wide as the size step is tall. */
   readonly shape?: InertPillShape;
+  /** The backdrop blur behind the pill, a `SurfaceBlur` member; absent draws none. Its own axis beside `variant`. */
+  readonly blur?: SurfaceBlur;
   /** Wraps long copy onto more lines instead of cutting it; the pill grows and its size step is the minimum height. */
   readonly isWrapping?: boolean;
   /** Makes the pill a tab stop with the keyboard focus ring — a pill that is a tooltip's trigger. */
@@ -97,6 +99,7 @@ const classes = computed(() =>
       borderStyle: props.borderStyle,
       isShrinkable: isShrinking.value,
       shape: props.shape,
+      blur: props.blur,
       isWrapping: props.isWrapping,
     }),
     (hasLeading.value || hasDetail.value) && !props.isWrapping && 'whitespace-nowrap',

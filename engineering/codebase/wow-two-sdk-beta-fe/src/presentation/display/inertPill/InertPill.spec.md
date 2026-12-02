@@ -48,6 +48,11 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 - `glassSuccess` keeps a dark success tint with light text, its `border-success/50` border and the `md` blur.
 - `tint`, `frost` and `glassSuccess` draw their border built in; `isOutlined` on them changes nothing, and
   `borderStyle` still dashes or dots it. The detail keeps the light text.
+- `blur` is the backdrop blur, its own axis beside `variant`: a `SurfaceBlur` member (`SurfaceBlur.Md`) adds the SDK's
+  `surface-blur-{size}` utility (`src/index.css`), which blurs what is behind the pill by the theme's `--blur-*` step and
+  `--blur-saturate`. Absent draws none, and a variant never blurs on its own (`glassSuccess` keeps its own `md` blur).
+  An icon-only provider mark over media is `shape="circle"` with `variant="tint"` and `:blur="SurfaceBlur.Md"`; the
+  blur reads `--blur-md` on `:root` or any subtree and is off under reduced transparency.
 - The root carries `data-variant` with the variant's value, a hook for styles and tests; a `data-variant` the caller passes wins.
 - `isShrinkable` lets the pill shrink below its copy in a flex row (`min-w-0 shrink`): the label (`data-pill-label`)
   keeps one line and cuts with an ellipsis, and the leading icon stays at its full size. A row of pills that never
@@ -67,6 +72,7 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 | `isSkeleton` | `boolean` | no | `undefined` | Draws the pill as its placeholder; defaults to the nearest `DataRegion` first load. |
 | `isShrinkable` | `boolean` | no | `false` | Lets the pill shrink in a flex row; the label cuts with an ellipsis, the leading icon stays. |
 | `shape` | `InertPillShape` | no | `'default'` | The silhouette: `default` · `square` · `circle`. The two icon-only shapes are as wide as the size step is tall, with no padding or gap; the icon goes in the default slot. |
+| `blur` | `SurfaceBlur` | no | `undefined` | The backdrop blur behind the pill: `surface-blur` (the theme's) or `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}`, read by member (`SurfaceBlur.Md`). Absent draws none. |
 | `isWrapping` | `boolean` | no | `false` | Wraps long copy onto more lines (`h-auto`, `whitespace-normal`); the size step is the minimum height, and `isShrinkable` has no effect. |
 | `isFocusable` | `boolean` | no | `false` | Makes the pill a tab stop (`tabindex="0"`) with the `FocusRing.Default` outline — a pill that is a tooltip's trigger. A `tabindex` the caller passes wins. |
 
@@ -133,4 +139,8 @@ An app tunes the tint and frost pills in its stylesheet, with the style knobs an
 - [InertPillLeadingBalance.browser.test.ts](../../../../tests/unit/presentation/display/InertPillLeadingBalance.browser.test.ts)
   measures the ink gaps of icon pills per size, variant and icon, and with a caller's `px-2.5`: the icon side and the
   text side differ by at most 1 px, and the icon-to-label gap stays below them.
+- [InertPillBlur.dom.test.ts](../../../../tests/unit/presentation/display/InertPillBlur.dom.test.ts) and
+  [InertPillBlur.browser.test.ts](../../../../tests/unit/presentation/display/InertPillBlur.browser.test.ts) read the
+  utility for every `SurfaceBlur` member and compute the backdrop filter of a circle provider mark in a real browser:
+  none by default, the step's radius with `blur`, the tint look unchanged, the `--blur-md` knob of a wrapper followed.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.

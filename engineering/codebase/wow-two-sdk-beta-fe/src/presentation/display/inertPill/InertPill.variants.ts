@@ -1,4 +1,4 @@
-import { tv, Size, SurfaceStyle, type VariantProps } from '../../../foundation/styles';
+import { tv, Size, SurfaceBlur, SurfaceStyle, type VariantProps } from '../../../foundation/styles';
 
 /** Defines the InertPill color treatment. */
 export const InertPillVariant = {
@@ -95,6 +95,18 @@ export const inertPillVariants = tv({
       square: 'aspect-square shrink-0 justify-center gap-0 rounded-md px-0',
       circle: 'aspect-square shrink-0 justify-center gap-0 px-0',
     },
+    /* The backdrop blur is its own axis beside the colour treatment, never inside a style: each member is the SDK's
+       `surface-blur-{size}` utility, and an absent `blur` draws none. */
+    blur: {
+      [SurfaceBlur.Default]: SurfaceBlur.Default,
+      [SurfaceBlur.Xs]: SurfaceBlur.Xs,
+      [SurfaceBlur.Sm]: SurfaceBlur.Sm,
+      [SurfaceBlur.Md]: SurfaceBlur.Md,
+      [SurfaceBlur.Lg]: SurfaceBlur.Lg,
+      [SurfaceBlur.Xl]: SurfaceBlur.Xl,
+      [SurfaceBlur.Xxl]: SurfaceBlur.Xxl,
+      [SurfaceBlur.Xxxl]: SurfaceBlur.Xxxl,
+    },
     /* The copy wraps onto more lines and the pill grows past its size step's height, which stays its minimum. */
     isWrapping: {
       true: 'h-auto py-0.5 whitespace-normal',
@@ -173,6 +185,10 @@ const _assertInertPillBorderStyle: AssertExact<
   InertPillBorderStyle,
   NonNullable<VariantProps<typeof inertPillVariants>['borderStyle']>
 > = true;
+const _assertInertPillBlur: AssertExact<
+  SurfaceBlur,
+  NonNullable<VariantProps<typeof inertPillVariants>['blur']>
+> = true;
 const _assertInertPillShape: AssertExact<
   InertPillShape,
   NonNullable<VariantProps<typeof inertPillVariants>['shape']>
@@ -183,5 +199,6 @@ const _assertInertPillSize: [NonNullable<VariantProps<typeof inertPillVariants>[
   : never = true;
 void _assertInertPillVariant;
 void _assertInertPillBorderStyle;
+void _assertInertPillBlur;
 void _assertInertPillShape;
 void _assertInertPillSize;
