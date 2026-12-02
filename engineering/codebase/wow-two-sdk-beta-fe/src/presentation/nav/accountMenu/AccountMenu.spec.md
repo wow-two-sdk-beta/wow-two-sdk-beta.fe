@@ -44,7 +44,7 @@ Public import: `import { AccountMenu } from '@wow-two-beta/fe/presentation/nav';
   `.darkModeLabel` (`Dark`), `.languageLabel` (`Language`), `.organizationLabel` (`Organization`), `.versionsLabel`
   (`Versions`) and `.signOutLabel` (`Sign out`). Names, organizations, languages and versions arrive translated.
 - Styling uses theme tokens only. `variant` picks the menu surface recipe: `glass-menu` paints the theme's menu glass
-  (`--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, the `--glass-edge` hairline and `--glass-menu-shadow`,
+  (`--glass-menu-fill`, `--blur`, `--blur-saturate`, the `--glass-edge` hairline and `--glass-menu-shadow`,
   opaque under `prefers-reduced-transparency`). `panelClass` lands on the scrolling panel inside the surface — the
   place for layout, not for the material.
 - Attributes and `class` land on the trigger button. Automatic attribute inheritance is disabled; the source

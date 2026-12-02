@@ -1,4 +1,4 @@
-import { tv, type VariantProps } from '../../../foundation/styles';
+import { tv, SurfaceBlur, SurfaceStyle, type VariantProps } from '../../../foundation/styles';
 
 /** Defines the band-height of a `Navbar`. */
 export const NavbarHeight = {
@@ -48,31 +48,31 @@ export const NavbarVariant = {
 export type NavbarVariant = (typeof NavbarVariant)[keyof typeof NavbarVariant];
 
 /**
- * The surface classes per `NavbarVariant` for a bar. `glass` is the `surface-glass` material from `styles.css`
- * (`--glass-fill`, unset the card at 75%) with the theme's `--glass-edge` hairline and `--glass-shadow`, which are
- * the border colour and no shadow when the theme sets none.
+ * The surface classes per `NavbarVariant` for a bar. `glass` is `SurfaceStyle.Glass` from `index.css` (`--glass-fill`,
+ * unset the card at 75%) with the theme's blur (`SurfaceBlur.Default`), `--glass-edge` hairline and `--glass-shadow`,
+ * which are the border colour and no shadow when the theme sets none.
  */
 export const NavbarSurfaceClass: Record<NavbarVariant, string> = {
   solid: 'bg-card',
-  glass: 'surface-glass border-glass-edge shadow-(--glass-shadow)',
+  glass: `${SurfaceStyle.Glass} ${SurfaceBlur.Default} border-glass-edge shadow-(--glass-shadow)`,
   transparent: 'bg-transparent',
 };
 
-/** The surface classes per `NavbarVariant` for a sidebar: `glass` is the `surface-glass-side` material. */
+/** The surface classes per `NavbarVariant` for a sidebar: `glass` is `SurfaceStyle.GlassSide` with the theme's blur. */
 export const SidebarSurfaceClass: Record<NavbarVariant, string> = {
   solid: 'bg-card',
-  glass: 'surface-glass-side border-glass-edge',
+  glass: `${SurfaceStyle.GlassSide} ${SurfaceBlur.Default} border-glass-edge`,
   transparent: 'bg-transparent',
 };
 
 /**
  * The surface and top-border colour per `NavbarVariant` for the phone bottom bar (`BottomNavMenu`). `solid` is the
- * page background; `glass` is the `surface-glass` chrome material with the `--glass-edge` hairline on its top border
- * and `--glass-bottom-shadow`, the chrome shadow cast upward over the page (no shadow when the theme sets none).
+ * page background; `glass` is `SurfaceStyle.Glass` with the theme's blur and the `--glass-edge` hairline on its top
+ * border and `--glass-bottom-shadow`, the chrome shadow cast upward over the page (no shadow when the theme sets none).
  */
 export const BottomNavSurfaceClass: Record<NavbarVariant, string> = {
   solid: 'border-border bg-background',
-  glass: 'surface-glass border-glass-edge shadow-(--glass-bottom-shadow)',
+  glass: `${SurfaceStyle.Glass} ${SurfaceBlur.Default} border-glass-edge shadow-(--glass-bottom-shadow)`,
   transparent: 'border-border bg-transparent',
 };
 

@@ -4,15 +4,20 @@ import { h } from 'vue';
 import { cdp, page, server } from 'vitest/browser';
 /* Brings the Playwright provider's typing of `cdp()` (its `send`) into the test's type graph. */
 import type {} from '@vitest/browser-playwright';
-import { surfaceVariants } from '@src/foundation/styles';
+import { surfaceVariants, SurfaceBlur, SurfaceStyle } from '@src/foundation/styles';
 import { getTheme, themeToCss } from '@src/foundation/themes';
-import { AppShell, AppShellHeader, AppShellMain, AppShellSidebar } from '@src/presentation/layout';
-import { BottomNavMenu, BottomNavMenuItem } from '@src/presentation/nav';
+import { AppFrame, AppShell, AppShellHeader, AppShellMain, AppShellSidebar } from '@src/presentation/layout';
+import { BottomNavMenu, BottomNavMenuItem, SidebarMenu, SidebarMenuItem } from '@src/presentation/nav';
 import '@src/index.css';
 
 // Forced colours replace fills with system colours and drop shadows by design, so there is nothing to compare.
 // Nothing here takes focus: test files share the browser's focus, and a menu's focus trap would take it from them.
 const isForcedColors = matchMedia('(forced-colors: active)').matches;
+
+/* The three glass styles, read from the enum. */
+const Chrome = SurfaceStyle.Glass;
+const Side = SurfaceStyle.GlassSide;
+const Menu = SurfaceStyle.GlassMenu;
 
 const ocharo = getTheme('ocharo')!;
 let style: HTMLStyleElement;
@@ -81,7 +86,7 @@ function bottomBars(): [HTMLElement, HTMLElement] {
 
 describe.skipIf(isForcedColors)('glass strength without a theme that sets it', () => {
   it('keeps the SDK glass: the chrome at 75% card, 12px blur, no shadow', () => {
-    const chrome = surface('surface-glass border border-glass-edge shadow-(--glass-shadow)');
+    const chrome = surface(`${Chrome} ${SurfaceBlur.Default} border border-glass-edge shadow-(--glass-shadow)`);
     expect(read(chrome, 'background-color')).toBe(
       reference('background-color', 'background-color: color-mix(in oklab, var(--color-card) 75%, transparent)'),
     );
@@ -110,7 +115,7 @@ describe.skipIf(isForcedColors)('glass strength without a theme that sets it', (
   });
 
   it('falls the side and menu strengths back to the SDK glass, the menu with a large shadow', () => {
-    const side = surface('surface-glass-side');
+    const side = surface(Side);
     const menu = surface(surfaceVariants({ variant: 'glass-menu' }));
     expect(read(side, 'background-color')).toBe(
       reference('background-color', 'background-color: color-mix(in oklab, var(--color-card) 75%, transparent)'),
@@ -124,6 +129,73 @@ describe.skipIf(isForcedColors)('glass strength without a theme that sets it', (
   });
 });
 
+describe.skipIf(isForcedColors)('the glass styles draw no blur of their own', () => {
+  const styles = [Chrome, Side, Menu];
+
+  it.each(styles)('%s computes no backdrop filter without the blur axis', (style) => {
+    expect(backdrop(surface(style))).toBe('none');
+  });
+
+  it.each(styles)('%s stays blur-free under a theme that sets a blur radius', (style) => {
+    root.className = 'theme-ocharo';
+    expect(backdrop(surface(style))).toBe('none');
+  });
+
+  it.each(styles)('%s draws the translucent fill without waiting on blur support', (style) => {
+    const fill = read(surface(style), 'background-color');
+    expect(fill).not.toBe(reference('background-color', 'background-color: var(--color-card)'));
+    expect(fill).not.toBe(reference('background-color', 'background-color: var(--color-popover)'));
+  });
+
+  it.each(styles)('%s sets no border colour: the edge is `border-glass-edge`, so a state border wins', (style) => {
+    root.className = 'theme-ocharo';
+    const plain = read(surface('border'), 'border-top-color');
+    expect(read(surface(`${style} border`), 'border-top-color')).toBe(plain);
+    expect(read(surface(`${style} border-destructive`), 'border-top-color')).toBe(
+      read(surface('border border-destructive'), 'border-top-color'),
+    );
+    expect(read(surface(`${style} border border-glass-edge`), 'border-top-color')).toBe(
+      reference('color', `color: ${ocharo.glass!.light.edge}`),
+    );
+  });
+
+  it.each(styles)('%s takes its edge colour from `border-glass-edge`, and the caller picks its sides', (style) => {
+    const bare = surface(style);
+    const sided = surface(`${style} border-r border-glass-edge`);
+    expect(read(bare, 'border-right-width')).toBe('0px');
+    expect(read(sided, 'border-right-width')).toBe('1px');
+    expect(read(sided, 'border-left-width')).toBe('0px');
+    expect(read(sided, 'border-right-color')).toBe(reference('color', 'color: var(--color-border)'));
+  });
+
+  it.each(styles)('%s reads the theme edge through `border-glass-edge`, a subtree beating the theme', (style) => {
+    root.className = 'theme-ocharo';
+    expect(read(surface(`${style} border border-glass-edge`), 'border-top-color')).toBe(
+      reference('color', `color: ${ocharo.glass!.light.edge}`),
+    );
+    const wrapper = surface('');
+    wrapper.style.setProperty('--glass-edge', 'rgb(255 0 0)');
+    const inner = document.createElement('div');
+    inner.className = `${style} border border-glass-edge`;
+    wrapper.append(inner);
+    expect(read(inner, 'border-top-color')).toBe(reference('color', 'color: rgb(255 0 0)'));
+  });
+
+  it('gives the glass-side and glass-menu variants the theme edge colour, as they did before', () => {
+    root.className = 'theme-ocharo';
+    const edge = reference('color', `color: ${ocharo.glass!.light.edge}`);
+    expect(read(surface(`${surfaceVariants({ variant: 'glass-side' })} border-r`), 'border-right-color')).toBe(edge);
+    expect(read(surface(surfaceVariants({ variant: 'glass-menu' })), 'border-top-color')).toBe(edge);
+  });
+
+  it('keeps today’s blur on every glass surface variant: 12px, saturation 100%', () => {
+    const filter = referenceBackdrop('blur(12px) saturate(100%)');
+    for (const variant of ['glass', 'glass-outline', 'glass-side', 'glass-menu'] as const) {
+      expect(backdrop(surface(surfaceVariants({ variant }))), variant).toBe(filter);
+    }
+  });
+});
+
 describe.skipIf(isForcedColors)('the ocharo glass strength', () => {
   const modes = [
     ['light', ocharo.glass!.light],
@@ -132,8 +204,8 @@ describe.skipIf(isForcedColors)('the ocharo glass strength', () => {
 
   it.each(modes)('paints the approved %s chrome, the sidebar clear, the menu in the chrome fill', (mode, glass) => {
     root.className = mode === 'dark' ? 'theme-ocharo dark' : 'theme-ocharo';
-    const chrome = surface('surface-glass border border-glass-edge shadow-(--glass-shadow)');
-    const side = surface('surface-glass-side');
+    const chrome = surface(`${Chrome} ${SurfaceBlur.Default} border border-glass-edge shadow-(--glass-shadow)`);
+    const side = surface(`${Side} ${SurfaceBlur.Default}`);
     const menu = surface(surfaceVariants({ variant: 'glass-menu' }));
     const card = surface(surfaceVariants({ variant: 'glass' }));
 
@@ -194,11 +266,37 @@ describe.skipIf(isForcedColors)('the ocharo glass strength', () => {
       const sidebar = root.querySelector<HTMLElement>('aside')!;
       expect(read(header, 'background-color')).toBe(reference('background-color', `background-color: ${glass.fill}`));
       expect(read(header, 'border-bottom-color')).toBe(reference('color', `color: ${glass.edge}`));
+      expect(backdrop(header)).toBe(referenceBackdrop(`blur(${glass.blur}) saturate(100%)`));
+      expect(backdrop(sidebar)).toBe(referenceBackdrop(`blur(${glass.blur}) saturate(100%)`));
       expect(read(header, 'box-shadow')).toBe(tailwindShadow(`${glass.shadow}, inset 0 1px 0 ${glass.highlight}`));
       expect(read(sidebar, 'background-color')).toBe(
         reference('background-color', `background-color: ${glass.sideFill}`),
       );
       expect(read(sidebar, 'border-right-color')).toBe(reference('color', `color: ${glass.edge}`));
+    } finally {
+      await page.viewport(414, 896);
+    }
+  });
+});
+
+describe.skipIf(isForcedColors)('the app frame chrome', () => {
+  it('blurs its bar and sidebar by the theme, as the glass frame always did', async () => {
+    await page.viewport(1280, 800);
+    root.className = 'theme-ocharo';
+    wrapper = mount(AppFrame, {
+      props: { version: '0.4.2' },
+      slots: {
+        brand: () => 'W',
+        nav: () => h(SidebarMenu, null, () => h(SidebarMenuItem, { href: '#/one' }, () => 'One')),
+        default: () => 'Page',
+      },
+      attachTo: root,
+    });
+    try {
+      await expect.poll(() => root.querySelector('aside')).not.toBeNull();
+      const filter = referenceBackdrop(`blur(${ocharo.glass!.light.blur}) saturate(100%)`);
+      expect(backdrop(root.querySelector<HTMLElement>('[data-app-frame-bar]')!)).toBe(filter);
+      expect(backdrop(root.querySelector<HTMLElement>('aside')!)).toBe(filter);
     } finally {
       await page.viewport(414, 896);
     }
@@ -218,9 +316,9 @@ describe.skipIf(isForcedColors || server.browser !== 'chromium')('glass under re
 
   it('returns every material to its solid fill without a blur', () => {
     root.className = 'theme-ocharo';
-    const chrome = surface('surface-glass');
-    const side = surface('surface-glass-side');
-    const menu = surface('surface-glass-menu');
+    const chrome = surface(`${Chrome} ${SurfaceBlur.Default}`);
+    const side = surface(`${Side} ${SurfaceBlur.Default}`);
+    const menu = surface(`${Menu} ${SurfaceBlur.Default}`);
     expect(matchMedia('(prefers-reduced-transparency: reduce)').matches).toBe(true);
     for (const node of [chrome, side]) {
       expect(read(node, 'background-color')).toBe(reference('background-color', 'background-color: var(--color-card)'));

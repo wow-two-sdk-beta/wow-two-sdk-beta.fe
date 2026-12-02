@@ -24,6 +24,7 @@ describe('toast surface', () => {
     expect(glass.attributes('data-toast-surface')).toBe('glass');
     const classes = classesOf(glass);
     expect(classes).toContain('data-[toast-surface=glass]:surface-glass-menu');
+    expect(classes).toContain('surface-blur');
     expect(classes).toContain('data-[toast-surface=glass]:border-glass-edge');
     expect(classes).toContain('--glass-menu-shadow');
     expect(classes).toContain('inset_0_1px_0_var(--glass-highlight');

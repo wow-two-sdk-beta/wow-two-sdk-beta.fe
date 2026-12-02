@@ -11,8 +11,8 @@ Public import: `import { Navbar } from '@wow-two-beta/fe/presentation/layout';`.
 - Compose using the props, slots and events below. Preserve the rendered element’s native semantics and provide the required content/data.
 - Shares its orientation with the `NavItem`s inside: in a top bar each sizes to its label, in a rail each fills the row.
 - Renders a `<header>` banner on its own. Inside an `AppShellHeader`, which is already the banner, it renders a `<div>` that fills the bar's row and defaults to no border, a `transparent` surface and the host's height; explicit `as`, `hasBorder`, `variant`, `tone` and `height` still win.
-- `glass` paints the `surface-glass` material: the theme's `--glass-fill` (unset, the card at 75%), `--glass-blur`
-  (12px) and `--glass-saturate`, with the border in `--glass-edge` (unset, `--color-border`) and the
+- `glass` paints the `surface-glass` material: the theme's `--glass-fill` (unset, the card at 75%), `--blur`
+  (12px) and `--blur-saturate`, with the border in `--glass-edge` (unset, `--color-border`) and the
   `--glass-shadow` (unset, none). It is the solid card where blur is unsupported or reduced transparency is asked.
 - Automatic attribute inheritance is disabled; the source explicitly forwards and merges supported fallthrough attributes.
 

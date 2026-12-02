@@ -11,8 +11,8 @@ Public import: `import { AppShellHeader } from '@wow-two-beta/fe/presentation/la
 - `height` sizes the bar (`sm` 3rem · `md` 3.5rem · `lg` 4rem); `auto` keeps the default as a minimum and lets
   wrapped content grow it.
 - `variant` picks the surface from the `Navbar` scale (`NavbarVariant`): `glass` paints the `surface-glass` chrome
-  material at the theme's glass strength — `--glass-fill` (unset, the card at 75%), `--glass-blur` (12px) and
-  `--glass-saturate` (100%) — opaque where blur is unsupported or reduced transparency is requested. Its bottom border
+  material at the theme's glass strength — `--glass-fill` (unset, the card at 75%), `--blur` (12px) and
+  `--blur-saturate` (100%) — opaque where blur is unsupported or reduced transparency is requested. Its bottom border
   takes `--glass-edge` (unset, `--color-border`) and the bar takes `--glass-shadow` (unset, none). The `ocharo` theme
   sets the approved frame values.
 - It is the page's banner landmark: a `Navbar` inside renders a plain row that fills the bar instead of a second

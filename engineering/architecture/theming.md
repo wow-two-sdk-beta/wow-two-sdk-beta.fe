@@ -143,15 +143,72 @@ Toggle by setting `data-theme` on a wrapper element. CSS variable lookup is scop
 ## Glass strength
 
 The translucent surfaces read a separate set of custom properties, not `--color-*` tokens: `--glass-fill`,
-`--glass-side-fill`, `--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, `--glass-edge`, `--glass-highlight`,
-`--glass-shadow`, `--glass-bottom-shadow` (cast upward) and `--glass-menu-shadow`. Unset, every surface keeps the SDK's
-own glass; a theme sets them through
-`Theme.glass`, and an app may set them on any subtree. Defaults, readers and the `ocharo` values:
-[THEMES.md § Glass strength](../../THEMES.md#glass-strength). The materials and their fallbacks live in
-`src/index.css` (`surface-glass`, `surface-glass-side`, `surface-glass-menu`).
+`--glass-side-fill`, `--glass-menu-fill`, `--glass-edge`, `--glass-highlight`, `--glass-shadow`,
+`--glass-bottom-shadow` (cast upward) and `--glass-menu-shadow`, and the blur's own `--blur` and `--blur-saturate`.
+Unset, every surface keeps the SDK's own glass; a theme sets them through `Theme.glass` (`blur` and `saturate` write
+`--blur` and `--blur-saturate`), and an app may set them on any subtree. Defaults, readers and the `ocharo` values:
+[THEMES.md § Glass strength](../../THEMES.md#glass-strength). The styles and their fallbacks live in
+`src/index.css` (`surface-glass`, `surface-glass-side`, `surface-glass-menu`); none of them blurs, so a frosted pane is
+`surface-glass surface-blur`.
 
 A helper a consumer may prefix with a variant (`phone:`, `dark:`, `hover:`) is an `@utility`, never a plain class:
 Tailwind drops the variant on a plain class silently (SCFD sticky tab row, `phone:surface-ambient`, 2026-11-30).
+
+---
+
+## Palette steps and styles
+
+Two families of transparency steps sit over media (photos, video), in `src/index.css`, in 21 steps each, every 5 from
+0 to 100: `frost` lightens (white) and `shade` darkens (black). They generate `bg-frost-20`, `border-frost-40`,
+`from-shade-80`, `text-frost-80` and the rest of the colour utilities. `0` is fully transparent and `100` is the opaque
+base.
+
+Each step is `color-mix(in srgb, <base> N%, transparent)`, and the base is a knob: `--frost-color` (default `#fff`) and
+`--shade-color` (default `#000`). The steps are declared in `@theme inline`, so a utility carries the knob chain
+itself — `color-mix(in srgb, var(--frost-color, #fff) 20%, transparent)` — and an app that sets `--frost-color` or
+`--shade-color` on `:root` or on any subtree re-tints every step below it. A plain `@theme` token would resolve once, on
+`:root`, and ignore the subtree.
+
+Two named styles stand on the palette, each an `@utility` that stands on its own — any element takes it, no component is
+needed. `border-dashed` still sets the line style.
+
+
+- `surface-frost` — a light pane: a light fill and a 1px edge, white text; for a surface on an already dark or blurred
+  panel.
+- `surface-tint` — a dark tinted pane: a light wash and a 1px edge over a dark shade, white text; for a label over an
+  image of any brightness.
+- `surface-glass`, `surface-glass-side`, `surface-glass-menu` — the theme's translucent pane, no blur and no border
+  colour: the chrome (top bar, bottom bar, cards), the sidebar and menus. The caller picks the edge's sides with `border` /
+  `border-r` and its colour with `border-glass-edge`, so a state's own border (a severity toast's accent) still wins.
+- `surface-blur`, `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}` — blur behind an element, its own axis; the sized ones read
+  Tailwind's `--blur-*` scale. A blur is added beside a style, never inside it: `surface-glass surface-blur`.
+
+Frost, tint and the blur axis draw no fill of their own beyond the table below.
+
+| Knob | Style | Default | Sets |
+|---|---|---|---|
+| `--frost-color` | palette | `#fff` | The base of every `frost-N` step |
+| `--shade-color` | palette | `#000` | The base of every `shade-N` step |
+| `--frost-fill` | `surface-frost` | `frost-20`, white at 20% | The fill |
+| `--frost-edge` | `surface-frost` | `frost-40`, white at 40% | The 1px border colour |
+| `--frost-text` | `surface-frost` | `#fff` | The text colour |
+| `--tint-shade` | `surface-tint` | `shade-40`, black at 40% | The dark fill under the wash |
+| `--tint-wash` | `surface-tint` | `frost-20`, white at 20% | The light wash over the shade |
+| `--tint-edge` | `surface-tint` | `frost-40`, white at 40% | The 1px border colour |
+| `--tint-text` | `surface-tint` | `#fff` | The text colour |
+| `--glass-fill` | `surface-glass` | the card at 75% | The fill; `surface-glass-side` and `-menu` fall back to it |
+| `--glass-side-fill` | `surface-glass-side` | `--glass-fill` | The sidebar fill |
+| `--glass-menu-fill` | `surface-glass-menu` | `--glass-fill`, else the popover at 70% | The menu fill |
+| `--glass-edge` | `border-glass-edge` | `--color-border` | The edge colour; the glass styles set no border colour, the caller adds `border-glass-edge` |
+| `--blur` | `surface-blur` | `12px` | The blur radius |
+| `--blur-saturate` | `surface-blur`, `surface-blur-*` | `100%` | The backdrop saturation |
+| `--blur-{xs,sm,md,lg,xl,2xl,3xl}` | `surface-blur-{size}` | Tailwind's scale: 4 · 8 · 12 · 16 · 24 · 40 · 64px | The blur radius of that size |
+
+A knob takes any CSS colour and is read at the element that uses it. The style defaults are palette steps, so
+`--frost-color` and `--shade-color` re-tint them too. A component variant names the style (`InertPill` `tint` and
+`frost`, `SurfaceVariant.Tint` and `Frost`); it never hand-rolls the tints. Code reads a style and a blur by member,
+never by class string: the `SurfaceStyle` enum (`Frost`, `Tint`, `Glass`, `GlassSide`, `GlassMenu`) and the `SurfaceBlur`
+enum (`Default`, `Xs` … `Xxxl`) in `foundation/styles` name the utilities, each member's JSDoc listing the knobs it reads.
 
 ---
 
@@ -170,6 +227,12 @@ Tailwind drops the variant on a plain class silently (SCFD sticky tab row, `phon
 2. **Reach for raw scales only when the design genuinely needs a specific shade.** Example: a status dot that must be exactly `bg-success-500` regardless of theme.
 3. **Avoid `dark:` modifiers** unless the semantic token swap doesn't capture the intent. They re-introduce the duplication semantic tokens were designed to eliminate.
 4. **Verify both modes** in Storybook before merging — the toolbar toggle covers it in seconds.
+5. **Pick a named style for a material look.** A variant names a `surface-*` `@utility` from `src/index.css`; it never
+   hand-rolls tints (`bg-black/45`, `bg-shade-40`, `border-white/20`). The rules are the workspace convention
+   `conventions/development/frontend/core/lla/constructs/tailwind/styles.md`.
+6. **Expose every tint of a style as a knob.** The `@utility` reads it with its default at the use site —
+   `var(--knob, <frost-20>)` — never through a plain `@theme` token, which resolves on `:root` and ignores a
+   subtree's override.
 
 ---
 

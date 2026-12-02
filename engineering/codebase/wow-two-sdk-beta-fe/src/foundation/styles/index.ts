@@ -38,3 +38,5 @@ export { CornerPosition } from './enums/CornerPosition';
 export { OverlayPosition } from './enums/OverlayPosition';
 export { ProgressTone } from './enums/ProgressTone';
 export { StatusTone } from './enums/StatusTone';
+export { SurfaceStyle } from './enums/SurfaceStyle';
+export { SurfaceBlur } from './enums/SurfaceBlur';

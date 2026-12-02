@@ -12,7 +12,18 @@ const sdkCss = fileURLToPath(new URL('../../../../src/index.css', import.meta.ur
 const tailwindCss = createRequire(import.meta.url).resolve('tailwindcss/index.css');
 const source = readFileSync(sdkCss, 'utf8');
 
-const helpers = ['surface-sheen', 'surface-glow', 'surface-bevel', 'surface-ambient'];
+const helpers = [
+  'surface-sheen',
+  'surface-glow',
+  'surface-bevel',
+  'surface-ambient',
+  'surface-tint',
+  'surface-frost',
+  'surface-glass',
+  'surface-glass-side',
+  'surface-glass-menu',
+  'surface-blur',
+];
 
 let css: string;
 
@@ -39,5 +50,9 @@ describe('surface helpers', () => {
   it.each(helpers)('phone:%s and hover:%s compile to a rule', (helper) => {
     expect(css).toContain(`.phone\\:${helper}`);
     expect(css).toContain(`.hover\\:${helper}`);
+  });
+
+  it('defines the sized blur as a functional @utility on the --blur-* scale', () => {
+    expect(source).toMatch(/^@utility surface-blur-\* \{/m);
   });
 });

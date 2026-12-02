@@ -44,6 +44,7 @@ describe('app shell header', () => {
   it('paints the chrome glass material, edge and shadow as glass', async () => {
     await shell({ variant: 'glass' }, {});
     expect(header().classList).toContain('surface-glass');
+    expect(header().classList).toContain('surface-blur');
     expect(header().classList).toContain('border-glass-edge');
     expect(header().classList).toContain('shadow-(--glass-shadow)');
     expect(header().classList).not.toContain('border-border');
@@ -75,6 +76,7 @@ describe('app shell sidebar', () => {
   it('paints the sidebar glass material and edge as glass', async () => {
     const rail = await sidebar({ variant: 'glass' });
     expect(rail.classList).toContain('surface-glass-side');
+    expect(rail.classList).toContain('surface-blur');
     expect(rail.classList).toContain('border-glass-edge');
     expect(rail.classList).not.toContain('bg-card');
   });

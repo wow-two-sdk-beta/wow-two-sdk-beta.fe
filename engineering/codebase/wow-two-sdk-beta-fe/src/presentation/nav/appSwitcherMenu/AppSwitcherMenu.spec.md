@@ -43,7 +43,7 @@ Public import: `import { AppSwitcherMenu, AppSwitcherKind } from '@wow-two-beta/
   `.sitesLabel` (`Sites`), `.closeLabel` (`Close`), `.newTabLabel` (`(opens in a new tab)`) and `.triggerLabel`
   (`{app} — switch app`, with the `app` variable).
 - Styling uses theme tokens only. `variant` picks the panels' surface recipe: `glass-menu` paints the theme's menu
-  glass on the popover and the phone dialog (`--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, the
+  glass on the popover and the phone dialog (`--glass-menu-fill`, `--blur`, `--blur-saturate`, the
   `--glass-edge` hairline and `--glass-menu-shadow`, opaque under `prefers-reduced-transparency`). `panelClass` adds
   classes to both panels.
 - Attributes and `class` land on the trigger button. Automatic attribute inheritance is disabled; the source

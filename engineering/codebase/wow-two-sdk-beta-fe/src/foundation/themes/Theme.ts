@@ -63,8 +63,9 @@ export interface ThemeAmbient {
 }
 
 /**
- * One mode's glass strength: CSS values for the `--glass-*` custom properties the glass surfaces read (see
- * `styles.css`). Every member is optional; an unset one keeps the SDK's own glass.
+ * One mode's glass strength: CSS values for the `--glass-*` custom properties the glass surfaces read, and the
+ * `--blur` and `--blur-saturate` that `surface-blur` reads (see `index.css`). Every member is optional; an unset one
+ * keeps the SDK's own glass.
  */
 export interface ThemeGlassTokens {
   /** The chrome fill — top bar, bottom bar, cards (`--glass-fill`), e.g. `rgb(255 255 255 / 0.84)`. */
@@ -76,10 +77,10 @@ export interface ThemeGlassTokens {
   /** The menu, popover and phone-sheet fill (`--glass-menu-fill`). */
   readonly menuFill?: string;
 
-  /** The backdrop blur radius, a length (`--glass-blur`). */
+  /** The backdrop blur radius, a length (`--blur`). */
   readonly blur?: string;
 
-  /** The backdrop saturation, a percentage (`--glass-saturate`). */
+  /** The backdrop saturation, a percentage (`--blur-saturate`). */
   readonly saturate?: string;
 
   /** The hairline colour between glass and content (`--glass-edge`). */
@@ -172,15 +173,18 @@ export const AccentMode = {
 
 export type AccentMode = (typeof AccentMode)[keyof typeof AccentMode];
 
-/** Defines the surface character — `soft` = gentle low-contrast surfaces, `crisp` = punchier separation. */
-export const SurfaceStyle = {
+/**
+ * Defines the surface finish a generated theme takes — `soft` = gentle low-contrast surfaces, `crisp` = punchier
+ * separation. Not a named surface style: those are `SurfaceStyle` in `foundation/styles`.
+ */
+export const SurfaceFinish = {
   /** Refers to gentle, low-contrast surfaces. */
   Soft: 'soft',
   /** Refers to punchier surface separation. */
   Crisp: 'crisp',
 } as const;
 
-export type SurfaceStyle = (typeof SurfaceStyle)[keyof typeof SurfaceStyle];
+export type SurfaceFinish = (typeof SurfaceFinish)[keyof typeof SurfaceFinish];
 
 /**
  * The recipe a theme is generated from. Pure inputs → deterministic `Theme`
@@ -208,8 +212,8 @@ export interface ThemeSeed {
   /** Accent derivation. Default `complementary`. */
   accentMode?: AccentMode;
 
-  /** Surface character. Default `crisp`. */
-  surface?: SurfaceStyle;
+  /** Surface finish. Default `crisp`. */
+  surface?: SurfaceFinish;
 
   /** Radius knob to carry through. Optional. */
   radius?: ThemeRadius;

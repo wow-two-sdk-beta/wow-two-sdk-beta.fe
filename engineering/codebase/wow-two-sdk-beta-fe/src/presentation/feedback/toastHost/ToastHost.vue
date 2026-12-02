@@ -11,7 +11,7 @@ import {
 } from 'vue';
 
 import type { NoticePriority } from '../../../feedback';
-import { cn, OverlayPosition, Severity, Side } from '../../../foundation/styles';
+import { cn, OverlayPosition, Severity, Side, SurfaceBlur } from '../../../foundation/styles';
 import { ToastSurface } from '../toast/ToastSurface';
 import type { ToastNode } from './ToastNode';
 import type { ToastSeverity } from './ToastSeverity';
@@ -535,7 +535,11 @@ function countdownOf(t: VisibleToast & { present: boolean }) {
         data-toast-overflow
         :data-toast-surface="props.surface === ToastSurface.Glass ? ToastSurface.Glass : undefined"
         :aria-expanded="overflowOpen"
-        :class="[OverflowButtonClass, position.startsWith('top') ? 'bottom-0' : 'top-0']"
+        :class="[
+          OverflowButtonClass,
+          props.surface === ToastSurface.Glass && SurfaceBlur.Default,
+          position.startsWith('top') ? 'bottom-0' : 'top-0',
+        ]"
         @click="toggleOverflow"
       >
         <span class="min-w-0 [overflow-wrap:anywhere]">{{ overflowLabel }}</span>

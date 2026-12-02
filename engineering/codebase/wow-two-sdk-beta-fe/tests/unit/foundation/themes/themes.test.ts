@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as themesBarrel from '@src/foundation/themes';
 import {
   candidateThemes,
   contrastPairRatio,
@@ -12,6 +13,7 @@ import {
   parseColor,
   readableForeground,
   SemanticTokens,
+  SurfaceFinish,
   ThemeCatalog,
   ThemeIds,
   THEMES,
@@ -276,7 +278,7 @@ describe('the ocharo theme', () => {
     for (const line of [
       '--glass-fill: #fffcf7db;',
       '--glass-side-fill: transparent;',
-      '--glass-blur: 16px;',
+      '--blur: 16px;',
       '--glass-edge: #13262d1f;',
       '--glass-highlight: #ffffffd9;',
       '--glass-shadow: 0 10px 30px #0e6a861c, inset 0 1px 0 var(--glass-highlight);',
@@ -287,7 +289,7 @@ describe('the ocharo theme', () => {
     for (const line of [
       '--glass-fill: #0c3a48e0;',
       '--glass-side-fill: transparent;',
-      '--glass-blur: 16px;',
+      '--blur: 16px;',
       '--glass-edge: #b4eef82e;',
       '--glass-highlight: #dcf8fc1f;',
       '--glass-shadow: 0 12px 32px #01182259, inset 0 1px 0 var(--glass-highlight);',
@@ -305,7 +307,7 @@ describe('the platform frame glass', () => {
     for (const line of [
       '--glass-fill: #ffffffdb;',
       '--glass-side-fill: transparent;',
-      '--glass-blur: 16px;',
+      '--blur: 16px;',
       '--glass-edge: #24433224;',
       '--glass-highlight: #ffffffd9;',
       '--glass-shadow: 0 10px 30px #203b2910, inset 0 1px 0 var(--glass-highlight);',
@@ -316,7 +318,7 @@ describe('the platform frame glass', () => {
     for (const line of [
       '--glass-fill: #1b2420e6;',
       '--glass-side-fill: transparent;',
-      '--glass-blur: 16px;',
+      '--blur: 16px;',
       '--glass-edge: #c1dfcb26;',
       '--glass-highlight: #d5ead91a;',
       '--glass-shadow: 0 12px 32px #00000024, inset 0 1px 0 var(--glass-highlight);',
@@ -331,7 +333,22 @@ describe('the platform frame glass', () => {
 
 describe('a theme without glass strength', () => {
   it('emits no glass properties, so the surfaces keep the SDK glass', () => {
-    for (const id of ['frost', 'bento-deck']) expect(themeToCss(getTheme(id)!), id).not.toContain('--glass-');
+    for (const id of ['frost', 'bento-deck']) {
+      const css = themeToCss(getTheme(id)!);
+      expect(css, id).not.toContain('--glass-');
+      expect(css, id).not.toContain('--blur');
+    }
+  });
+
+  it('emits the blur radius and saturation under the blur axis names, never as glass properties', () => {
+    const theme = {
+      ...getTheme('ocharo')!,
+      glass: { light: { blur: '20px', saturate: '140%' }, dark: { blur: '20px' } },
+    };
+    const [light] = themeToCss(theme).split('\n\n');
+    expect(light).toContain('--blur: 20px;');
+    expect(light).toContain('--blur-saturate: 140%;');
+    expect(light).not.toMatch(/--glass-(blur|saturate)/);
   });
 });
 
@@ -348,5 +365,18 @@ describe('readableForeground', () => {
     expect(readableForeground('var(--brand)')).toBeNull();
     expect(readableForeground('rebeccapurple')).toBeNull();
     expect(readableForeground(undefined)).toBeNull();
+  });
+});
+
+describe('SurfaceFinish', () => {
+  it('names the two finishes a seed takes, and leaves `SurfaceStyle` to the named surface styles', () => {
+    expect(Object.values(SurfaceFinish)).toEqual(['soft', 'crisp']);
+    expect('SurfaceStyle' in themesBarrel).toBe(false);
+  });
+
+  it('tags a generated theme with the finish its seed names, crisp by default', () => {
+    const seed = { id: 'finish-seed', name: 'Finish Seed', primaryHue: 265 };
+    expect(generateTheme({ ...seed, surface: SurfaceFinish.Soft }).tags).toContain('soft');
+    expect(generateTheme(seed).tags).toContain('crisp');
   });
 });

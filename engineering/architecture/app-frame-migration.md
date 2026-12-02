@@ -241,7 +241,7 @@ Applies to SCFD, Events, Wheelhouse and FSS, each in its own UI round.
 
 ## Breaking changes in this release
 
-- `theme-platform` gains glass tokens (`--glass-fill`, `--glass-side-fill`, `--glass-blur`, `--glass-edge`,
+- `theme-platform` gains glass tokens (`--glass-fill`, `--glass-side-fill`, `--blur`, `--glass-edge`,
   `--glass-highlight`, `--glass-shadow`, `--glass-bottom-shadow`). Every `variant="glass"` surface under it changes
   from the SDK's default glass to Wheelhouse's: a `Card variant="glass"`, a glass header, a glass bottom bar.
 - No export was removed or renamed. `AppSwitcherMenu` gains `isCompact`, `Breadcrumb` gains `isSingleLine`,

@@ -118,16 +118,6 @@
   --color-accent-900: #134e4a;
   --color-accent-950: #042f2e;
 
-  /* Fixed transparency steps for surfaces over media (photos, video): shade darkens, tint lightens. */
-  --color-shade-20: rgb(0 0 0 / 20%);
-  --color-shade-40: rgb(0 0 0 / 40%);
-  --color-shade-60: rgb(0 0 0 / 60%);
-  --color-shade-80: rgb(0 0 0 / 80%);
-  --color-tint-20: rgb(255 255 255 / 20%);
-  --color-tint-40: rgb(255 255 255 / 40%);
-  --color-tint-60: rgb(255 255 255 / 60%);
-  --color-tint-80: rgb(255 255 255 / 80%);
-
   /* ---------- semantic tokens (light mode defaults) ---------- */
 
   /* Surfaces */
@@ -251,6 +241,63 @@
   --z-index-toast: 90;
   --z-index-tooltip: 100;
   --z-index-debug: 9999;
+}
+
+/* ---------------------------------------------------------------------------
+ * Palette steps for surfaces over media (photos, video) — two families of 21 alpha steps, every 5 from 0 to 100:
+ * `frost` lightens (white) and `shade` darkens (black). `bg-frost-20`, `border-frost-40`, `from-shade-80`,
+ * `text-frost-80` and the rest of the utilities are generated from them. `0` is fully transparent, `100` is the
+ * opaque base.
+ *
+ * Each step is its base mixed with transparent, and the base is a knob: `--frost-color` (default #fff) and
+ * `--shade-color` (default #000), any CSS colour, set on `:root` or on any subtree to re-tint every step below it.
+ * `inline` makes a utility carry the knob chain itself, so the knob resolves on the element that uses it; a plain
+ * `@theme` token resolves once, on `:root`, and ignores a subtree's override.
+ * ------------------------------------------------------------------------- */
+@theme inline {
+  --color-frost-0: color-mix(in srgb, var(--frost-color, #fff) 0%, transparent);
+  --color-frost-5: color-mix(in srgb, var(--frost-color, #fff) 5%, transparent);
+  --color-frost-10: color-mix(in srgb, var(--frost-color, #fff) 10%, transparent);
+  --color-frost-15: color-mix(in srgb, var(--frost-color, #fff) 15%, transparent);
+  --color-frost-20: color-mix(in srgb, var(--frost-color, #fff) 20%, transparent);
+  --color-frost-25: color-mix(in srgb, var(--frost-color, #fff) 25%, transparent);
+  --color-frost-30: color-mix(in srgb, var(--frost-color, #fff) 30%, transparent);
+  --color-frost-35: color-mix(in srgb, var(--frost-color, #fff) 35%, transparent);
+  --color-frost-40: color-mix(in srgb, var(--frost-color, #fff) 40%, transparent);
+  --color-frost-45: color-mix(in srgb, var(--frost-color, #fff) 45%, transparent);
+  --color-frost-50: color-mix(in srgb, var(--frost-color, #fff) 50%, transparent);
+  --color-frost-55: color-mix(in srgb, var(--frost-color, #fff) 55%, transparent);
+  --color-frost-60: color-mix(in srgb, var(--frost-color, #fff) 60%, transparent);
+  --color-frost-65: color-mix(in srgb, var(--frost-color, #fff) 65%, transparent);
+  --color-frost-70: color-mix(in srgb, var(--frost-color, #fff) 70%, transparent);
+  --color-frost-75: color-mix(in srgb, var(--frost-color, #fff) 75%, transparent);
+  --color-frost-80: color-mix(in srgb, var(--frost-color, #fff) 80%, transparent);
+  --color-frost-85: color-mix(in srgb, var(--frost-color, #fff) 85%, transparent);
+  --color-frost-90: color-mix(in srgb, var(--frost-color, #fff) 90%, transparent);
+  --color-frost-95: color-mix(in srgb, var(--frost-color, #fff) 95%, transparent);
+  --color-frost-100: color-mix(in srgb, var(--frost-color, #fff) 100%, transparent);
+
+  --color-shade-0: color-mix(in srgb, var(--shade-color, #000) 0%, transparent);
+  --color-shade-5: color-mix(in srgb, var(--shade-color, #000) 5%, transparent);
+  --color-shade-10: color-mix(in srgb, var(--shade-color, #000) 10%, transparent);
+  --color-shade-15: color-mix(in srgb, var(--shade-color, #000) 15%, transparent);
+  --color-shade-20: color-mix(in srgb, var(--shade-color, #000) 20%, transparent);
+  --color-shade-25: color-mix(in srgb, var(--shade-color, #000) 25%, transparent);
+  --color-shade-30: color-mix(in srgb, var(--shade-color, #000) 30%, transparent);
+  --color-shade-35: color-mix(in srgb, var(--shade-color, #000) 35%, transparent);
+  --color-shade-40: color-mix(in srgb, var(--shade-color, #000) 40%, transparent);
+  --color-shade-45: color-mix(in srgb, var(--shade-color, #000) 45%, transparent);
+  --color-shade-50: color-mix(in srgb, var(--shade-color, #000) 50%, transparent);
+  --color-shade-55: color-mix(in srgb, var(--shade-color, #000) 55%, transparent);
+  --color-shade-60: color-mix(in srgb, var(--shade-color, #000) 60%, transparent);
+  --color-shade-65: color-mix(in srgb, var(--shade-color, #000) 65%, transparent);
+  --color-shade-70: color-mix(in srgb, var(--shade-color, #000) 70%, transparent);
+  --color-shade-75: color-mix(in srgb, var(--shade-color, #000) 75%, transparent);
+  --color-shade-80: color-mix(in srgb, var(--shade-color, #000) 80%, transparent);
+  --color-shade-85: color-mix(in srgb, var(--shade-color, #000) 85%, transparent);
+  --color-shade-90: color-mix(in srgb, var(--shade-color, #000) 90%, transparent);
+  --color-shade-95: color-mix(in srgb, var(--shade-color, #000) 95%, transparent);
+  --color-shade-100: color-mix(in srgb, var(--shade-color, #000) 100%, transparent);
 }
 
 /* ---------- dark mode semantic overrides ----------
@@ -533,12 +580,56 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
- * Glass strength — how opaque, blurred and shadowed an app frame's translucent surfaces are, set per theme.
+ * Blur — the backdrop axis. `surface-blur` blurs what is behind an element and `surface-blur-{size}` does the same at
+ * a size from Tailwind's `--blur-*` scale (xs 4px, sm 8px, md 12px, lg 16px, xl 24px, 2xl 40px, 3xl 64px). No fill
+ * style blurs on its own: a frosted pane is `surface-glass surface-blur`. Not `blur-*`, which blurs the element itself.
  *
- * Three materials, one per role, each a utility: `surface-glass` (the chrome: top bar, bottom bar, cards),
- * `surface-glass-side` (the sidebar) and `surface-glass-menu` (menus, popovers and phone sheets). Each paints its
- * solid fill first, then its translucent fill and the backdrop blur where the browser can blur;
- * `prefers-reduced-transparency` returns it to the solid fill. Product photographs and editing fields never sit
+ * Tune it with these custom properties, on `:root` or on any subtree (a theme sets them in its `.theme-{id}` blocks).
+ * Each is read at the element that uses it, so a subtree override works:
+ *   --blur           the blur radius of `surface-blur`; default 12px
+ *   --blur-saturate  the backdrop saturation of every blur utility; default 100%
+ * `prefers-reduced-transparency` removes the blur. Names: `SurfaceBlur` in `foundation/styles`.
+ * ------------------------------------------------------------------------- */
+
+/* Registered, so a surface reads the default wherever no theme or subtree sets one. */
+@property --blur {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 12px;
+}
+@property --blur-saturate {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+@utility surface-blur {
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--blur-saturate));
+  backdrop-filter: blur(var(--blur)) saturate(var(--blur-saturate));
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility surface-blur-* {
+  -webkit-backdrop-filter: blur(--value(--blur-*)) saturate(var(--blur-saturate));
+  backdrop-filter: blur(--value(--blur-*)) saturate(var(--blur-saturate));
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Glass strength — how opaque and shadowed an app frame's translucent surfaces are, set per theme.
+ *
+ * Three styles, one per role, each a utility: `surface-glass` (the chrome: top bar, bottom bar, cards),
+ * `surface-glass-side` (the sidebar) and `surface-glass-menu` (menus, popovers and phone sheets). Each paints a
+ * translucent themed fill, and never blurs or sets a border colour: the caller adds `surface-blur` for the backdrop
+ * blur, `border` / `border-r` for the edge's sides and `border-glass-edge` for the theme's edge colour. A style that
+ * set the colour itself would out-rank a state's own border (a severity toast's accent). `prefers-reduced-transparency`
+ * returns the fill to the opaque card (the popover for a menu). Product photographs and editing fields never sit
  * under glass.
  *
  * The strength is a set of custom properties. A theme sets them in its `.theme-{id}` blocks (`Theme.glass`); an
@@ -546,28 +637,17 @@ body {
  *   --glass-fill           chrome fill; unset, the card at 75% (`surface-glass`) or the popover at 70% (`glass`)
  *   --glass-side-fill      sidebar fill; unset, --glass-fill
  *   --glass-menu-fill      menu fill; unset, --glass-fill, else the popover at 70%
- *   --glass-blur           backdrop blur radius; default 12px
- *   --glass-saturate       backdrop saturation; default 100%
- *   --glass-edge           hairline between glass and content, as `border-glass-edge`; unset, --color-border
+ *   --glass-edge           the edge colour, read by `border-glass-edge`, not by the three styles; unset, --color-border
  *   --glass-highlight      inset top highlight a theme adds to every shadow; default transparent
  *   --glass-shadow         chrome shadow cast down from a top bar, as `shadow-(--glass-shadow)`; default none
  *   --glass-bottom-shadow  bottom-bar shadow cast up over the page, as `shadow-(--glass-bottom-shadow)`; default none
  *   --glass-menu-shadow    menu shadow, as `shadow-(--glass-menu-shadow)`; default Tailwind's `shadow-lg`
- * The `glass` and `glass-outline` surface variants read --glass-fill, --glass-blur and --glass-saturate; the
- * `glass-side` and `glass-menu` variants paint the two materials, the menu one with its edge and shadow.
+ * The blur and saturation are the blur axis's `--blur` and `--blur-saturate`, above.
+ * The `glass` and `glass-outline` surface variants read --glass-fill and add `surface-blur`; the `glass-side` and
+ * `glass-menu` variants paint the two styles with `surface-blur`, the menu one with its edge and shadow.
+ * Names: `SurfaceStyle` in `foundation/styles`.
  * ------------------------------------------------------------------------- */
 
-/* Registered, so a surface reads the default wherever no theme or subtree sets one. */
-@property --glass-blur {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 12px;
-}
-@property --glass-saturate {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 100%;
-}
 @property --glass-highlight {
   syntax: '<color>';
   inherits: true;
@@ -597,51 +677,68 @@ body {
 }
 
 @utility surface-glass {
-  background-color: var(--color-card);
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background-color: var(--glass-fill, color-mix(in oklab, var(--color-card) 75%, transparent));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  }
+  background-color: var(--glass-fill, color-mix(in oklab, var(--color-card) 75%, transparent));
   @media (prefers-reduced-transparency: reduce) {
     background-color: var(--color-card);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 
 @utility surface-glass-side {
-  background-color: var(--color-card);
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background-color: var(
-      --glass-side-fill,
-      var(--glass-fill, color-mix(in oklab, var(--color-card) 75%, transparent))
-    );
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  }
+  background-color: var(--glass-side-fill, var(--glass-fill, color-mix(in oklab, var(--color-card) 75%, transparent)));
   @media (prefers-reduced-transparency: reduce) {
     background-color: var(--color-card);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 
 @utility surface-glass-menu {
-  background-color: var(--color-popover);
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    background-color: var(
-      --glass-menu-fill,
-      var(--glass-fill, color-mix(in oklab, var(--color-popover) 70%, transparent))
-    );
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  }
+  background-color: var(
+    --glass-menu-fill,
+    var(--glass-fill, color-mix(in oklab, var(--color-popover) 70%, transparent))
+  );
   @media (prefers-reduced-transparency: reduce) {
     background-color: var(--color-popover);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Styles over media — a named pane of fill, wash, edge and text, each a utility that stands on its own: any element
+ * may take it, none needs a component. Both draw white text on a 1px edge, with no backdrop blur (blur is the axis
+ * above: `surface-blur`).
+ *
+ * `surface-frost` is a light pane: a light fill and edge, for a surface on an already dark or blurred panel.
+ * `surface-tint` is a dark tinted pane: a light wash and edge over a dark shade, for small labels over an image of
+ * any brightness.
+ *
+ * Tune them with these custom properties, as any CSS colour, on `:root` or on any subtree. Each is read at the
+ * element that uses it, so a subtree override works. Unset, the defaults are palette steps, so `--frost-color` and
+ * `--shade-color` re-tint them too:
+ *   --frost-fill   frost's fill;                  default frost-20 (white at 20%)
+ *   --frost-edge   frost's 1px border;            default frost-40 (white at 40%)
+ *   --frost-text   frost's text colour;           default #fff
+ *   --tint-shade   tint's dark fill under the wash; default shade-40 (black at 40%)
+ *   --tint-wash    tint's light wash over the shade; default frost-20 (white at 20%)
+ *   --tint-edge    tint's 1px border;             default frost-40 (white at 40%)
+ *   --tint-text    tint's text colour;            default #fff
+ * `border-dashed` and `border-dotted` still set the line style.
+ * ------------------------------------------------------------------------- */
+@utility surface-frost {
+  background-color: var(--frost-fill, --theme(--color-frost-20 inline));
+  border-style: var(--tw-border-style, solid);
+  border-width: 1px;
+  border-color: var(--frost-edge, --theme(--color-frost-40 inline));
+  color: var(--frost-text, #fff);
+}
+
+@utility surface-tint {
+  background-color: var(--tint-shade, --theme(--color-shade-40 inline));
+  background-image: linear-gradient(
+    var(--tint-wash, --theme(--color-frost-20 inline)),
+    var(--tint-wash, --theme(--color-frost-20 inline))
+  );
+  border-style: var(--tw-border-style, solid);
+  border-width: 1px;
+  border-color: var(--tint-edge, --theme(--color-frost-40 inline));
+  color: var(--tint-text, #fff);
 }
 
 /* ---------------------------------------------------------------------------

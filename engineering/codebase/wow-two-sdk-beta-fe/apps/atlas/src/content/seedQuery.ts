@@ -1,7 +1,7 @@
 import {
   AccentMode,
   NeutralTemp,
-  SurfaceStyle,
+  SurfaceFinish,
   ThemeRadius,
   ThemeSeeds,
   type Theme,
@@ -18,7 +18,7 @@ export const DefaultSeed: ThemeSeed = {
   primaryHue: 264,
   neutralTemp: NeutralTemp.Neutral,
   accentMode: AccentMode.Complementary,
-  surface: SurfaceStyle.Crisp,
+  surface: SurfaceFinish.Crisp,
   radius: ThemeRadius.Md,
 };
 
@@ -35,7 +35,7 @@ export const SeedOptions = {
     [AccentMode.Triadic]: 'Triadic',
     [AccentMode.Mono]: 'Mono',
   },
-  surface: { [SurfaceStyle.Soft]: 'Soft', [SurfaceStyle.Crisp]: 'Crisp' },
+  surface: { [SurfaceFinish.Soft]: 'Soft', [SurfaceFinish.Crisp]: 'Crisp' },
   radius: { [ThemeRadius.Sm]: 'Small', [ThemeRadius.Md]: 'Medium', [ThemeRadius.Lg]: 'Large' },
 } as const;
 

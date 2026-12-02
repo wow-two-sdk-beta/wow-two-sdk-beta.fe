@@ -67,15 +67,33 @@ forest-tinted hairline and a top highlight.
 
 Glass strength is a theme setting. The glass surfaces read ten custom properties, which a theme sets in its
 `.theme-{id}` blocks (`Theme.glass`; the `platform` and `ocharo` themes set their frame values) and an app may set
-on any subtree: `--glass-fill` (top bar, bottom bar, cards), `--glass-side-fill`, `--glass-menu-fill`, `--glass-blur`,
-`--glass-saturate`, `--glass-edge`, `--glass-highlight`, `--glass-shadow`, `--glass-bottom-shadow` (the bottom bar's,
+on any subtree: `--glass-fill` (top bar, bottom bar, cards), `--glass-side-fill`, `--glass-menu-fill`, `--blur`,
+`--blur-saturate`, `--glass-edge`, `--glass-highlight`, `--glass-shadow`, `--glass-bottom-shadow` (the bottom bar's,
 cast upward) and `--glass-menu-shadow`. Unset, every surface keeps the SDK's own glass. Use them through the
 components — `AppShellHeader variant="glass"`, `AppShellSidebar variant="glass"`, `BottomNavMenu variant="glass"`,
 and `variant="glass-menu"` on `DropdownMenuContent`, `PopoverContent`, `ModalContent`, `AccountMenu` and
 `AppSwitcherMenu` — or on an app's own markup through the utilities `surface-glass`, `surface-glass-side`,
 `surface-glass-menu`, `border-glass-edge`, `shadow-(--glass-shadow)`, `shadow-(--glass-bottom-shadow)` and
-`shadow-(--glass-menu-shadow)`. Each material is the solid card (popover for menus) where blur is unsupported and
-under `prefers-reduced-transparency`.
+`shadow-(--glass-menu-shadow)`. The glass styles never blur and set no border colour: each is a translucent fill, the
+opaque card (popover for menus) under `prefers-reduced-transparency`; the `--glass-edge` colour is `border-glass-edge`,
+added beside one. Add `surface-blur` (`SurfaceBlur.Default`, the theme's `--blur` and `--blur-saturate`) for the
+backdrop blur, and `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}` for a step of Tailwind's `--blur-*` scale. Read the names by
+member: `SurfaceStyle` and `SurfaceBlur`.
+
+Two styles sit beside the glass materials, for a surface over a photo or a video, each a utility that stands on its
+own: `surface-frost` (a light fill and a 1px light edge, white text) and `surface-tint` (a light wash and edge over a
+dark shade, white text); neither blurs. Any element may take them; `InertPill variant="tint"` / `"frost"` and
+`SurfaceLayout variant="tint"` / `"frost"` only pick them. An app tunes them as any CSS colour, on `:root` or on any
+subtree, with seven custom properties: `--frost-fill` (default `frost-20`, white at 20%), `--frost-edge` (`frost-40`),
+`--frost-text` (`#fff`), `--tint-shade` (`shade-40`, black at 40%), `--tint-wash` (`frost-20`), `--tint-edge`
+(`frost-40`) and `--tint-text` (`#fff`), as in `:root { --tint-shade: rgb(0 0 0 / 60%); }`; `border-dashed` and
+`border-dotted` still set the line style.
+
+The defaults are palette steps: `--color-frost-{0,5,…,100}` (white) and `--color-shade-{0,5,…,100}` (black), 21 steps
+each, every 5 from 0 to 100, as `bg-frost-20`, `border-frost-40`, `from-shade-80` and `text-frost-80`. Each step is its
+base mixed with transparent (`0` is transparent, `100` the opaque base), and the base is a knob: `--frost-color`
+(default `#fff`) and `--shade-color` (default `#000`) on `:root` or on any subtree re-tint every step below it, the
+style defaults included.
 
 `AppFrame` (`@wow-two-beta/fe/presentation/layout`) is the frame every app shares: a 56px bar with the brand or app
 switcher and a `VersionBadge` above the sidebar, the sidebar toggle, the trail, the app's own bar controls and the

@@ -41,13 +41,13 @@ function ambientDeclaration(layers: string | undefined, indent = '  '): string {
   return layers ? `\n${indent}--theme-ambient: ${layers};` : '';
 }
 
-/** The custom property each glass token writes, in emission order. */
+/** The custom property each glass token writes, in emission order; `blur` and `saturate` are the blur axis's own. */
 const GlassProperties: ReadonlyArray<readonly [keyof ThemeGlassTokens, string]> = [
   ['fill', '--glass-fill'],
   ['sideFill', '--glass-side-fill'],
   ['menuFill', '--glass-menu-fill'],
-  ['blur', '--glass-blur'],
-  ['saturate', '--glass-saturate'],
+  ['blur', '--blur'],
+  ['saturate', '--blur-saturate'],
   ['edge', '--glass-edge'],
   ['highlight', '--glass-highlight'],
   ['shadow', '--glass-shadow'],

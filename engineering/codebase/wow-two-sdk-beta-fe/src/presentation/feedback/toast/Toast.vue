@@ -2,7 +2,7 @@
 import { ChevronDown, Pin, Trash2, X } from 'lucide-vue-next';
 
 import type { NoticeProgress } from '../../../feedback';
-import { cn, Severity } from '../../../foundation/styles';
+import { cn, Severity, SurfaceBlur } from '../../../foundation/styles';
 import { ToastSurface } from './ToastSurface';
 
 /** Defines props for the toast card. */
@@ -65,7 +65,7 @@ export interface ToastProps {
 /** @internal The glyph on the close button. */
 const CloseIcon = X;
 
-/** @internal The glass material's utilities, keyed on `data-toast-surface`. */
+/** @internal The glass style's utilities, keyed on `data-toast-surface`; the card adds the blur beside them. */
 const GlassClasses = [
   'data-[toast-surface=glass]:surface-glass-menu',
   'data-[toast-surface=glass]:[box-shadow:var(--glass-menu-shadow,0_10px_15px_-3px_rgb(0_0_0/0.1),0_4px_6px_-4px_rgb(0_0_0/0.1)),inset_0_1px_0_var(--glass-highlight,transparent)]',
@@ -164,6 +164,7 @@ const classes = computed(() =>
   cn(
     'min-w-0 [overflow-wrap:anywhere]',
     isGlass.value && GlassClasses,
+    isGlass.value && SurfaceBlur.Default,
     isGlass.value && (props.severity ?? Severity.Neutral) === Severity.Neutral && GlassEdgeClass,
     props.isCompact && 'py-2',
     props.isGrouped && 'flex max-h-(--toast-available-height) flex-col overflow-hidden p-0',

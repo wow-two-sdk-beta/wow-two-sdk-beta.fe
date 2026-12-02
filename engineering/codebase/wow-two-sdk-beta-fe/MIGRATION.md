@@ -1,14 +1,14 @@
 # @wow-two-beta/fe migration
 
-*Last updated: 2026-12-01*
+*Last updated: 2026-12-02*
 
 Consumer-facing changes per published version, newest first. The package was `@wow-two-beta/ui-vue` through
 `0.0.17`; `@wow-two-beta/fe` continues the same `0.0.y` sequence. React is parked and has a different public API;
 importing the Vue package is not a symbol-for-symbol package swap.
 
-## Next release — balanced pill icons
+## Next release — balanced pill icons, palette steps and styles
 
-New in `foundation/formatters`: `StringExtensions.toLowerLabel` (trimmed, lowercased, `undefined` when blank).
+New in `foundation/formatters`: `StringExtensions.toLowerCase` (trimmed, lowercased, `undefined` when blank).
 
 Breaks:
 
@@ -24,10 +24,18 @@ Breaks:
 | `data-chip-select*` attributes (`data-chip-select-chip`, `-chips`, `-more`, `-hint*`, …) | `data-pill-select*` (`data-pill-select-pill`, `-pills`, `-more`, `-hint*`, …) |
 | Locale keys `ChipSelect.anyLabel` · `ChipSelect.selectedLabel` · `ChipSelect.moreLabel` · `ChipSelect.hintCountLabel` | `PillSelect.anyLabel` · `PillSelect.selectedLabel` · `PillSelect.moreLabel` · `PillSelect.hintCountLabel`; a `LocaleProvider` override under the old keys stops applying |
 | The `hint` slot's `surface` value `'chip'` | `'pill'` |
-| `InertPill` `glass`: `bg-black/60 text-white backdrop-blur-md`, a border only with `isOutlined` (`border-white/20`) | `border border-tint-20 bg-shade-60 text-white backdrop-blur-md`, the border always drawn; drop `isOutlined` and any tint or border class on a glass pill |
+| Arbitrary `bg-black/N` · `bg-white/N` tints over media, and the unreleased fixed steps (`--color-shade` and `--color-tint` at 20 · 40 · 60 · 80) | The palette steps in `@theme inline`: `--color-frost-{0,5,10,…,95,100}` (white) and `--color-shade-{0,5,10,…,95,100}` (black), 21 steps each, every 5 from 0 to 100, as `bg-frost-20`, `border-frost-40`, `from-shade-80`, `text-frost-80`. Each step is `color-mix(in srgb, <base> N%, transparent)`: `0` is fully transparent, `100` the opaque base. The base is a knob, `--frost-color` (default `#fff`) and `--shade-color` (default `#000`), any CSS colour; set on `:root` or on any subtree it re-tints every step below it (`:root { --frost-color: rgb(255 240 220); }`) |
+| `bg-tint-N` · `border-tint-N` · `text-tint-N` and every other `*-tint-N` utility (`from` · `via` · `to` · `ring` · `outline` · `divide` · `fill` · `stroke` · `shadow`), the `--color-tint` variables | `*-frost-N`, `--color-frost-N`: the palette word `tint` is gone, white is `frost`. `shade-N` keeps its name and, at the default base, its values |
+| A hand-built wash and edge over media, such as `bg-black/40 bg-white/20 border border-white/40 text-white` | The `@utility` styles `surface-frost` (a light fill and a 1px edge, white text) and `surface-tint` (a light wash and edge over a dark shade, white text) in `index.css`; neither blurs, each stands on its own, any element takes it, and `border-dashed` still applies. Apps tune them as any CSS colour on `:root` or a subtree, not by class overrides: `--frost-fill` (default `frost-20`) · `--frost-edge` (`frost-40`) · `--frost-text` (`#fff`) · `--tint-shade` (`shade-40`) · `--tint-wash` (`frost-20`) · `--tint-edge` (`frost-40`) · `--tint-text` (`#fff`). The defaults are palette steps, so `--frost-color` and `--shade-color` re-tint them too |
+| `InertPill` `glass`: `bg-black/60 text-white backdrop-blur-md`, a border only with `isOutlined` (`border-white/20`) | `variant="tint"` (`InertPillVariant.Tint`; the key `glass` is gone): `surface-tint`, a white 20% wash and a white 40% 1px border over a black 40% shade, white text, no blur, the border always drawn; a tint pill over an image now matches a frost pill on a dark panel. Drop `isOutlined` and any tint, border or blur class on it, and tune it with the `--tint-*` knobs (`:root { --tint-shade: rgb(0 0 0 / 60%); }`) |
 | `InertPill` `glassSuccess`: a border only with `isOutlined` | `border-success/50` always drawn; drop `isOutlined` |
-| An over-media pill built from `glass` plus a caller's white fill and border classes | `variant="frost"` (`InertPillVariant.Frost`): `border border-tint-40 bg-tint-20 text-white`, no blur, for a pill on an already blurred dark panel |
-| Arbitrary `bg-black/N` · `bg-white/N` tints over media | `@theme` steps `--color-shade-{20,40,60,80}` · `--color-tint-{20,40,60,80}` (`bg-shade-60`, `border-tint-20`, …) |
+| An over-media pill built from `glass` plus a caller's white fill and border classes | `variant="frost"` (`InertPillVariant.Frost`): `surface-frost`, a white 20% fill and a white 40% 1px border, white text, no blur, for a pill on an already blurred dark panel; tune it with `--frost-fill` · `--frost-edge` · `--frost-text` instead of fill or border classes |
+| `--glass-{blur,saturate}`, the theme's blur custom properties (`Theme.glass.blur` / `.saturate` keep their field names) | `--blur` and `--blur-saturate`: set them in an app's `:root` or on a subtree under the new names; the other `--glass-*` knobs keep theirs |
+| `surface-glass` · `surface-glass-side` · `surface-glass-menu` as a blurred pane | The three no longer blur and no longer wait on `@supports`: always a translucent themed fill, the opaque card (popover for menus) only under `prefers-reduced-transparency`; they set no border colour, as before, so the edge stays `border` / `border-r` with `border-glass-edge`, and a state's own border (a severity toast's accent) still wins. Add `surface-blur` beside them (`surface-glass surface-blur`) for the old look. `surface-blur` blurs by `--blur` (12px) and `--blur-saturate` (100%); `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}` blur by Tailwind's `--blur-*` scale; all drop under `prefers-reduced-transparency` |
+| A hand-built backdrop blur on a glass surface, read from the theme's blur properties | `surface-blur`; the `glass`, `glass-outline`, `glass-side` and `glass-menu` surface variants, glass `Navbar` · `AppShellHeader` · `AppShellSidebar` · `AppFrame` · `BottomNavMenu`, and the glass `Toast` and `ToastHost` overflow button add it themselves, with the same computed blur as before |
+| A style or blur written as a class string (`'surface-frost'`, `'surface-blur-md'`) | New enums in `foundation/styles`: `SurfaceStyle` (`Frost` · `Tint` · `Glass` · `GlassSide` · `GlassMenu`) and `SurfaceBlur` (`Default` · `Xs` · `Sm` · `Md` · `Lg` · `Xl` · `Xxl` · `Xxxl`); read a style by member |
+| `SurfaceStyle` · `type SurfaceStyle` (`Soft` · `Crisp`) from `foundation/themes`, the finish of a `ThemeSeed` | `SurfaceFinish` (same members and values, `'soft'` · `'crisp'`): `SurfaceStyle` now names the surface styles in `foundation/styles`. `ThemeSeed.surface` keeps its name and values, and so does every serialized theme, `themes.json` included |
+| `SurfaceVariant` · `surfaceVariants({ variant })` without a style recipe | `SurfaceVariant.Tint` (`'tint'`) and `SurfaceVariant.Frost` (`'frost'`) map to `surface-tint` and `surface-frost`; a switch over every `SurfaceVariant` needs the two cases, and no `tone` repaints them |
 
 ## `0.0.72` — load more
 

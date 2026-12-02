@@ -62,7 +62,8 @@ export const VerticalSlideClass =
 
 /**
  * The full-width overflow control, pinned to the stack's far edge while the list scrolls. On a glass host it takes
- * the menu glass and its hairline; the attribute variant out-ranks the solid fill wherever the classes are ordered.
+ * the menu glass and its hairline (the host adds `SurfaceBlur.Default`); the attribute variant out-ranks the solid
+ * fill wherever the classes are ordered.
  */
 export const OverflowButtonClass =
   'pointer-events-auto sticky z-10 h-auto min-h-9 w-0 min-w-full shrink-0 justify-between border-border ' +

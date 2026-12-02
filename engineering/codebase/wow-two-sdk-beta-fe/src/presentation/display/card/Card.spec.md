@@ -13,7 +13,7 @@ Public import: `import { Card } from '@wow-two-beta/fe/presentation/display';`.
 - Skeleton mode keeps the surface, radius, padding and shadow; `CardTitle`, `CardDescription` and every SDK component
   inside draw their own skeletons. An explicit `isSkeleton` sets `aria-busy`.
 - The glass recipes read the theme's glass strength: `glass` and `glass-outline` take `--glass-fill` (unset, the
-  popover at 70%), `--glass-blur` and `--glass-saturate`; `glass-side` and `glass-menu` paint the sidebar and menu
+  popover at 70%), `--blur` and `--blur-saturate`; `glass-side` and `glass-menu` paint the sidebar and menu
   materials, opaque where blur is unavailable or `prefers-reduced-transparency` asks.
 - A card holding a `CardLink` turns `relative` and draws the focus ring while that link has `:focus-visible`, so the
   whole card opens its subject through one named link.

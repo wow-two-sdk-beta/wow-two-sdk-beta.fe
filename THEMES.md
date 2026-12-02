@@ -175,7 +175,7 @@ Glass needs something behind it to blur. A theme may carry an `ambient` backdrop
 ```
 
 - `surface-ambient` (from `styles.css`) paints the backdrop; under a theme without one it paints nothing.
-- Put panels on the `glass` / `glass-outline` surface variant: translucent `popover` fill plus `backdrop-blur`.
+- Put panels on the `glass` / `glass-outline` surface variant: translucent `popover` fill plus `surface-blur`.
 - The tokens stay opaque, so every contrast check still holds; the translucency comes from the surface variant.
 - Authoring one: `Theme.ambient = { light, dark }`, each a comma-separated layer list.
 
@@ -190,9 +190,9 @@ SDK's own glass, and an app may set any of them on a subtree.
 | `fill` | `--glass-fill` | `surface-glass` (top bar, bottom bar, cards), `glass`, `glass-outline` | card 75% · popover 70% |
 | `sideFill` | `--glass-side-fill` | `surface-glass-side`, `glass-side` | `--glass-fill` |
 | `menuFill` | `--glass-menu-fill` | `surface-glass-menu`, `glass-menu` | `--glass-fill`, else popover 70% |
-| `blur` | `--glass-blur` | every glass surface | `12px` |
-| `saturate` | `--glass-saturate` | every glass surface | `100%` |
-| `edge` | `--glass-edge` | `border-glass-edge`, `glass-menu` | `--color-border` |
+| `blur` | `--blur` | `surface-blur`, so every glass surface that blurs | `12px` |
+| `saturate` | `--blur-saturate` | `surface-blur`, `surface-blur-{size}` | `100%` |
+| `edge` | `--glass-edge` | `border-glass-edge`, `glass-side`, `glass-menu` | `--color-border` |
 | `highlight` | `--glass-highlight` | added to every shadow as `inset 0 1px 0` | `transparent` |
 | `shadow` | `--glass-shadow` | `shadow-(--glass-shadow)`, glass `Navbar` / `AppShellHeader` | none |
 | `bottomShadow` | `--glass-bottom-shadow` | `shadow-(--glass-bottom-shadow)`, glass `BottomNavMenu` | none |

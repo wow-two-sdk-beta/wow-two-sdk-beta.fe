@@ -11,7 +11,7 @@ Public import: `import { AppShellSidebar } from '@wow-two-beta/fe/presentation/l
 - Mount within the owner supplying `useAppShellContext`; a compound part is not an independent root.
 - `variant` picks the rail's surface from the `Navbar` scale (`NavbarVariant`): `solid` is the card fill; `glass`
   paints the `surface-glass-side` material at the theme's glass strength — `--glass-side-fill` (unset,
-  `--glass-fill`, else the card at 75%), `--glass-blur` and `--glass-saturate` — opaque where blur is unsupported or
+  `--glass-fill`, else the card at 75%), `--blur` and `--blur-saturate` — opaque where blur is unsupported or
   reduced transparency is requested, with its end border in `--glass-edge`; `transparent` paints none. Below the
   breakpoint, a `glass` sidebar's drawer takes the `glass-menu` surface.
 - Automatic attribute inheritance is disabled; the source explicitly forwards and merges supported fallthrough attributes.

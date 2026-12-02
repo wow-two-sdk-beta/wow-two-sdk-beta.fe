@@ -1,4 +1,4 @@
-import { tv, Size, type VariantProps } from '../../../foundation/styles';
+import { tv, Size, SurfaceStyle, type VariantProps } from '../../../foundation/styles';
 
 /** Defines the InertPill color treatment. */
 export const InertPillVariant = {
@@ -20,9 +20,15 @@ export const InertPillVariant = {
   Surface: 'surface',
   /** Refers to a transparent fill with muted text — a state that asks for no attention. */
   Quiet: 'quiet',
-  /** Refers to a dark translucent wash, light text and border, and a backdrop blur — a pill laid over imagery. */
-  Glass: 'glass',
-  /** Refers to a light translucent wash, light text and border, no blur — a pill on an already blurred dark panel. */
+  /**
+   * Refers to the SDK's `SurfaceStyle.Tint` style — a light wash and edge over a dark shade, white text, no blur; a
+   * pill laid over imagery. Tuned by `--tint-shade`, `--tint-wash`, `--tint-edge` and `--tint-text`.
+   */
+  Tint: 'tint',
+  /**
+   * Refers to the SDK's `SurfaceStyle.Frost` style — a light fill and edge, white text, no shade, no blur; a pill on an
+   * already blurred dark panel. Tuned by `--frost-fill`, `--frost-edge` and `--frost-text`.
+   */
   Frost: 'frost',
   /** Refers to a success-tinted translucent wash with light text, a border, a blur — a positive pill over imagery. */
   GlassSuccess: 'glassSuccess',
@@ -55,10 +61,11 @@ export const inertPillVariants = tv({
       outline: 'border border-border text-foreground',
       surface: 'bg-card text-foreground',
       quiet: 'bg-transparent text-muted-foreground',
-      /* Over-media variants draw their border built in from the SDK's shade/tint steps; `isOutlined` adds nothing.
-         A 60% shade keeps small white labels readable even over a white image. */
-      glass: 'border border-tint-20 bg-shade-60 text-white backdrop-blur-md',
-      frost: 'border border-tint-40 bg-tint-20 text-white',
+      /* Over-media variants take the SDK's styles from `index.css`, border built in; `isOutlined` adds nothing. The
+         look is tuned by the `--tint-*` and `--frost-*` custom properties, not by classes: `tint` is the frost wash
+         and edge over a shade, so a pill over an image matches the frost pills on a card's dark panel. */
+      tint: SurfaceStyle.Tint,
+      frost: SurfaceStyle.Frost,
       glassSuccess: 'border border-success/50 bg-success-900/60 text-success-50 backdrop-blur-md',
     },
     size: {
@@ -109,7 +116,7 @@ export const inertPillLeadingSize = {
   lg: '[&>svg]:size-4',
 } as const;
 
-/** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — glass, frost too. */
+/** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — tint, frost too. */
 export function isTintedInertPill(variant: InertPillVariant): boolean {
   return variant !== 'neutral' && variant !== 'outline' && variant !== 'surface' && variant !== 'quiet';
 }

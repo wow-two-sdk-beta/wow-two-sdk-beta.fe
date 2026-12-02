@@ -211,7 +211,7 @@ describe('navbar orientations', () => {
     const bare = mount(Navbar, { props: { variant: 'transparent' }, slots: { start: () => 'Brand' } });
     wrappers.push(glass, bare);
     expect(glass.get('header').classes()).toEqual(
-      expect.arrayContaining(['surface-glass', 'border-glass-edge', 'shadow-(--glass-shadow)']),
+      expect.arrayContaining(['surface-glass', 'surface-blur', 'border-glass-edge', 'shadow-(--glass-shadow)']),
     );
     expect(bare.get('header').classes()).toContain('bg-transparent');
   });

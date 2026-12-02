@@ -18,7 +18,7 @@
  * it clears its WCAG AA threshold, so generated themes are "proven" by default.
  * ------------------------------------------------------------------------- */
 
-import type { AccentMode, NeutralTemp, SurfaceStyle, Theme, ThemeSeed } from './Theme';
+import type { AccentMode, NeutralTemp, SurfaceFinish, Theme, ThemeSeed } from './Theme';
 import { ThemeStatus } from './Theme';
 import { applyToneSlots, type ToneFamilyName, type ToneSlots, type TokenSet } from './Tokens';
 import { contrastRatio, normalizeHue, oklchToCss, relativeLuminance, type Oklch } from './Oklch';
@@ -131,8 +131,8 @@ interface ModeConfig {
   isDark: boolean;
 }
 
-/** Resolve per-mode lightness/chroma knobs from the surface style. */
-function modeConfig(isDark: boolean, surface: SurfaceStyle): ModeConfig {
+/** Resolve per-mode lightness/chroma knobs from the surface finish. */
+function modeConfig(isDark: boolean, surface: SurfaceFinish): ModeConfig {
   const crisp = surface === 'crisp';
   if (isDark) {
     return {
@@ -163,7 +163,7 @@ function buildMode(
   primaryHue: number,
   accentHue: number,
   neutralTemp: NeutralTemp,
-  surface: SurfaceStyle,
+  surface: SurfaceFinish,
   isDark: boolean,
 ): TokenSet {
   const cfg = modeConfig(isDark, surface);

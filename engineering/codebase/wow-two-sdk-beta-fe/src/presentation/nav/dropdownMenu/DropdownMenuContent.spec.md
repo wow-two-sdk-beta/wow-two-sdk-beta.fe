@@ -11,7 +11,7 @@ Public import: `import { DropdownMenuContent } from '@wow-two-beta/fe/presentati
 - Mount within the owner supplying `useDropdownMenuContext`; a compound part is not an independent root.
 - `class` lands on the animated panel inside the surface; every other attribute reaches `Menu`, the surface, so
   `aria-label` and the surface props (`variant`, `tone`, `radius`, `padding`, `elevation`) set it.
-- `variant="glass-menu"` paints the theme's menu glass: `--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, the
+- `variant="glass-menu"` paints the theme's menu glass: `--glass-menu-fill`, `--blur`, `--blur-saturate`, the
   `--glass-edge` hairline and `--glass-menu-shadow`, opaque where blur is unavailable or
   `prefers-reduced-transparency` asks.
 - A panel that scrolls (`max-h-*` with `overflow-y-auto`) spans the surface's inline padding (`-mx-1 px-1`), so a

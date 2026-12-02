@@ -34,7 +34,7 @@ export { SemanticTokens, SurfaceTokens, ToneFamilies, applyToneSlots } from './T
 // Theme + seed shapes
 export type { Theme, ThemeAmbient, ThemeGlass, ThemeGlassTokens, ThemeMeta, ThemeSeed } from './Theme';
 // Const-object enums + a type of the same name (value + type export).
-export { ThemeStatus, ThemeRadius, NeutralTemp, AccentMode, SurfaceStyle } from './Theme';
+export { ThemeStatus, ThemeRadius, NeutralTemp, AccentMode, SurfaceFinish } from './Theme';
 
 // Generator
 export { generateTheme } from './Generate';

@@ -2,12 +2,17 @@
 
 import { tv, type VariantProps } from './Tv';
 import { Tones } from './constants/Tones';
+import { SurfaceBlur } from './enums/SurfaceBlur';
+import { SurfaceStyle } from './enums/SurfaceStyle';
 import { Tone } from './enums/StyleTokens';
 
 /**
  * Defines the visual-recipe axis of a surface (solid · soft · surface · outline · glass · etc.).
  *
- * The four glass recipes read the theme's glass strength — the `--glass-*` custom properties in `styles.css`.
+ * The four glass recipes read the theme's glass strength — the `--glass-*` custom properties in `index.css` — and blur
+ * what is behind them with `SurfaceBlur.Default`, the theme's `--blur` and `--blur-saturate`; `tint` and `frost` pick
+ * the `SurfaceStyle.Tint` and `SurfaceStyle.Frost` styles, whose `--tint-*` and `--frost-*` knobs tune them, not the
+ * theme's tone.
  */
 export const SurfaceVariant = {
   /** Refers to an opaque fill, no border, light shadow. */
@@ -24,13 +29,26 @@ export const SurfaceVariant = {
   Glass: 'glass',
   /** Refers to a translucent + blur fill + subtle border. */
   GlassOutline: 'glass-outline',
-  /** Refers to the sidebar glass — `--glass-side-fill`, no border, no shadow; opaque where blur is unavailable. */
+  /**
+   * Refers to the sidebar glass — `--glass-side-fill` and the theme's blur, no border, no shadow; opaque under reduced
+   * transparency.
+   */
   GlassSide: 'glass-side',
   /**
-   * Refers to the menu glass — `--glass-menu-fill` + the `--glass-edge` hairline + `--glass-menu-shadow`; opaque
-   * where blur is unavailable. For menus, popovers and phone sheets.
+   * Refers to the menu glass — `--glass-menu-fill`, the theme's blur, the `--glass-edge` hairline and
+   * `--glass-menu-shadow`; opaque under reduced transparency. For menus, popovers and phone sheets.
    */
   GlassMenu: 'glass-menu',
+  /**
+   * Refers to the `SurfaceStyle.Tint` style — a light wash and edge over a dark shade, white text, no blur; for a
+   * surface laid over imagery. Tuned by `--tint-shade`, `--tint-wash`, `--tint-edge` and `--tint-text`.
+   */
+  Tint: 'tint',
+  /**
+   * Refers to the `SurfaceStyle.Frost` style — a light fill and edge, white text, no shade, no blur; for a surface on
+   * an already dark or blurred panel. Tuned by `--frost-fill`, `--frost-edge` and `--frost-text`.
+   */
+  Frost: 'frost',
   /** Refers to an opaque fill, no border, heavy shadow. */
   Elevated: 'elevated',
   /** Refers to an opaque fill, no border, no shadow. */
@@ -58,13 +76,17 @@ export const surfaceVariants = tv({
       /* Transparent fill + visible border — static cards, embedded info blocks. */
       outline: 'border bg-transparent',
       /* Translucent + blur, no border, medium shadow — image overlays. The blur and saturation are the theme's. */
-      glass: 'backdrop-blur-(--glass-blur) backdrop-saturate-(--glass-saturate) shadow-md',
+      glass: `${SurfaceBlur.Default} shadow-md`,
       /* Translucent + blur + subtle border — premium / hero overlays. */
-      'glass-outline': 'border backdrop-blur-(--glass-blur) backdrop-saturate-(--glass-saturate) shadow-md',
-      /* The sidebar material from `styles.css`: fill, blur and the solid fallback; no border, no shadow. */
-      'glass-side': 'surface-glass-side',
-      /* The menu material from `styles.css`, with the theme's hairline and menu shadow. */
-      'glass-menu': 'surface-glass-menu border border-glass-edge shadow-(--glass-menu-shadow)',
+      'glass-outline': `border ${SurfaceBlur.Default} shadow-md`,
+      /* The sidebar style, the theme's blur and edge colour; no border width, no shadow. */
+      'glass-side': `${SurfaceStyle.GlassSide} ${SurfaceBlur.Default} border-glass-edge`,
+      /* The menu style and the theme's blur, with its hairline and menu shadow. */
+      'glass-menu': `${SurfaceStyle.GlassMenu} ${SurfaceBlur.Default} border border-glass-edge shadow-(--glass-menu-shadow)`,
+      /* Wash and edge over a shade, white text, no blur, no shadow. */
+      tint: SurfaceStyle.Tint,
+      /* Fill and edge, white text, no shade, no blur, no shadow. */
+      frost: SurfaceStyle.Frost,
       /* Opaque fill, no border, heavy shadow — modals, drawers, command palette. */
       elevated: 'shadow-xl',
       /* Opaque fill, no border, no shadow — embedded sub-panels inside another surface. */

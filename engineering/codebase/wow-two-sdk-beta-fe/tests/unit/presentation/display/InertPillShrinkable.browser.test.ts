@@ -4,6 +4,7 @@ import { h, type VNode } from 'vue';
 import { Calendar } from 'lucide-vue-next';
 import { Icon } from '@src/foundation/icons';
 import { InertPill, type InertPillProps } from '@src/presentation/display';
+import { normalizeColor } from '../../../support/CssColors';
 import '@src/index.css';
 
 // Forced colours replace fills and text with system colours by design, so there is nothing to compare.
@@ -74,7 +75,7 @@ describe('a shrinkable pill in a narrow row', () => {
 
   it('takes only the room its siblings leave, which keep their width', () => {
     const row = mountRow(120, () => [
-      pill({ variant: 'glass' }, 'event'),
+      pill({ variant: 'tint' }, 'event'),
       pill({ variant: 'glassSuccess', isShrinkable: true }, LongLabel),
     ]);
     const [first, second] = [...row.children] as HTMLElement[];
@@ -93,27 +94,25 @@ describe('a shrinkable pill in a narrow row', () => {
   });
 });
 
-describe.skipIf(isForcedColors)('glass pills over imagery', () => {
-  it('draws light text on a blurred wash in either theme', () => {
+describe.skipIf(isForcedColors)('tint pills over imagery', () => {
+  it('draws light text on a shaded wash in either theme', () => {
     for (const theme of ['light', 'dark']) {
       document.documentElement.classList.toggle('dark', theme === 'dark');
       const row = mountRow(400, () => [
-        h(InertPill, { variant: 'glass' }, () => 'glass'),
+        h(InertPill, { variant: 'tint' }, () => 'tint'),
         h(InertPill, { variant: 'glassSuccess' }, () => 'success'),
       ]);
-      const [glass, success] = [...row.children] as HTMLElement[];
-      expect(getComputedStyle(glass!).color).toBe('rgb(255, 255, 255)');
+      const [tint, success] = [...row.children] as HTMLElement[];
+      expect(getComputedStyle(tint!).color).toBe('rgb(255, 255, 255)');
       expect(getComputedStyle(success!).color).toBe('rgb(240, 253, 244)');
       const sample = document.createElement('canvas').getContext('2d')!;
       sample.fillStyle = '#fff';
       sample.fillRect(0, 0, 1, 1);
-      sample.fillStyle = getComputedStyle(glass!).backgroundColor;
+      sample.fillStyle = getComputedStyle(tint!).backgroundColor;
       sample.fillRect(0, 0, 1, 1);
-      expect(Math.max(...sample.getImageData(0, 0, 1, 1).data.slice(0, 3))).toBeLessThanOrEqual(118);
-      for (const pillElement of [glass!, success!]) {
-        const style = getComputedStyle(pillElement);
-        expect(style.backdropFilter || style.getPropertyValue('-webkit-backdrop-filter')).toContain('blur');
-      }
+      expect(Math.max(...sample.getImageData(0, 0, 1, 1).data.slice(0, 3))).toBeLessThanOrEqual(153);
+      const style = getComputedStyle(success!);
+      expect(style.backdropFilter || style.getPropertyValue('-webkit-backdrop-filter')).toContain('blur');
       wrapper!.unmount();
     }
     document.documentElement.classList.remove('dark');
@@ -121,22 +120,22 @@ describe.skipIf(isForcedColors)('glass pills over imagery', () => {
 
   it('keeps the detail in the pill light text and draws the hairline built in', () => {
     const row = mountRow(400, () => [
-      h(InertPill, { variant: 'glass', detail: '3' }, () => 'posts'),
+      h(InertPill, { variant: 'tint', detail: '3' }, () => 'posts'),
       h(InertPill, { variant: 'glassSuccess', borderStyle: 'dashed' }, () => 'ok'),
       h(InertPill, { variant: 'frost', detail: '4K' }, () => 'HDR'),
     ]);
-    const [glass, success, frost] = [...row.children] as HTMLElement[];
+    const [tint, success, frost] = [...row.children] as HTMLElement[];
     for (const detail of row.querySelectorAll('[data-detail]')) {
       expect(detail.classList.contains('text-muted-foreground')).toBe(false);
     }
-    for (const pillElement of [glass!, success!, frost!]) {
+    for (const pillElement of [tint!, success!, frost!]) {
       expect(getComputedStyle(pillElement).borderTopWidth).toBe('1px');
     }
     expect(getComputedStyle(success!).borderTopStyle).toBe('dashed');
-    expect(getComputedStyle(glass!).borderTopColor).toBe('rgba(255, 255, 255, 0.2)');
-    expect(getComputedStyle(glass!).backgroundColor).toBe('rgba(0, 0, 0, 0.6)');
-    expect(getComputedStyle(frost!).borderTopColor).toBe('rgba(255, 255, 255, 0.4)');
-    expect(getComputedStyle(frost!).backgroundColor).toBe('rgba(255, 255, 255, 0.2)');
+    expect(normalizeColor(getComputedStyle(tint!).borderTopColor)).toBe('rgba(255, 255, 255, 0.4)');
+    expect(normalizeColor(getComputedStyle(tint!).backgroundColor)).toBe('rgba(0, 0, 0, 0.4)');
+    expect(normalizeColor(getComputedStyle(frost!).borderTopColor)).toBe('rgba(255, 255, 255, 0.4)');
+    expect(normalizeColor(getComputedStyle(frost!).backgroundColor)).toBe('rgba(255, 255, 255, 0.2)');
     const frostStyle = getComputedStyle(frost!);
     expect(frostStyle.backdropFilter || frostStyle.getPropertyValue('-webkit-backdrop-filter') || 'none').toBe('none');
   });

@@ -1,7 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
-import { InertPill } from '@src/presentation/display';
+import { cn } from '@src/foundation/styles';
+import { InertPill, inertPillVariants } from '@src/presentation/display';
 
 describe('InertPill status form', () => {
   it('keeps a plain label unwrapped, so existing pills render as before', () => {
@@ -51,15 +52,35 @@ describe('InertPill status form', () => {
   });
 
   it.each([
-    ['glass', ['border', 'border-tint-20', 'bg-shade-60', 'text-white', 'backdrop-blur-md']],
-    ['frost', ['border', 'border-tint-40', 'bg-tint-20', 'text-white']],
+    ['tint', ['surface-tint']],
+    ['frost', ['surface-frost']],
     ['glassSuccess', ['border', 'border-success/50', 'bg-success-900/60', 'text-success-50', 'backdrop-blur-md']],
   ] as const)('draws the %s over-media fill with its border built in', (variant, expected) => {
     const plain = mount(InertPill, { props: { variant }, slots: { default: 'x' } });
     const outlined = mount(InertPill, { props: { variant, isOutlined: true }, slots: { default: 'x' } });
     expect(plain.classes()).toEqual(expect.arrayContaining([...expected]));
-    expect(outlined.classes().sort()).toEqual(plain.classes().sort());
-    if (variant === 'frost') expect(plain.classes().filter((name) => name.startsWith('backdrop-blur'))).toEqual([]);
+    // `isOutlined` adds only the plain `border` a media material already draws (same width and style), no colour.
+    const added = outlined.classes().filter((name) => !plain.classes().includes(name));
+    expect(added).toEqual(variant === 'glassSuccess' ? [] : ['border']);
+    expect(plain.classes().filter((name) => !outlined.classes().includes(name))).toEqual([]);
+    if (variant !== 'glassSuccess') {
+      expect(
+        plain.classes().filter((name) => /^(backdrop-blur|bg-|border-frost|border-shade|text-white)/.test(name)),
+      ).toEqual([]);
+    }
+  });
+
+  it.each([
+    ['tint', 'surface-tint'],
+    ['frost', 'surface-frost'],
+  ] as const)('keeps the %s style when a caller adds classes', (variant, material) => {
+    const wrapper = mount(InertPill, {
+      props: { variant },
+      attrs: { class: 'px-4 border-dashed bg-red-500 shadow-sm' },
+      slots: { default: 'x' },
+    });
+    expect(wrapper.classes()).toEqual(expect.arrayContaining([material, 'px-4', 'border-dashed']));
+    expect(cn(inertPillVariants({ variant }), 'px-4 border-dashed')).toContain(material);
   });
 
   it('keeps the light text on the detail of a frost pill', () => {

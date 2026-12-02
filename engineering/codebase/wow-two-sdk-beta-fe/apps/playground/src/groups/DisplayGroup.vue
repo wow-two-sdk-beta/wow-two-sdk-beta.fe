@@ -294,7 +294,7 @@ const mediaIndex = ref(0);
           style="background: linear-gradient(135deg, #f5d0a9, #7fb6e8 55%, #3b3f6b)"
         >
           <div class="flex flex-nowrap items-center gap-1.5" style="width: 120px">
-            <InertPill variant="glass"
+            <InertPill variant="tint"
               ><template #leading><Icon :icon="Calendar" :size="14" /></template>event</InertPill
             >
             <InertPill variant="glassSuccess" is-shrinkable
@@ -303,7 +303,7 @@ const mediaIndex = ref(0);
             >
           </div>
           <div class="mt-2 flex gap-1.5">
-            <InertPill variant="glass" is-outlined detail="3">posts</InertPill>
+            <InertPill variant="tint" is-outlined detail="3">posts</InertPill>
             <InertPill variant="glassSuccess" is-outlined border-style="dashed">ok</InertPill>
           </div>
         </div>

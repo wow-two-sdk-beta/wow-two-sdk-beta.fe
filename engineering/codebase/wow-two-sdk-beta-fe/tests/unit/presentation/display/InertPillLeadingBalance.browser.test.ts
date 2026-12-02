@@ -60,7 +60,7 @@ const icons = { Calendar, Tag, House } as const satisfies Record<string, IconAda
 const sizes = ['sm', 'md', 'lg'] as const;
 const variants = [
   { name: 'neutral', props: { variant: 'neutral' } },
-  { name: 'glass outlined', props: { variant: 'glass', isOutlined: true } },
+  { name: 'tint outlined', props: { variant: 'tint', isOutlined: true } },
   { name: 'frost', props: { variant: 'frost' } },
 ] as const;
 
@@ -75,8 +75,8 @@ const cases = [
     ),
   ),
   ...Object.entries(icons).map(([iconName, icon]) => ({
-    name: `sm glass outlined px-2.5 ${iconName}`,
-    props: { variant: 'glass', isOutlined: true, size: 'sm', class: 'px-2.5' } as InertPillProps & { class?: string },
+    name: `sm tint outlined px-2.5 ${iconName}`,
+    props: { variant: 'tint', isOutlined: true, size: 'sm', class: 'px-2.5' } as InertPillProps & { class?: string },
     icon,
   })),
 ];

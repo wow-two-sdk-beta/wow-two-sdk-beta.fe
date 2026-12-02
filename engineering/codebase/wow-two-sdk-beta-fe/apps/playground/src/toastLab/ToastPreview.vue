@@ -37,6 +37,7 @@ import {
 } from '@wow-two-beta/fe/feedback';
 import { Key } from '@wow-two-beta/fe/foundation/dom';
 import { Politeness } from '@wow-two-beta/fe/foundation/primitives';
+import { SurfaceBlur, SurfaceStyle } from '@wow-two-beta/fe/foundation/styles';
 import { getTheme, themeToCss } from '@wow-two-beta/fe/foundation/themes';
 import { Button } from '@wow-two-beta/fe/presentation/actions';
 import {
@@ -81,7 +82,7 @@ const HistoryPanelClasses = [
 
 /** The classes of the phone layout's bottom navigation. */
 const BottomNavClasses = [
-  'toast-preview-bottom-nav surface-glass flex items-center justify-evenly',
+  `toast-preview-bottom-nav ${SurfaceStyle.Glass} ${SurfaceBlur.Default} flex items-center justify-evenly`,
   'border-t border-glass-edge px-3',
 ];
 
