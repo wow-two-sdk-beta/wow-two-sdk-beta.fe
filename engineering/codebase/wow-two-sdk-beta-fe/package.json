@@ -1,6 +1,6 @@
 {
   "name": "@wow-two-beta/fe",
-  "version": "0.0.82",
+  "version": "0.0.83",
   "description": "Beta-forever Vue 3 fe sdk for the wow-two ecosystem — components, application adapters and browser capabilities.",
   "license": "MIT",
   "repository": {
