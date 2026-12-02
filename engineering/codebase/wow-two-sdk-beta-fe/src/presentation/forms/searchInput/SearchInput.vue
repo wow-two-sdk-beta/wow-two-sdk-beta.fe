@@ -1,12 +1,15 @@
 <script lang="ts">
 import type { NativeInputAttributes } from '../NativeControlAttributes';
 import type { InputSize, InputState, InputBorder, InputRing } from '../InputStyles';
+import type { SearchInputShape } from './SearchInput.variants';
 
 export interface SearchInputProps extends /* @vue-ignore */ NativeInputAttributes {
   /** The control size. */
   readonly size?: InputSize;
   /** The validity surface. */
   readonly state?: InputState;
+  /** The silhouette: `default`, or `pill` for fully rounded ends. */
+  readonly shape?: SearchInputShape;
   /** The border weight. */
   readonly border?: InputBorder;
   /** The focus-ring weight. */
@@ -58,6 +61,7 @@ import { Icon } from '../../../foundation/icons';
 import { useControlled } from '../../../foundation/state';
 import { useFormControl } from '../../../foundation/primitives';
 import { inputBaseVariants, InputState as InputStateValue } from '../InputStyles';
+import { SearchInputShape as SearchInputShapeValue } from './SearchInput.variants';
 
 const SearchIcon = Search;
 const ClearIcon = X;
@@ -158,6 +162,7 @@ const inputClass = computed(() =>
       ring: props.ring,
     }),
     'pl-9',
+    props.shape === SearchInputShapeValue.Pill && 'rounded-full',
     showClear.value && 'pr-9',
     showClear.value && props.size !== 'xs' && 'pointer-coarse:pr-11',
     '[&::-webkit-search-cancel-button]:appearance-none',

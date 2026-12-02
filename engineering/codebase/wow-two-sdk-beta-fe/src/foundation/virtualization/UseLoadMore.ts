@@ -22,7 +22,7 @@ import {
   LoadMoreState,
   type DataRegionBinding,
   type LoadMorePage,
-  type LoadMorePhase,
+  LoadMorePhase,
   type LoadMoreRow,
   type LoadMoreSnapshot,
   type LoadMoreSource,
@@ -240,10 +240,10 @@ export function useLoadMore<TItem, TCursor = string, TMeta = undefined, TFailure
         firstFailure.value = outcome.failure;
         state.value = LoadMoreState.Unavailable;
       } else isStale.value = true;
-      notify(outcome.failure, 'first');
+      notify(outcome.failure, LoadMorePhase.First);
       return;
     }
-    episodes.delete('first');
+    episodes.delete(LoadMorePhase.First);
     firstFailure.value = null;
     isStale.value = false;
     const page = outcome.page;
@@ -264,10 +264,10 @@ export function useLoadMore<TItem, TCursor = string, TMeta = undefined, TFailure
       if (!outcome) return false;
       if ('failure' in outcome) {
         state.value = LoadMoreState.Gated;
-        notify(outcome.failure, 'next');
+        notify(outcome.failure, LoadMorePhase.Next);
         return false;
       }
-      episodes.delete('next');
+      episodes.delete(LoadMorePhase.Next);
       const added = dedupe(outcome.page.items, new Set(items.value.map(keyOf)));
       items.value = [...items.value, ...added];
       lastAdded.value = added.length;
@@ -437,10 +437,10 @@ export function useLoadMore<TItem, TCursor = string, TMeta = undefined, TFailure
       if (!outcome) return;
       if ('failure' in outcome) {
         isStale.value = true;
-        notify(outcome.failure, 'head');
+        notify(outcome.failure, LoadMorePhase.Head);
         return;
       }
-      episodes.delete('head');
+      episodes.delete(LoadMorePhase.Head);
       isStale.value = false;
       total.value = outcome.page.total;
       meta.value = outcome.page.meta;

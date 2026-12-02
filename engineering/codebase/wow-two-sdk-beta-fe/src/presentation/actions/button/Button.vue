@@ -31,7 +31,7 @@ export interface ButtonProps extends /* @vue-ignore */ ButtonAttributes {
   /** The semantic tone palette. */
   readonly tone?: ColorTone;
 
-  /** The button silhouette (default · square · circle). */
+  /** The button silhouette (default · square · circle · pill). */
   readonly shape?: ButtonShape;
 
   /** The size — preset name OR raw value OR explicit dim object; see `ButtonSize` for details. */

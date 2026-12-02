@@ -1,4 +1,4 @@
-import { tv, type VariantProps } from '../../../foundation/styles';
+import { tv, type Size, type VariantProps } from '../../../foundation/styles';
 
 /** Defines the Tag color treatment. */
 export const TagVariant = {
@@ -18,8 +18,18 @@ export const TagVariant = {
 
 export type TagVariant = (typeof TagVariant)[keyof typeof TagVariant];
 
+/** Defines the Tag silhouette. */
+export const TagShape = {
+  /** Refers to the default softly rounded rectangle. */
+  Default: 'default',
+  /** Refers to fully rounded ends — a pill-shaped tag. */
+  Pill: 'pill',
+} as const;
+
+export type TagShape = (typeof TagShape)[keyof typeof TagShape];
+
 export const tagVariants = tv({
-  base: 'inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-xs font-medium text-card-foreground',
+  base: 'inline-flex items-center rounded-md border border-border bg-card font-medium text-card-foreground',
   variants: {
     variant: {
       neutral: '',
@@ -29,9 +39,20 @@ export const tagVariants = tv({
       danger: 'border-transparent bg-destructive-soft text-destructive-soft-foreground',
       info: 'border-transparent bg-info-soft text-info-soft-foreground',
     },
+    size: {
+      sm: 'gap-1 px-2 py-0.5 text-xs',
+      md: 'h-7 gap-1.5 px-2.5 text-xs',
+      lg: 'h-8 gap-1.5 px-3 text-sm',
+    },
+    shape: {
+      default: '',
+      pill: 'rounded-full',
+    },
   },
   defaultVariants: {
     variant: 'neutral',
+    size: 'sm',
+    shape: 'default',
   },
 });
 
@@ -40,4 +61,9 @@ export type TagVariants = VariantProps<typeof tagVariants>;
 /* Compile-time lock: enum values ≡ tv variant value-set (drift = type error). */
 type AssertExact<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
 const _assertTagVariant: AssertExact<TagVariant, NonNullable<VariantProps<typeof tagVariants>['variant']>> = true;
+const _assertTagShape: AssertExact<TagShape, NonNullable<VariantProps<typeof tagVariants>['shape']>> = true;
+/* `size` prop adopts the shared 5-member `Size`; the tv axis styles sm/md/lg, and `xs` and `xl` fall to `sm`. */
+const _assertTagSize: [NonNullable<VariantProps<typeof tagVariants>['size']>] extends [Size] ? true : never = true;
 void _assertTagVariant;
+void _assertTagShape;
+void _assertTagSize;

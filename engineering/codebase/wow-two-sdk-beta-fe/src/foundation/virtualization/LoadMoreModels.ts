@@ -47,8 +47,17 @@ export const LoadMoreState = {
 } as const;
 export type LoadMoreState = (typeof LoadMoreState)[keyof typeof LoadMoreState];
 
-/** Names the read a failure belongs to. */
-export type LoadMorePhase = 'first' | 'next' | 'head';
+/** Defines the read a failure belongs to. */
+export const LoadMorePhase = {
+  /** Refers to the read of the first page. */
+  First: 'first',
+  /** Refers to the read of the page after the last one loaded. */
+  Next: 'next',
+  /** Refers to the read that refreshes the first page of a collection already shown. */
+  Head: 'head',
+} as const;
+
+export type LoadMorePhase = (typeof LoadMorePhase)[keyof typeof LoadMorePhase];
 
 /** What to render at one position: an item, or `undefined` for a skeleton stand-in. */
 export interface LoadMoreRow<TItem> {

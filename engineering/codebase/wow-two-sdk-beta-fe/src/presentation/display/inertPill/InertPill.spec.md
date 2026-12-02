@@ -48,6 +48,7 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 - `glassSuccess` keeps a dark success tint with light text, its `border-success/50` border and the `md` blur.
 - `tint`, `frost` and `glassSuccess` draw their border built in; `isOutlined` on them changes nothing, and
   `borderStyle` still dashes or dots it. The detail keeps the light text.
+- The root carries `data-variant` with the variant's value, a hook for styles and tests; a `data-variant` the caller passes wins.
 - `isShrinkable` lets the pill shrink below its copy in a flex row (`min-w-0 shrink`): the label (`data-pill-label`)
   keeps one line and cuts with an ellipsis, and the leading icon stays at its full size. A row of pills that never
   wraps is `flex flex-nowrap` with the long pills shrinkable. Without it a plain pill keeps its content width.
@@ -57,7 +58,7 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
-| `variant` | `InertPillVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `tint` · `frost` · `glassSuccess`. |
+| `variant` | `InertPillVariant` | no | — | The color treatment: `neutral` · `brand` · `success` · `warning` · `danger` · `info` · `outline` · `surface` · `quiet` · `tint` · `frost` · `glassSuccess` · `dashed`. |
 | `size` | `Size` | no | — | The size step. |
 | `isOutlined` | `boolean` | no | `false` | Draws the border in the tint's colour; `tint`, `frost` and `glassSuccess` always draw theirs. |
 | `borderStyle` | `InertPillBorderStyle` | no | `'solid'` | The border's line style: `solid` · `dashed` · `dotted`. |
@@ -65,6 +66,9 @@ Public import: `import { InertPill } from '@wow-two-beta/fe/presentation/display
 | `isSpinning` | `boolean` | no | `false` | Turns the leading icon slowly; still under reduced motion. |
 | `isSkeleton` | `boolean` | no | `undefined` | Draws the pill as its placeholder; defaults to the nearest `DataRegion` first load. |
 | `isShrinkable` | `boolean` | no | `false` | Lets the pill shrink in a flex row; the label cuts with an ellipsis, the leading icon stays. |
+| `shape` | `InertPillShape` | no | `'default'` | The silhouette: `default` · `square` · `circle`. The two icon-only shapes are as wide as the size step is tall, with no padding or gap; the icon goes in the default slot. |
+| `isWrapping` | `boolean` | no | `false` | Wraps long copy onto more lines (`h-auto`, `whitespace-normal`); the size step is the minimum height, and `isShrinkable` has no effect. |
+| `isFocusable` | `boolean` | no | `false` | Makes the pill a tab stop (`tabindex="0"`) with the `FocusRing.Default` outline — a pill that is a tooltip's trigger. A `tabindex` the caller passes wins. |
 
 ## Emits
 

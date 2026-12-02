@@ -32,6 +32,8 @@ export const ButtonShape = {
   Square: 'square',
   /** Refers to a circular icon shape. */
   Circle: 'circle',
+  /** Refers to the text-width shape with fully rounded ends — a pill-shaped action. */
+  Pill: 'pill',
 } as const;
 
 export type ButtonShape = (typeof ButtonShape)[keyof typeof ButtonShape];
@@ -105,6 +107,7 @@ export const buttonVariants = tv({
       default: '',
       square: 'aspect-square px-0!',
       circle: 'aspect-square px-0! rounded-full!',
+      pill: 'rounded-full!',
     },
     fullWidth: {
       true: 'w-full',

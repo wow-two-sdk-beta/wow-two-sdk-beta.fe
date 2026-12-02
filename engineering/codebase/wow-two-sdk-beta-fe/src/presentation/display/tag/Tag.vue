@@ -1,9 +1,16 @@
 <script lang="ts">
-import type { TagVariant } from './Tag.variants';
+import type { Size } from '../../../foundation/styles';
+import type { TagShape, TagVariant } from './Tag.variants';
 
 export interface TagProps {
   /** The color treatment. */
   readonly variant?: TagVariant;
+
+  /** The size step: `sm` (default, the compact tag), `md` or `lg`; other steps draw `sm`. */
+  readonly size?: Size;
+
+  /** The silhouette: `default`, or `pill` for fully rounded ends. */
+  readonly shape?: TagShape;
 
   /** The accessible label for the close button. Default `"Remove"`. */
   readonly closeLabel?: string;
@@ -16,7 +23,7 @@ import { computed, getCurrentInstance, useAttrs, useTemplateRef } from 'vue';
 import { X } from 'lucide-vue-next';
 import { cn } from '../../../foundation/styles';
 import { Icon } from '../../../foundation/icons';
-import { tagVariants } from './Tag.variants';
+import { tagVariants, type TagVariants } from './Tag.variants';
 
 const CloseIcon = X;
 
@@ -52,7 +59,16 @@ const el = useTemplateRef<HTMLSpanElement>('el');
  */
 const hasClose = () => Boolean(instance?.vnode.props?.onClose);
 
-const classes = computed(() => cn(tagVariants({ variant: props.variant }), attrs.class as string | undefined));
+const classes = computed(() =>
+  cn(
+    tagVariants({
+      variant: props.variant,
+      size: props.size === 'md' || props.size === 'lg' ? (props.size as TagVariants['size']) : 'sm',
+      shape: props.shape,
+    }),
+    attrs.class as string | undefined,
+  ),
+);
 
 /** Everything but `class`, which is re-applied through `cn` above. */
 const rest = computed(() => {

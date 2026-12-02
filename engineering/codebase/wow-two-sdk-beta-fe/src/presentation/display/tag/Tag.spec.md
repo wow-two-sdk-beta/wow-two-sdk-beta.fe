@@ -17,6 +17,8 @@ Public import: `import { Tag } from '@wow-two-beta/fe/presentation/display';`.
 | Prop | Type | Required | Default | Meaning |
 |---|---|---|---|---|
 | `variant` | `TagVariant` | no | — | The color treatment. |
+| `size` | `Size` | no | `'sm'` | The size step: `sm` (compact, content height) · `md` (`h-7`) · `lg` (`h-8`); `xs` and `xl` draw `sm`. |
+| `shape` | `TagShape` | no | `'default'` | The silhouette: `default` · `pill` (fully rounded ends). |
 | `closeLabel` | `string` | no | `'Remove'` | The accessible label for the close button. Default `"Remove"`. |
 
 ## Emits

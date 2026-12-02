@@ -12,6 +12,8 @@ The controls are `LoadMoreButton` and `NewItemsButton` from `@wow-two-beta/fe/pr
 - The consumer supplies a `source` (`cursorPaging(read)` or `offsetPaging(read)`), a `key` per item and the `list`
   element whose direct children are the items. It renders `rows` — each row carries `item` (or `undefined` for a
   skeleton stand-in), `index` and `key` — spreads `itemAttrs(row.index)` on each child and `listAttrs` on the list.
+- Phases (`LoadMorePhase`: `first` · `next` · `head`) name the read `onFailure` reports. `LoadMoreStateExtensions.isSettled(state)`
+  is true once the first read has come back with a collection — any state but `firstLoad` and `unavailable`.
 - States (`LoadMoreState`): `firstLoad` → `gated` (more exist, `Show more` visible) → `automatic` (pages load by
   scroll) → `end`; a failed first page is `unavailable`. `next: null` on any page ends the collection; an empty first
   page ends it with `region.isEmpty`.

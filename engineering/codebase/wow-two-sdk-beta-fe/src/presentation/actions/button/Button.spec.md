@@ -46,7 +46,7 @@ Inherited contracts: `extends /* @vue-ignore */ ButtonAttributes`. These members
 |---|---|---|---|---|
 | `variant` | `ButtonVariant` | no | — | The visual surface style. |
 | `tone` | `ColorTone` | no | — | The semantic tone palette. |
-| `shape` | `ButtonShape` | no | — | The button silhouette (default · square · circle). |
+| `shape` | `ButtonShape` | no | — | The button silhouette (default · square · circle · pill; `pill` keeps the text width and rounds the ends fully). |
 | `size` | `ButtonSize` | no | — | The size — preset name OR raw value OR explicit dim object; see `ButtonSize` for details. |
 | `color` | `ColorProp` | no | — | The per-instance color override for `tone` — a string derives all slots, an object sets each. |
 | `leadingSlot` | `VNodeChild` | no | `undefined` | The slot before children. Prefer the `leading` named slot. |

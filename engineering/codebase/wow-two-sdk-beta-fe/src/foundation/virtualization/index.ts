@@ -98,7 +98,7 @@ export {
   LoadMoreState,
   type DataRegionBinding,
   type LoadMorePage,
-  type LoadMorePhase,
+  LoadMorePhase,
   type LoadMoreRequest,
   type LoadMoreRow,
   type LoadMoreSnapshot,
@@ -108,6 +108,7 @@ export {
 } from './LoadMoreModels';
 export { clampPageSizes, cursorPaging, offsetPaging } from './LoadMorePaging';
 export { LoadMorePageExtensions } from './LoadMorePageExtensions';
+export { LoadMoreStateExtensions } from './LoadMoreStateExtensions';
 export { DefaultPageSizes, loadMoreQueryKey, useLoadMore, type LoadMore, type UseLoadMoreOptions } from './UseLoadMore';
 
 export {

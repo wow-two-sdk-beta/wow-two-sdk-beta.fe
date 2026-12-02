@@ -32,6 +32,7 @@ Under a coarse pointer (a finger) at one viewport size, against a fine one (a mo
 | Prop           | Type               | Required | Default     | Meaning                                                                                       |
 | -------------- | ------------------ | -------- | ----------- | --------------------------------------------------------------------------------------------- |
 | `size`         | `InputSize`        | no       | —           | The control size.                                                                             |
+| `shape`        | `SearchInputShape` | no       | `'default'` | The silhouette: `default` · `pill` (the field's ends fully rounded).                          |
 | `state`        | `InputState`       | no       | —           | The validity surface.                                                                         |
 | `border`       | `InputBorder`      | no       | —           | The border weight.                                                                            |
 | `ring`         | `InputRing`        | no       | —           | The focus-ring weight.                                                                        |

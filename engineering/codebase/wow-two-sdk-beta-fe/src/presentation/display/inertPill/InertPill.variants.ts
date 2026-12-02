@@ -32,9 +32,23 @@ export const InertPillVariant = {
   Frost: 'frost',
   /** Refers to a success-tinted translucent wash with light text, a border, a blur — a positive pill over imagery. */
   GlassSuccess: 'glassSuccess',
+  /** Refers to a dashed strong edge with muted text and no fill — a state that has not happened, such as nothing yet. */
+  Dashed: 'dashed',
 } as const;
 
 export type InertPillVariant = (typeof InertPillVariant)[keyof typeof InertPillVariant];
+
+/** Defines the InertPill silhouette. */
+export const InertPillShape = {
+  /** Refers to the default text-width pill. */
+  Default: 'default',
+  /** Refers to an icon-only rounded square of the size step's height. */
+  Square: 'square',
+  /** Refers to an icon-only circle of the size step's height. */
+  Circle: 'circle',
+} as const;
+
+export type InertPillShape = (typeof InertPillShape)[keyof typeof InertPillShape];
 
 /** Defines the InertPill outline's line style; it shows wherever the pill draws a border. */
 export const InertPillBorderStyle = {
@@ -67,11 +81,24 @@ export const inertPillVariants = tv({
       tint: SurfaceStyle.Tint,
       frost: SurfaceStyle.Frost,
       glassSuccess: 'border border-success/50 bg-success-900/60 text-success-50 backdrop-blur-md',
+      dashed: 'border border-dashed border-border-strong bg-transparent text-muted-foreground',
     },
     size: {
       sm: 'h-5 gap-1 px-2 text-xs',
       md: 'h-6 gap-1.5 px-2.5 text-xs',
       lg: 'h-7 gap-1.5 px-3 text-sm',
+      xl: 'h-8 gap-2 px-3.5 text-sm',
+    },
+    /* An icon-only pill is as wide as it is tall: the size step's height sets both, the copy's padding and gap drop. */
+    shape: {
+      default: '',
+      square: 'aspect-square shrink-0 justify-center gap-0 rounded-md px-0',
+      circle: 'aspect-square shrink-0 justify-center gap-0 px-0',
+    },
+    /* The copy wraps onto more lines and the pill grows past its size step's height, which stays its minimum. */
+    isWrapping: {
+      true: 'h-auto py-0.5 whitespace-normal',
+      false: '',
     },
     isOutlined: {
       true: 'border',
@@ -96,10 +123,16 @@ export const inertPillVariants = tv({
     { isOutlined: true, variant: 'warning', class: 'border-warning/45' },
     { isOutlined: true, variant: 'danger', class: 'border-destructive/45' },
     { isOutlined: true, variant: 'info', class: 'border-info/40' },
+    { isWrapping: true, size: 'sm', class: 'min-h-5' },
+    { isWrapping: true, size: 'md', class: 'min-h-6' },
+    { isWrapping: true, size: 'lg', class: 'min-h-7' },
+    { isWrapping: true, size: 'xl', class: 'min-h-8' },
   ],
   defaultVariants: {
     variant: 'neutral',
     size: 'md',
+    shape: 'default',
+    isWrapping: false,
     isOutlined: false,
     borderStyle: 'solid',
     isShrinkable: false,
@@ -114,11 +147,18 @@ export const inertPillLeadingSize = {
   sm: '[&>svg]:size-3',
   md: '[&>svg]:size-3.5',
   lg: '[&>svg]:size-4',
+  xl: '[&>svg]:size-4',
 } as const;
 
 /** Whether a variant sets its own text colour, so the detail keeps it instead of turning muted — tint, frost too. */
 export function isTintedInertPill(variant: InertPillVariant): boolean {
-  return variant !== 'neutral' && variant !== 'outline' && variant !== 'surface' && variant !== 'quiet';
+  return (
+    variant !== 'neutral' &&
+    variant !== 'outline' &&
+    variant !== 'surface' &&
+    variant !== 'quiet' &&
+    variant !== 'dashed'
+  );
 }
 
 export type InertPillVariants = VariantProps<typeof inertPillVariants>;
@@ -133,10 +173,15 @@ const _assertInertPillBorderStyle: AssertExact<
   InertPillBorderStyle,
   NonNullable<VariantProps<typeof inertPillVariants>['borderStyle']>
 > = true;
-/* `size` prop adopts the shared 5-member `Size`; the tv axis only styles sm/md/lg (widening is intentional). */
+const _assertInertPillShape: AssertExact<
+  InertPillShape,
+  NonNullable<VariantProps<typeof inertPillVariants>['shape']>
+> = true;
+/* `size` prop adopts the shared 5-member `Size`; the tv axis styles sm/md/lg/xl, and `xs` falls to `md`. */
 const _assertInertPillSize: [NonNullable<VariantProps<typeof inertPillVariants>['size']>] extends [Size]
   ? true
   : never = true;
 void _assertInertPillVariant;
 void _assertInertPillBorderStyle;
+void _assertInertPillShape;
 void _assertInertPillSize;
