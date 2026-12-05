@@ -42,7 +42,7 @@ const frame = inject(appFramePageKey, null);
 
 const isLocked = computed(() => frame?.isLocked.value === true);
 
-/* Registered on mount only: the server and the first render keep the phone flow, as the frame does. */
+/* Registered on mount only: the server and the first render keep the phone flow. */
 let unregister: (() => void) | undefined;
 onMounted(() => {
   unregister = frame?.register();

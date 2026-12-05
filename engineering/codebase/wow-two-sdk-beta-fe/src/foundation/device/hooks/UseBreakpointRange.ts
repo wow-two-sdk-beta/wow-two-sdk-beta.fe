@@ -12,7 +12,7 @@ function atLeastQuery(scale: BreakpointScale, key: string): string {
  * Reports whether the viewport is at least the `key` breakpoint of the caller's scale — `md` and wider for `'md'`.
  * One media query, so a layout that only asks "desktop or not" never tracks the whole scale.
  *
- * SSR-safe: `false` on the server and until mounted, the mobile-first base.
+ * SSR-safe: `false` on the server, the mobile-first base; the viewport's answer from setup on the client.
  * ```ts
  * const isDesktop = useBreakpointUp(TailwindBreakpoints, 'lg');
  * ```
@@ -27,7 +27,7 @@ export function useBreakpointUp<TScale extends BreakpointScale>(
 /**
  * Reports whether the viewport is narrower than the `key` breakpoint of the caller's scale — a phone below `'md'`.
  *
- * SSR-safe: `true` on the server and until mounted, the mobile-first base.
+ * SSR-safe: `true` on the server, the mobile-first base; the viewport's answer from setup on the client.
  * ```ts
  * const isPhone = useBreakpointBelow(TailwindBreakpoints, 'md');
  * ```

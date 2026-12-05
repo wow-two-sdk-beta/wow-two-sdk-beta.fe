@@ -10,9 +10,8 @@ import { DeviceClass, DeviceClassKey, TailwindBreakpoints, useMediaQuery } from 
  * `sm` (640px). Both read through `foundation/device`, so rotating the device or resizing the window re-evaluates
  * without a reload.
  *
- * Reads `false` — the wide layout — on the server and in the first render, as the device class itself does, so a
- * narrow screen is corrected on mount, in the same flush and before the first paint. The first render therefore never
- * depends on `window`, and hydration matches the server.
+ * Reads `false` — the wide layout — on the server. With a provider the first client render matches it, as the device
+ * class reads `desktop` until mounted; without one that render already follows the viewport.
  *
  * The class is read through the optional `inject` AppFrame uses: `useDeviceClass()` throws without a provider, and this
  * calendar renders in apps that never provide one.

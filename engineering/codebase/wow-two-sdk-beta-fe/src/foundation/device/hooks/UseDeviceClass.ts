@@ -15,7 +15,7 @@
 // root, never to the consumers that read the class. The attribute is absent on the server and until mount.
 //
 // SSR: reads as `'desktop'` until mounted — the wide base the unattributed CSS serves — and corrects on hydration,
-// the way `usePointerType` reads `'none'`. Nothing here touches `window` at setup.
+// the way `usePointerType` reads `'none'`.
 
 import {
   computed,
@@ -83,7 +83,7 @@ function createDeviceClass(options: DeviceClassOptions): DeviceClassState {
   const shortHeight = useMediaQuery(ShortHeightQuery);
   const pointer = usePointerType();
 
-  // Before mount every media query reads `false`, which would call a desktop a phone. Hold the wide base instead.
+  // The server has no media features, and the first client render must match it: hold the wide base until mounted.
   const mounted = shallowRef(false);
   onMounted(() => {
     mounted.value = true;

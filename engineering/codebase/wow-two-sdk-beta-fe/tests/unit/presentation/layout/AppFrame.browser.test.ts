@@ -143,6 +143,10 @@ const width = (element: HTMLElement): number => Math.round(element.getBoundingCl
 /* The sidebar eases between its widths over 200ms; a loaded runner can stretch that well past a second. */
 const Settled = { timeout: 8000 };
 
+/** The frame arms its transitions after its first paint; a toggle before that moves at once. */
+const armed = (): Promise<void> =>
+  expect.poll(() => document.querySelector('[data-app-frame][data-ready]'), Settled).not.toBeNull();
+
 describe('AppFrame dimensions', () => {
   for (const { name, ...options } of Cases) {
     it(`holds the frame tokens on a desktop, ${name}`, { timeout: 30_000 }, async () => {
@@ -162,12 +166,14 @@ describe('AppFrame dimensions', () => {
 
   it('moves the header and sidebar together while their marks stay anchored', { timeout: 30_000 }, async () => {
     await page.viewport(1280, 800);
-    mountFrame();
+    /* A 28px mark is what the frame anchors; a narrower one centres in the rail and moves. */
+    mountFrame({ logo: true });
     const shell = document.querySelector<HTMLElement>('[data-app-frame]')!;
     const toggle = document.querySelector<HTMLButtonElement>('[data-app-frame-toggle]')!;
     const marks = Array.from(shell.querySelectorAll<HTMLElement>('[data-test="brand-mark"], [data-test="nav-mark"]'));
     shell.style.setProperty('--duration-base', '800ms');
     await expect.poll(() => width(sidebar()), Settled).toBe(248);
+    await armed();
     const lefts = marks.map((mark) => mark.getBoundingClientRect().left);
 
     for (const settledWidth of [64, 248]) {
@@ -319,6 +325,7 @@ describe('AppFrame rail', () => {
     mountFrame({ logo: true, sections: Sections });
     document.querySelector<HTMLElement>('[data-app-frame]')!.style.setProperty('--duration-base', '800ms');
     await expect.poll(() => width(sidebar()), Settled).toBe(248);
+    await armed();
     document.querySelector<HTMLButtonElement>('[data-app-frame-toggle]')!.click();
     await expect
       .poll(() => {

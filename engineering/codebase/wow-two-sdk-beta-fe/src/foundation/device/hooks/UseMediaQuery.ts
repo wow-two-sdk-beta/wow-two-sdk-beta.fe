@@ -1,15 +1,5 @@
 import { onMounted, onScopeDispose, shallowRef, toValue, watch, type MaybeRefOrGetter, type ShallowRef } from 'vue';
 
-/**
- * Reactively follow a CSS media query. Pass a query string like
- * `'(min-width: 768px)'` or `'(prefers-reduced-motion: reduce)'`, or a ref /
- * getter when the query itself changes.
- *
- * SSR-safe — the ref holds `false` on the server and during the first render,
- * then syncs to the real value once mounted. The subscription is the Vue
- * counterpart of the original's `useSyncExternalStore`: subscribe on mount,
- * unsubscribe when the scope is disposed.
- */
 /** Subscribes to one media query and reports its initial browser value. */
 export function subscribeMediaQuery(query: string, onChange: (matches: boolean) => void): () => void {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => undefined;
@@ -20,8 +10,22 @@ export function subscribeMediaQuery(query: string, onChange: (matches: boolean) 
   return () => list.removeEventListener('change', listener);
 }
 
+/** @internal The query's answer now; `false` without a `window` to ask. */
+function matchesNow(query: string): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia(query).matches;
+}
+
+/**
+ * Reactively follow a CSS media query. Pass a query string like
+ * `'(min-width: 768px)'` or `'(prefers-reduced-motion: reduce)'`, or a ref /
+ * getter when the query itself changes.
+ *
+ * The ref holds the browser's answer from setup on, and `false` on the server, so a server-rendered tree that
+ * branches on it can differ from its first client render. It follows changes from mount until its scope is disposed.
+ */
 export function useMediaQuery(query: MaybeRefOrGetter<string>): Readonly<ShallowRef<boolean>> {
-  const matches = shallowRef(false);
+  const matches = shallowRef(matchesNow(toValue(query)));
 
   let dispose: (() => void) | undefined;
   function unsubscribe(): void {

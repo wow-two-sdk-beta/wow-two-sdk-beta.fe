@@ -40,7 +40,7 @@ describe('useBreakpointUp / useBreakpointBelow', () => {
     });
     await nextTick();
     expect(wrapper.text()).toBe('true/true');
-    expect(asked).toEqual(['(min-width: 768px)', '(min-width: 1024px)']);
+    expect([...new Set(asked)]).toEqual(['(min-width: 768px)', '(min-width: 1024px)']);
   });
 
   it('reads a phone below md', async () => {
@@ -77,10 +77,11 @@ describe('useBreakpointUp / useBreakpointBelow', () => {
     });
     await nextTick();
     expect(wrapper.text()).toBe('false');
-    expect(asked).toEqual(['not all']);
+    expect([...new Set(asked)]).toEqual(['not all']);
   });
 
   it('renders the mobile-first base on the server', async () => {
+    vi.stubGlobal('window', undefined);
     const html = await renderToString(
       h(
         defineComponent({

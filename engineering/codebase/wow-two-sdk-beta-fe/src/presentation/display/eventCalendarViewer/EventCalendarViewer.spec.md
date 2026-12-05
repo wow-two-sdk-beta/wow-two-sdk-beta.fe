@@ -50,7 +50,8 @@ views in that canonical order, whatever order `views` is passed in; `month` is t
   reach 44 x 44px under a coarse pointer at any width: Today, Previous and Next keep their box and take the tap across an invisible 44px square (`CoarseHitArea`), so the title stays put.
 - The views serve their phone layout (dots instead of pills, a day list instead of a time grid) when the device class
   an app root provided with `provideDeviceTargets` is phone, whatever the viewport; without a provider, below `sm`.
-  The reading is `false` — the wide layout — on the server and in the first render, and corrects on mount.
+  The reading is `false` — the wide layout — on the server. With a provider the first client render matches it and
+  corrects on mount; without one that render already follows the viewport.
 - Today is disabled in the current day, week, month or year in the display zone. In Agenda it is disabled when the list starts today.
 
 ### Year view

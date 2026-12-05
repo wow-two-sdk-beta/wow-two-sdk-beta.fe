@@ -224,7 +224,19 @@ function decodeCollapsed(stored: unknown): boolean | undefined {
 </script>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUpdate, provide, shallowRef, useAttrs, useSlots, useTemplateRef, watch } from 'vue';
+import {
+  computed,
+  inject,
+  onBeforeUpdate,
+  onMounted,
+  onUnmounted,
+  provide,
+  shallowRef,
+  useAttrs,
+  useSlots,
+  useTemplateRef,
+  watch,
+} from 'vue';
 import type { ClassValue } from 'clsx';
 import { PanelLeft } from 'lucide-vue-next';
 import {
@@ -358,7 +370,7 @@ const shell = useTemplateRef<InstanceType<typeof AppShell>>('shell');
 const header = useTemplateRef<InstanceType<typeof AppShellHeader>>('header');
 const main = useTemplateRef<InstanceType<typeof AppShellMain>>('main');
 
-/* Mobile-first on the server and in the first render: a phone until mounted, then the real viewport. */
+/* The real viewport from the first client render; the server, with none to ask, renders the mobile-first phone. */
 const isViewportPhone = useBreakpointBelow(TailwindBreakpoints, 'md');
 const isViewportDesktop = useBreakpointUp(TailwindBreakpoints, 'lg');
 
@@ -471,6 +483,19 @@ function reload(): void {
   else if (typeof window !== 'undefined') window.location.reload();
 }
 
+/* The sidebar and brand transitions arm after the first paint, so what settles on mount does not animate. The first
+   frame callback runs before that paint, the second after it. */
+const isReady = shallowRef(false);
+let readyFrame = 0;
+onMounted(() => {
+  readyFrame = requestAnimationFrame(() => {
+    readyFrame = requestAnimationFrame(() => {
+      isReady.value = true;
+    });
+  });
+});
+onUnmounted(() => cancelAnimationFrame(readyFrame));
+
 const isGlass = computed(() => props.variant === AppFrameVariant.Glass);
 
 /* A glass frame's menus float over the page, so they take the theme's menu glass unless the caller chose. */
@@ -480,7 +505,9 @@ const switcherProps = computed(() => ({ variant: menuVariant.value, ...props.app
 
 const shellClasses = computed(() =>
   cn(
-    'surface-ambient motion-safe:transition-[--frame-sidebar-size] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-out)',
+    'surface-ambient',
+    isReady.value &&
+      'motion-safe:transition-[--frame-sidebar-size] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-out)',
     'print:block print:h-auto print:overflow-visible',
     attrs.class as ClassValue,
   ),
@@ -500,6 +527,11 @@ const brandLinkClasses =
   'pointer-coarse:[&_a]:relative pointer-coarse:[&_a]:after:absolute pointer-coarse:[&_a]:after:top-1/2 ' +
   'pointer-coarse:[&_a]:after:left-1/2 pointer-coarse:[&_a]:after:size-full pointer-coarse:[&_a]:after:min-h-11 ' +
   'pointer-coarse:[&_a]:after:min-w-11 pointer-coarse:[&_a]:after:-translate-1/2';
+
+/* The version cell folds with the rail. */
+const versionTransitionClasses =
+  'motion-safe:transition-[grid-template-columns,opacity] motion-safe:duration-(--duration-base) ' +
+  'motion-safe:ease-(--ease-out)';
 
 /* In the rail the brand centres over the rail's icons. The end padding holds the centring box at the rail's width
    while the cell narrows, so the mark does not slide, and is zero once it settles; `ps-px` balances the hairline.
@@ -573,6 +605,7 @@ defineExpose({ el, mainEl, isRail, isCollapsed, isBarHidden, toggleSidebar, clos
     ref="shell"
     data-app-frame
     :data-rail="dataAttr(isRail)"
+    :data-ready="dataAttr(isReady)"
     :style="{ '--frame-sidebar-size': sidebarWidth }"
     v-bind="rest"
     :class="shellClasses"
@@ -612,8 +645,11 @@ defineExpose({ el, mainEl, isRail, isCollapsed, isBarHidden, toggleSidebar, clos
           <div
             v-if="props.version"
             :inert="isRail"
-            class="grid min-w-0 motion-safe:transition-[grid-template-columns,opacity] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-out)"
-            :class="isRail ? 'max-w-0 grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr]'"
+            class="grid min-w-0"
+            :class="[
+              isRail ? 'max-w-0 grid-cols-[0fr] opacity-0' : 'grid-cols-[1fr]',
+              isReady && versionTransitionClasses,
+            ]"
           >
             <div class="min-w-0 overflow-hidden">
               <VersionBadge

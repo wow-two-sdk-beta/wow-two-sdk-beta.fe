@@ -187,6 +187,7 @@ describe('useDeviceClass', () => {
 
   it('renders as desktop on the server', async () => {
     device({ width: 390, height: 844, pointer: Coarse });
+    vi.stubGlobal('window', undefined);
     const html = await renderToString(
       h(
         defineComponent({

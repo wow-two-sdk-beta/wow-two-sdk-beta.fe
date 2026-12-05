@@ -60,10 +60,9 @@ and a component would add a slot wrapper and an SFC for what one setup call does
 
 ## SSR
 
-On the server and until mount the class reads **`desktop`** (`isShortHeight` and `isCoarsePointer` read `false`), and
-corrects on hydration, the way `usePointerType` reads `'none'`. Every media query is `false` before mount, which would
-otherwise read as a phone. The attribute is absent until mount, so write attribute selectors as overrides of an
-unattributed base layout.
+On the server and until mount the class reads **`desktop`**. `isShortHeight` and `isCoarsePointer` read `false` on the
+server and the browser's answer from setup on the client. The attribute is absent until mount, so write attribute
+selectors as overrides of an unattributed base layout.
 
 ## Class-keyed CSS
 

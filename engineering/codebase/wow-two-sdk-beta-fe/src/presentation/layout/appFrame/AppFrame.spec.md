@@ -66,7 +66,10 @@ Public import: `import { AppFrame } from '@wow-two-beta/fe/presentation/layout';
   `.navigationLabel` (`Navigation`). `versionLabel`, `versionUpdateLabel`, `trailLabel` and `skipToContentLabel`
   override the badge's, the breadcrumb's and the skip link's own localized strings, so an app without a
   `LocaleProvider` passes every string as a prop.
-- The server and the first client render use the phone layout, then the frame adopts the viewport on mount.
+- The first client render takes the viewport and the stored collapse, so a collapsed sidebar starts as the rail. The
+  server, with no viewport, renders the phone layout, which a server-rendered app's hydration can differ from.
+- The sidebar and brand transitions arm after the first paint, when the root carries `data-ready`; a change before
+  that settles at once.
 - The phone layout follows `isPhone` when given, else the device class an app root provided with
   `provideDeviceTargets` (phone when its effective class is phone, so a landscape phone or a product that declares no
   tablet is served the phone layout at `md` and wider), else the viewport (phone below `md`). `true` forces the phone

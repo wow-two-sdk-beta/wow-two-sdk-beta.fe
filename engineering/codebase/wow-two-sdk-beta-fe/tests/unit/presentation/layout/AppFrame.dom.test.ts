@@ -188,6 +188,55 @@ describe('AppFrame desktop', () => {
   });
 });
 
+describe('AppFrame first frame', () => {
+  const SidebarTransition = 'transition-[--frame-sidebar-size]';
+  const BrandTransition = 'transition-[grid-template-columns,opacity]';
+  const versionCell = (): HTMLElement => brandCell().querySelector<HTMLElement>(':scope > div.grid')!;
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('renders a stored collapsed desktop sidebar as the rail, arming its transitions after the first paint', async () => {
+    viewport(Desktop);
+    localStorage.setItem(DefaultKey, 'true');
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+    const rail: boolean[] = [];
+    wrappers.push(
+      mount(AppFrame, {
+        props: { version: '0.4.2' },
+        slots: {
+          nav: (slot: AppFrameNavSlotProps) => {
+            rail.push(slot.isRail);
+            return h('a', { href: '#/one' }, 'One');
+          },
+        },
+        attachTo: document.body,
+      }),
+    );
+
+    // Nothing awaited yet: this is what the first render drew, before any update.
+    expect(rail).toEqual([true]);
+    expect(root().hasAttribute('data-rail')).toBe(true);
+    expect(root().style.getPropertyValue('--frame-sidebar-size')).toBe('var(--frame-rail-width)');
+    expect(root().className).not.toContain(SidebarTransition);
+    expect(versionCell().className).not.toContain(BrandTransition);
+
+    // The first frame callback runs before the first paint.
+    vi.advanceTimersToNextFrame();
+    await nextTick();
+    expect(root().hasAttribute('data-ready')).toBe(false);
+    expect(root().className).not.toContain(SidebarTransition);
+
+    vi.advanceTimersToNextFrame();
+    await nextTick();
+    expect(root().hasAttribute('data-ready')).toBe(true);
+    expect(root().className).toContain(SidebarTransition);
+    expect(versionCell().className).toContain(BrandTransition);
+    expect(rail.every(Boolean)).toBe(true);
+  });
+});
+
 describe('AppFrame tablet', () => {
   it('forces the rail and opens the full navigation in a drawer', async () => {
     viewport(Tablet);
