@@ -1,6 +1,6 @@
 # wow-two-sdk-beta.fe — Backlog
 
-*Last updated: 2026-11-17*
+*Last updated: 2026-12-08*
 
 Pull from the top of each group. [`version-track/`](version-track/) records implementation history.
 
@@ -198,6 +198,7 @@ lists what a re-pin changes.
 | Ability to draw several series in `Sparkline` | feature | Wheelhouse product cards stack dev and prod weekly bars locally (`WeeklyBars`) |
 | Fix `RadioGroup`/`RadioInput` not showing the selected option inside a bottom sheet | fix | Wheelhouse phone sort sheet uses local `ChoiceChips` |
 | Fix `PageHeader` actions not wrapping on narrow screens | fix | `shrink-0` and no `flex-wrap` |
+| Ability to refresh a view's data when its tab returns after being hidden for a set time | feature | SCFD console, developer 2026-12-08: a flag per query turns it on and sets the hidden time; a polling interval while visible is part of the same design |
 
 ## Vectors
 
