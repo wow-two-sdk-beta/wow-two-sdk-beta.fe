@@ -1,6 +1,6 @@
 # Ocharo Studio UI adoption
 
-Ocharo Studio uses Vue 3 and consumes the local `@wow-two-beta/ui-vue` package. Its earlier React implementation
+Ocharo Studio uses Vue 3 and consumes the local `ui-vue` package. Its earlier React implementation
 provided the behavioral baseline for these reusable units; the product no longer imports the React SDK.
 
 | Unit | SDK status | Product use |
@@ -55,7 +55,7 @@ the tour; focus returns to its prior control. Late targets are resolved after re
 and ResizeObserver keeps the popover inside the viewport after text reflows. The product supplies step content,
 which panel to reveal, and invitation timing. Informational steps do not mutate the design automatically.
 
-This additive tour API is adopted through `wow-two-beta-ui-vue-0.0.7-ocharo-guided-tour-final2.tgz`, a tested local package
+This additive tour API is adopted through `…-ui-vue-0.0.7-ocharo-guided-tour-final2.tgz`, a tested local package
 containing unpublished Ocharo capabilities. An independent lane advanced upstream release metadata to 0.0.7;
 the local package is not interchangeable with a published registry package of that version.
 
@@ -70,7 +70,7 @@ cancel, and dismissal paths without native browser dialogs. The modal stylesheet
 scanning unrelated SDK components. Alert actions compose the close primitive through `as-child`; footer buttons
 therefore keep normal flow layout instead of inheriting the absolute close-glyph geometry.
 
-Ocharo adopts this contract through `wow-two-beta-ui-vue-0.0.7-ocharo-modal.tgz`, SHA-256
+Ocharo adopts this contract through `…-ui-vue-0.0.7-ocharo-modal.tgz`, SHA-256
 `79abd50c3bbaa30cd10aba3719cc185b73ddefad9ea8371c345575b5da260052`. The package remains local and unpublished.
 
 ## Toast contract
@@ -83,7 +83,7 @@ fails if a rendered class is missing from that list. The packed-consumer check c
 
 Ocharo maps `info`, `success`, `warning`, `destructive`, `popover` and `muted` to its own tokens, keys every message to
 one slot and clears the matching store notice on dismissal. It adopts this contract, the modal and the tour through
-`wow-two-beta-ui-vue-0.0.7-ocharo-7a5ed4d.tgz` (SDK commit `7a5ed4d`), SHA-256
+`…-ui-vue-0.0.7-ocharo-7a5ed4d.tgz` (SDK commit `7a5ed4d`), SHA-256
 `88001091e680650f6547eee32b77710db2d3243dc14e7d1d08bf6df7f29cc35a`. Local tarballs are named by SDK commit, because npm
 reuses a cached tarball whose file name and version are unchanged. The package remains local and unpublished.
 

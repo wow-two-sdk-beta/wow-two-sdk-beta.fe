@@ -10,7 +10,7 @@ Build a **new `apps/showcase`** Vite app — do not extend `apps/playground`:
 
 - `pnpm-workspace.yaml` already globs `apps/*` — zero workspace config.
 - Playground is positioned as an ad-hoc prototyping scratchpad; the showcase is a curated, deployed artifact with a different lifecycle and deps (`react-router-dom`).
-- Reuses playground's alias-to-source vite trick (`@wow-two-beta/ui/*` → `../../src/*/index.ts`) — renders live library source with HMR, never depends on a stale `dist/`.
+- Reuses playground's alias-to-source vite trick (`@wod-beta/ui/*` → `../../src/*/index.ts`) — renders live library source with HMR, never depends on a stale `dist/`.
 - The showcase **dogfoods the library**: its chrome is `AppShell` + sidebar nav + `CommandPalette` (Cmd+K route jumper) + `Toaster`.
 
 ## Two content tiers
@@ -22,7 +22,7 @@ Build a **new `apps/showcase`** Vite app — do not extend `apps/playground`:
 
 ```
 apps/showcase/
-├── package.json              # private; deps: @wow-two-beta/ui (workspace:*), react, react-dom, react-router-dom
+├── package.json              # private; deps: @wod-beta/ui (workspace:*), react, react-dom, react-router-dom
 ├── vite.config.ts            # playground aliases + base: './'
 ├── index.html · tsconfig.json
 ├── public/samples/           # tiny license-free media fixtures (<500KB total)
@@ -71,7 +71,7 @@ apps/showcase/
 - `React.lazy` per route — forms (72) / display (66) galleries are big chunks.
 - No global store; ThemeContext writes `dark` / `theme-haven` classes on the root div (mirrors `@custom-variant dark` in `src/index.css`).
 - `routes.tsx` is the single source of truth driving sidebar, CommandPalette items, breadcrumbs, and manifest keys.
-- `scripts/build-manifest.mjs` scans route modules for `@wow-two-beta/ui/{domain}` named imports + parses lib barrels → `manifest.gen.json`; CoveragePage diffs → CI can assert 100%.
+- `scripts/build-manifest.mjs` scans route modules for `@wod-beta/ui/{domain}` named imports + parses lib barrels → `manifest.gen.json`; CoveragePage diffs → CI can assert 100%.
 
 ## Deployment
 

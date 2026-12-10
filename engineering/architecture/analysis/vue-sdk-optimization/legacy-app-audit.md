@@ -1,6 +1,6 @@
 # React demo app audit — 2026-09-13
 
-Scope: `engineering/codebase/wow-two-front-beta-sdk/apps/{playground,showcase,theme-studio}` and shared app alias map, app-only changes. React library and React release remain parked; no library/config outside apps, CI or Git mutations made.
+Scope: `engineering/codebase/wod-front-beta-sdk/apps/{playground,showcase,theme-studio}` and shared app alias map, app-only changes. React library and React release remain parked; no library/config outside apps, CI or Git mutations made.
 
 ## Coverage
 

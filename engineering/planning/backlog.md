@@ -1,4 +1,4 @@
-# wow-two-sdk-beta.fe — Backlog
+# wod-sdk-beta.fe — Backlog
 
 *Last updated: 2026-12-08*
 
@@ -18,7 +18,7 @@ Pull from the top of each group. [`version-track/`](version-track/) records impl
 | Forms engine | shipped v0.1 | [forms-engine.md](../architecture/analysis/forms-engine.md) |
 | Validators and validation messages | shipped v0.1 | — |
 | Typed config | shipped v0.1 | — |
-| Feedback bus | shipped v0.1 | [FeedbackBus.spec.md](../codebase/wow-two-sdk-beta-fe/src/feedback/FeedbackBus.spec.md) |
+| Feedback bus | shipped v0.1 | [FeedbackBus.spec.md](../codebase/wod-sdk-beta-fe/src/feedback/FeedbackBus.spec.md) |
 | Toast notifications | shipped v0.1 | [toast-notifications.md](../architecture/analysis/toast-notifications.md) |
 | Incident reporting (Vue) | shipped v0.1 | — |
 | Analytics | shipped v0.1 | — |
@@ -67,7 +67,7 @@ Pull from the top of each group. [`version-track/`](version-track/) records impl
 | Color and emoji domain | shipped v0.1 | — |
 | Action components | shipped v0.1 | — |
 | Display components | shipped v0.1 | — |
-| Feedback components | shipped v0.1 | [NotificationCenterGroup.spec.md](../codebase/wow-two-sdk-beta-fe/src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md) |
+| Feedback components | shipped v0.1 | [NotificationCenterGroup.spec.md](../codebase/wod-sdk-beta-fe/src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md) |
 | Form components | shipped v0.1 | — |
 | Image editing intent (Vue) | implemented; release verification pending | [Vector map](../architecture/analysis/image-editing-vector.md) |
 | Layout components | shipped v0.1 | — |
@@ -78,7 +78,7 @@ Pull from the top of each group. [`version-track/`](version-track/) records impl
 
 ## Specced next
 
-ChatGPT builds these in the pull order of wow-two-ws `system/sessions/events-integration/tasks/tasks.md`; each row's spec is its id in the named file there. Delete a row when it ships, with any older row it covers.
+ChatGPT builds these in the pull order of wod-ws `system/sessions/events-integration/tasks/tasks.md`; each row's spec is its id in the named file there. Delete a row when it ships, with any older row it covers.
 
 | Item | Type | Notes |
 |---|---|---|
@@ -92,7 +92,7 @@ Released in `0.0.50`.
 
 Product evidence (2026-11-17 scan): every product mounts `FeedbackToastHost` and publishes through `notify`; none
 mounts the notification center, calls `toastHost` directly (apart from med-text-fab on the pre-rename package) or
-renders on the server. Each product's re-pin is that product's backlog item; [MIGRATION.md](../codebase/wow-two-sdk-beta-fe/MIGRATION.md)
+renders on the server. Each product's re-pin is that product's backlog item; [MIGRATION.md](../codebase/wod-sdk-beta-fe/MIGRATION.md)
 lists what a re-pin changes.
 
 | Item | Type | Notes |
@@ -205,7 +205,7 @@ lists what a re-pin changes.
 | Item | Type | Notes |
 |---|---|---|
 | Adopt the commands registry in both command palettes | engineering | each palette keeps its own item registry today |
-| Complete the reporting vector | feature | session id, operation context, help links by error code, an add-details note after send, a flags snapshot, an offline outbox, client dedupe per fingerprint — wow-two-ws `ideas/feedbacks-spec.md` § Client increment 2 |
+| Complete the reporting vector | feature | session id, operation context, help links by error code, an add-details note after send, a flags snapshot, an offline outbox, client dedupe per fingerprint — wod-ws `ideas/feedbacks-spec.md` § Client increment 2 |
 | Audit every module against swappable-modules, then retrofit | engineering | `conventions/development/swappable-modules.md`; per-module verdict first; covers the `QueryKey` alias, typed native escape hatch and router contract |
 | Decide Temporal or `Date` before date components adopt `foundation/datetime` | engineering | date components and inbound HTTP data are Temporal-based |
 | Agree exact decimal and int64 wire forms per endpoint with the backend SDK | engineering | no global SDK coercion policy |
@@ -215,7 +215,7 @@ lists what a re-pin changes.
 | Ability to inspect form state in devtools | feature | on recurring form-debugging pain or a consumer request |
 | Recognize duck-typed field errors by default | engineering | only when `foundation/http/FieldErrors.ts` opens for another reason |
 | Ability to open one in-app devtools panel | feature | when a consumer wants one; query, router, flags, locale and theme in one shell |
-| Ability to load a custom theme from a token CSS file | feature | hosted pages of a self-hosted service (Identity, File Storage) for an owner without an SDK theme — wow-two-ws `capability-forms.md` § Theming |
+| Ability to load a custom theme from a token CSS file | feature | hosted pages of a self-hosted service (Identity, File Storage) for an owner without an SDK theme — wod-ws `capability-forms.md` § Theming |
 | Prove the app frame in a product | engineering | the Ocharo adoption, then each console's UI round — [migration](../architecture/app-frame-migration.md); verdicts for every row below in [app-frame-completeness.md](../architecture/analysis/app-frame-completeness.md) |
 | Ability to show a page's empty, loading and error states in one frame look | feature | app frame vector; the Ocharo adoption, where five apps carry a local error fallback |
 | Ability to pass navigation as data and get the sidebar and a phone bottom bar | feature | app frame vector; after three consumers adopt the `nav` slot unchanged |
@@ -230,7 +230,7 @@ lists what a re-pin changes.
 | Item | Type | Notes |
 |---|---|---|
 | Sync the root `THEMES.md` with the Vue `field` token | engineering | The Vue contract has 40 tokens; the React doc says 39 |
-| Delete the stale `enum-alignment` decision record | engineering | first confirm its 16-enum registry lives in the wow-two-ws `enums.md` convention |
+| Delete the stale `enum-alignment` decision record | engineering | first confirm its 16-enum registry lives in the wod-ws `enums.md` convention |
 
 ## React package
 

@@ -2,7 +2,7 @@
 
 *Last updated: 2026-07-10*
 
-What `@wow-two-beta/ui` should ship next, derived from auditing every active product frontend in the workspace. Method: read the SDK's current surface (`src/router`, `src/query`, `foundation/{http,storage,resilience,hooks}` barrels + `package.json` exports), then inventoried each product's hand-rolled app-infrastructure. Every row cites files actually read.
+What `@wod-beta/ui` should ship next, derived from auditing every active product frontend in the workspace. Method: read the SDK's current surface (`src/router`, `src/query`, `foundation/{http,storage,resilience,hooks}` barrels + `package.json` exports), then inventoried each product's hand-rolled app-infrastructure. Every row cites files actually read.
 
 **SDK baseline (v0.0.89):** presentation groups (actions/display/feedback/forms/layout/nav/overlays) · `/router` (createAppRouter, definePath typed paths, guards + returnTo, lazyRoute, prefetch, nav progress, DocumentTitle/Meta, RoutePersistence, PageViewTracker, AppErrorBoundary via root) · `/query` (createQueryClient + retry policy, useAppQuery/Mutation/Queries/Paginated/Lazy/Infinite/Suspense, cache accessor, prefetch, localStorage persistence, devtools, progress bridge — **passive mutations only**) · `foundation/http` (**types + `ApiError` + `parseJson`/temporal reviver only — no fetch client**) · `foundation/storage` (StorageBroker + localStorage/memory impls) · `foundation/resilience` (RetryPolicy, backoff/jitter) · `foundation/hooks` (usePersistentState, useRecentItems, useClipboard, useDebounceHandler, …).
 
@@ -12,9 +12,9 @@ Audited products (7): wheelhouse, secrets-vault, smart-qr, transcript-forge, pri
 
 ## 1. Per-product inventory
 
-### 1.1 wheelhouse — `wow-two-platform.wheelhouse/engineering/codebase/wheelhouse.frontend-services/`
+### 1.1 wheelhouse — `wod-platform.wheelhouse/engineering/codebase/wheelhouse.frontend-services/`
 
-Pins `@wow-two-beta/ui` **0.0.68**. No router, no query lib — single-screen SPA, ~1,500 LOC. Uses SDK components heavily.
+Pins `@wod-beta/ui` **0.0.68**. No router, no query lib — single-screen SPA, ~1,500 LOC. Uses SDK components heavily.
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|
@@ -25,9 +25,9 @@ Pins `@wow-two-beta/ui` **0.0.68**. No router, no query lib — single-screen SP
 | Liveness polling: `connection` state off `getStatus` | `src/App.tsx:36` | `/query` adoption (refetchInterval) |
 | Absent entirely: error boundary, toasts (inline Alert only), env wrapper (same-origin) | `src/App.tsx`, `src/main.tsx` | error-boundary export · feedback bus |
 
-### 1.2 secrets-vault — `wow-two-platform.secrets-vault/engineering/codebase/secrets-vault.frontend-services/`
+### 1.2 secrets-vault — `wod-platform.secrets-vault/engineering/codebase/secrets-vault.frontend-services/`
 
-Pins `@wow-two-beta/ui` **0.0.68**. No router, no query lib. `src/api/client.ts` is a **near-verbatim copy of wheelhouse's** — the duplication is already happening organically.
+Pins `@wod-beta/ui` **0.0.68**. No router, no query lib. `src/api/client.ts` is a **near-verbatim copy of wheelhouse's** — the duplication is already happening organically.
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|
@@ -39,7 +39,7 @@ Pins `@wow-two-beta/ui` **0.0.68**. No router, no query lib. `src/api/client.ts`
 
 ### 1.3 smart-qr — `ventures/smart-qr-poc/engineering/codebase/smartqr.frontend-services/`
 
-Pins `@wow-two-beta/ui` **0.0.89**, raw `react-router-dom@7` (not SDK `/router`), no query lib. The most complete product (~6k LOC); already consumes `foundation/http` types + `parseJson` and `foundation/storage` broker (emoji recents) — but everything *above* those seams is hand-rolled.
+Pins `@wod-beta/ui` **0.0.89**, raw `react-router-dom@7` (not SDK `/router`), no query lib. The most complete product (~6k LOC); already consumes `foundation/http` types + `parseJson` and `foundation/storage` broker (emoji recents) — but everything *above* those seams is hand-rolled.
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|
@@ -56,7 +56,7 @@ Pins `@wow-two-beta/ui` **0.0.89**, raw `react-router-dom@7` (not SDK `/router`)
 
 ### 1.4 transcript-forge — `ventures/10x-ventures-transcript-forge/engineering/codebase/transcript-forge.frontend-services/`
 
-Pins `@wow-two-beta/ui` **^0.0.89** + **raw `@tanstack/react-query@5`**. The proof case: it **vendored an entire query layer + resilience module that have since shipped as SDK `/query` and `foundation/resilience`** — the same extraction pipeline should now pull the modules below. Uses SDK `/router` (createAppRouter, definePath, lazyRoute) — the only product that does.
+Pins `@wod-beta/ui` **^0.0.89** + **raw `@tanstack/react-query@5`**. The proof case: it **vendored an entire query layer + resilience module that have since shipped as SDK `/query` and `foundation/resilience`** — the same extraction pipeline should now pull the modules below. Uses SDK `/router` (createAppRouter, definePath, lazyRoute) — the only product that does.
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|
@@ -75,7 +75,7 @@ Pins `@wow-two-beta/ui` **^0.0.89** + **raw `@tanstack/react-query@5`**. The pro
 
 ### 1.5 prism — `ventures/10x-ventures-prism/engineering/codebase/prism.frontend-services/`
 
-Pins `@wow-two-beta/ui` exact **0.0.62**; zustand ^5 (5 stores); fully offline (no API/auth — those absences are legitimate). ~28k LOC 2D-plan + 3D room modeler. R3F/geometry internals are domain code, not SDK candidates.
+Pins `@wod-beta/ui` exact **0.0.62**; zustand ^5 (5 stores); fully offline (no API/auth — those absences are legitimate). ~28k LOC 2D-plan + 3D room modeler. R3F/geometry internals are domain code, not SDK candidates.
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|
@@ -91,7 +91,7 @@ Pins `@wow-two-beta/ui` exact **0.0.62**; zustand ^5 (5 stores); fully offline (
 
 ### 1.6 whiteout — `ventures/whiteout/engineering/codebase/` (game + zone-builder + lookdev)
 
-**No `@wow-two-beta/ui` dependency in any of the three apps** (deps: react, three, R3F, zustand, `@whiteout/engine`). Engine internals (renderer, physics, materials, pointer-lock FpsController at `whiteout.engine/src/controls/FpsController.tsx:67`) are domain code. App-shell infra is thin but repeats a pattern:
+**No `@wod-beta/ui` dependency in any of the three apps** (deps: react, three, R3F, zustand, `@whiteout/engine`). Engine internals (renderer, physics, materials, pointer-lock FpsController at `whiteout.engine/src/controls/FpsController.tsx:67`) are domain code. App-shell infra is thin but repeats a pattern:
 
 | Hand-rolled | Evidence | SDK-module candidate |
 |---|---|---|

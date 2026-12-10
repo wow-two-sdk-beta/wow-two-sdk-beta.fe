@@ -4,7 +4,7 @@
 
 > Companion: [`ideas.md`](./ideas.md) — universe of options.
 >
-> **Purpose**: per-vector verdict for `@wow-two-beta/ui`. This is the **roadmap** that mirrors `ideas.md`'s structure. When scope expansion is considered, walk this file first; if the desired vector is already covered, build to that target — if not, raise it for discussion and update this doc.
+> **Purpose**: per-vector verdict for `@wod-beta/ui`. This is the **roadmap** that mirrors `ideas.md`'s structure. When scope expansion is considered, walk this file first; if the desired vector is already covered, build to that target — if not, raise it for discussion and update this doc.
 >
 > **Phase reference**: [`docs/ui-beta-roadmap.md`](../../../../../../../docs/ui-beta-roadmap.md) (P1–P7). Current phase: P3 (base layer build-out).
 
@@ -25,14 +25,14 @@ migrated by this prototype. React remains parked.
 | **NEXT** | Locked for next major phase (P6 refactor — i18n, virtualization, density, etc.) |
 | **LATER** | Planned, no phase locked yet |
 | **MAYBE** | Pending decision — flagged for triage |
-| **SKIP** | Explicitly out of scope for `@wow-two-beta/ui` core (may land in companion package) |
+| **SKIP** | Explicitly out of scope for `@wod-beta/ui` core (may land in companion package) |
 | **LOCKED** | Decision sealed; do not re-litigate without strong reason |
 
 **Companion-package candidates** (not in core):
-- `@wow-two-beta/ui-charts` — charts
-- `@wow-two-beta/ui-grid` — advanced data grid (if not wrapping TanStack Table)
-- `@wow-two-beta/ui-editor` — rich text / code editor
-- `@wow-two-beta/ui-calendar` — full event-scheduling calendar (separate from datepicker)
+- `@wod-beta/ui-charts` — charts
+- `@wod-beta/ui-grid` — advanced data grid (if not wrapping TanStack Table)
+- `@wod-beta/ui-editor` — rich text / code editor
+- `@wod-beta/ui-calendar` — full event-scheduling calendar (separate from datepicker)
 
 ---
 
@@ -135,7 +135,7 @@ Currently **EVERY** component is en-US-locked. The largest single gap. Plan:
 | High-contrast mode | **NEXT** — see §2.1 |
 | Multi-theme runtime (preview pane) | **MAYBE** — wait for need |
 | Multi-brand build-time | **SKIP** — single brand for foreseeable |
-| AI provider brand marks (Claude, Gemini, OpenAI…) | **DONE** (Vue, 2026-11-20) — `@wow-two-beta/fe/domain/aiBrands`: `AiBrandMark`, `resolveAiBrand` (model family, then provider), `aiModelLabel`; marks vendored from `@lobehub/icons-static-svg` (MIT) by `scripts/aiBrands/generate.mjs`; moves to `fe-ai` once that package publishes |
+| AI provider brand marks (Claude, Gemini, OpenAI…) | **DONE** (Vue, 2026-11-20) — `@wod-beta/fe/domain/aiBrands`: `AiBrandMark`, `resolveAiBrand` (model family, then provider), `aiModelLabel`; marks vendored from `@lobehub/icons-static-svg` (MIT) by `scripts/aiBrands/generate.mjs`; moves to `fe-ai` once that package publishes |
 | Density modes (compact/comfortable/spacious) | **NEXT** — applies to Table, FormField, Card, Listbox, Menu (P6) |
 | Per-component sizes (`xs`–`xl`) | **PARTIAL** — Button/Badge have sizes; standardize across L3/L4 (NEXT) |
 | Z-index tokens | **NEXT** — replace `z-50` literals with `z-modal`/`z-popover`/`z-tooltip`/`z-toast` (P6 cleanup) |
@@ -787,11 +787,11 @@ Locked direction:
 
 | Package | Scope | Trigger to start |
 |---|---|---|
-| `@wow-two-beta/ui-charts` | Recharts/Visx-based charts | When haven needs a dashboard |
-| `@wow-two-beta/ui-grid` | Advanced data grid (TanStack Table wrap or own) | When haven needs spreadsheet-grade editing |
-| `@wow-two-beta/ui-editor` | Rich text (TipTap?) + Code editor (CodeMirror?) | When a content app lands |
-| `@wow-two-beta/ui-calendar` | Event scheduling calendar (full month/week/day views, drag events) | When a scheduling app lands |
-| `@wow-two-beta/ui-maps` | Mapbox/MapLibre wrap | Probably never in core |
+| `@wod-beta/ui-charts` | Recharts/Visx-based charts | When haven needs a dashboard |
+| `@wod-beta/ui-grid` | Advanced data grid (TanStack Table wrap or own) | When haven needs spreadsheet-grade editing |
+| `@wod-beta/ui-editor` | Rich text (TipTap?) + Code editor (CodeMirror?) | When a content app lands |
+| `@wod-beta/ui-calendar` | Event scheduling calendar (full month/week/day views, drag events) | When a scheduling app lands |
+| `@wod-beta/ui-maps` | Mapbox/MapLibre wrap | Probably never in core |
 
 ---
 
@@ -807,7 +807,7 @@ To avoid re-litigation:
 - **Print stylesheet** — until a consumer asks.
 - **PWA APIs** — Service Worker, Push, Background Sync, Periodic Sync, Web App Manifest, Launch Handler, Window Controls Overlay.
 - **Hardware peripherals** — Web Bluetooth, WebUSB, WebHID, Web NFC, Web Serial, Web MIDI.
-- **Networking** — generic fetch wrappers, WebSocket, WebTransport, WebRTC stay out. *Revised 2026-07-10:* a **backend-contract client** (`foundation/http` `createApiClient` — wow-two envelope/ProblemDetails, swappable strategy) is IN — it's the client half of the backend SDK contract, not a generic wrapper.
+- **Networking** — generic fetch wrappers, WebSocket, WebTransport, WebRTC stay out. *Revised 2026-07-10:* a **backend-contract client** (`foundation/http` `createApiClient` — WoD envelope/ProblemDetails, swappable strategy) is IN — it's the client half of the backend SDK contract, not a generic wrapper.
 - **Workers** — Web Workers, Shared Workers, Worklets, Web Locks.
 - **Heavy media** — Web Audio, MediaSource Extensions, Encrypted Media, WebCodecs, MediaStream Recording.
 - **Web Crypto** (consumer's crypto lib).

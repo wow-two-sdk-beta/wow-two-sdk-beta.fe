@@ -19,10 +19,10 @@ return to consequential information through the affected resource, task activity
 | Assistive technology | One named landmark reachable with F8, polite and assertive live regions with batched arrivals, swipe on touch, and focus that moves to a neighbor when a focused card closes. | A screen-reader log of every announcement, the F8 hint, and focus after closing. |
 | History | Transient and retained notices, arrival times, unread marks, Mark all read, Clear all, a 200-entry cap, and Delete shared with the live toast. | Optional History button, a switch for retaining confirmations, a pause that urgent notices can break through, and a simulated snooze. |
 
-SDK source: [host and defaults](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/feedback/toastHost/ToastHost.vue#L447),
-[live region](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/feedback/toastHost/ToastHost.vue#L521),
-[notice categories](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/feedback/FeedbackBus.ts#L31),
-[history panel](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md).
+SDK source: [host and defaults](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/feedback/toastHost/ToastHost.vue#L447),
+[live region](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/feedback/toastHost/ToastHost.vue#L521),
+[notice categories](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/feedback/FeedbackBus.ts#L31),
+[history panel](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/blob/fb7fd24702bc41d5a997ae35dfe4ce9cd0e7e9f3/engineering/codebase/wow-two-sdk-beta-fe/src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md).
 Consumer example: [Ocharo Studio offsets](https://github.com/ocharo-hq/ocharo-studio/blob/bb4fd8b547fbbd09bce86224e24e922ed16d7372/engineering/codebase/ocharo-studio.frontend-services/apps/web/src/bootstrap/styles/studio.css#L665).
 
 The host promotes the next queued card as a slot frees. Announcements are queued per arrival and change,
@@ -221,20 +221,20 @@ Feature code publishes through that bus, and the shell can bind its optional His
 `NotificationCenterGroup` to the same bus. Restore retained entries for the current account or workspace
 without replaying them as new toasts. Setting `priorityDurations` gives existing unclassified publishers
 the Normal duration while features adopt their own priorities.
-[Feedback bus contract](../../codebase/wow-two-sdk-beta-fe/src/feedback/FeedbackBus.spec.md)
+[Feedback bus contract](../../codebase/wod-sdk-beta-fe/src/feedback/FeedbackBus.spec.md)
 
 The app shell can declare the following options once.
 
 ```ts
-import { createFeedbackBus } from '@wow-two-beta/fe/feedback';
-import { OverlayPosition } from '@wow-two-beta/fe/foundation/styles';
+import { createFeedbackBus } from '@wod-beta/fe/feedback';
+import { OverlayPosition } from '@wod-beta/fe/foundation/styles';
 import {
   DefaultToastPriorityDurations,
   ToastMotion,
   ToastSurface,
   ToastTimer,
   type ToastHostProps,
-} from '@wow-two-beta/fe/presentation/feedback';
+} from '@wod-beta/fe/presentation/feedback';
 
 const feedback = createFeedbackBus({ maxRetained: 200 });
 const toastOptions = {
@@ -302,10 +302,10 @@ host binding are pending. The existing GitHub Pages workflow targets the legacy 
 
 ### Preview photographs
 
-The built-in ImageGen output is cropped into [piano](../../codebase/wow-two-sdk-beta-fe/apps/playground/src/toastLab/assets/piano.webp),
-[recital](../../codebase/wow-two-sdk-beta-fe/apps/playground/src/toastLab/assets/recital.webp),
-[quartet](../../codebase/wow-two-sdk-beta-fe/apps/playground/src/toastLab/assets/quartet.webp), and
-[organ](../../codebase/wow-two-sdk-beta-fe/apps/playground/src/toastLab/assets/organ.webp).
+The built-in ImageGen output is cropped into [piano](../../codebase/wod-sdk-beta-fe/apps/playground/src/toastLab/assets/piano.webp),
+[recital](../../codebase/wod-sdk-beta-fe/apps/playground/src/toastLab/assets/recital.webp),
+[quartet](../../codebase/wod-sdk-beta-fe/apps/playground/src/toastLab/assets/quartet.webp), and
+[organ](../../codebase/wod-sdk-beta-fe/apps/playground/src/toastLab/assets/organ.webp).
 The images depict fictional performers and a concert hall.
 
 > Use case: photorealistic-natural. Create one 2-by-2 contact sheet of four original editorial concert images for

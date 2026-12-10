@@ -1,4 +1,4 @@
-# Theming — `@wow-two-beta/ui`
+# Theming — `@wod-beta/ui`
 
 How to **use a theme**, what a theme actually is, its **lifecycle** (validated vs candidate), and how to **make a new one**. Written for two readers: a human consumer wiring a theme into an app, and Claude doing the same on request ("use theme `smart-qr`", "generate a brand theme from this hue").
 
@@ -12,8 +12,8 @@ A theme is a complete set of semantic **color** tokens for **both** light and da
 
 ```ts
 // once, at your app entry (ships the .theme-* + .dark.theme-* CSS):
-import '@wow-two-beta/ui/styles.css';   // base @theme tokens + component styles
-import '@wow-two-beta/ui/themes.css';   // every curated theme as a scoped block
+import '@wod-beta/ui/styles.css';   // base @theme tokens + component styles
+import '@wod-beta/ui/themes.css';   // every curated theme as a scoped block
 ```
 
 ```html
@@ -22,11 +22,11 @@ import '@wow-two-beta/ui/themes.css';   // every curated theme as a scoped block
 <html class="theme-smart-qr dark">     <!-- dark  -->
 ```
 
-That's it. Every `--color-*` token under that subtree resolves to the theme's palette; all `@wow-two-beta/ui` components and your own Tailwind utilities (`bg-primary`, `text-muted-foreground`, …) follow automatically.
+That's it. Every `--color-*` token under that subtree resolves to the theme's palette; all `@wod-beta/ui` components and your own Tailwind utilities (`bg-primary`, `text-muted-foreground`, …) follow automatically.
 
 > **For production, prefer a `validated` id** (e.g. `smart-qr`) — it's been proven on a real app surface, so it's safe to drop into any app without rethinking. `candidate` ids are AA-proven but not yet app-validated; fine for prototypes. See [Theme lifecycle](#theme-lifecycle).
 
-> `styles.css` declares the **default** theme (`wow`) inline via `@theme`, so the library is themed out-of-the-box. You only need `themes.css` + a `theme-{id}` class to switch to a *different* theme.
+> `styles.css` declares the **default** theme (`wod`) inline via `@theme`, so the library is themed out-of-the-box. You only need `themes.css` + a `theme-{id}` class to switch to a *different* theme.
 
 ---
 
@@ -34,10 +34,10 @@ That's it. Every `--color-*` token under that subtree resolves to the theme's pa
 
 | Artifact | Subpath export | Contents |
 |---|---|---|
-| Base styles | `@wow-two-beta/ui/styles.css` | `@theme` tokens (default `wow`) + component CSS |
-| All themes (CSS) | `@wow-two-beta/ui/themes.css` | One `.theme-{id}` + `.dark.theme-{id}` block per curated theme |
-| Manifest (JSON) | `@wow-two-beta/ui/themes.json` | `{ id, name, description, tags, status, contrastAA }[]` — list/filter (incl. by `status`) without parsing CSS |
-| Engine (JS/TS) | `@wow-two-beta/ui/themes` | `THEMES`, `getTheme`, `generateTheme`, validator, emitters, OKLCH math |
+| Base styles | `@wod-beta/ui/styles.css` | `@theme` tokens (default `wod`) + component CSS |
+| All themes (CSS) | `@wod-beta/ui/themes.css` | One `.theme-{id}` + `.dark.theme-{id}` block per curated theme |
+| Manifest (JSON) | `@wod-beta/ui/themes.json` | `{ id, name, description, tags, status, contrastAA }[]` — list/filter (incl. by `status`) without parsing CSS |
+| Engine (JS/TS) | `@wod-beta/ui/themes` | `THEMES`, `getTheme`, `generateTheme`, validator, emitters, OKLCH math |
 
 Build wiring: `pnpm build` runs `tsup` → then `scripts/build-themes-css.mjs` emits `dist/themes.css` + `dist/themes.json` from the curated registry. (Filenames are flat under `dist/` — `dist/themes.css`, `dist/themes.json` — exposed via the subpaths above.)
 
@@ -83,7 +83,7 @@ Every theme carries a `status`: **`validated`** or **`candidate`**. This is the 
 
 > **Validated** starts with **one** theme: `smart-qr`. The other ~24 curated presets are **candidates** — AA-proven, ready to adopt, awaiting their first real-app validation.
 
-> **Authored candidates** sit between the two: hand-authored palettes from a drawn design direction ([`src/foundation/themes/authored.ts`](./engineering/codebase/wow-two-front-beta-sdk/src/foundation/themes/authored.ts)). Their colors are locked like a validated theme's and clear AA, but no shipping app has proven them yet, so they stay `candidate` until one does.
+> **Authored candidates** sit between the two: hand-authored palettes from a drawn design direction ([`src/foundation/themes/authored.ts`](./engineering/codebase/wod-front-beta-sdk/src/foundation/themes/authored.ts)). Their colors are locked like a validated theme's and clear AA, but no shipping app has proven them yet, so they stay `candidate` until one does.
 
 ### The validation flow — candidate → validated
 
@@ -127,7 +127,7 @@ The point: the *app* is the proving ground. A candidate becomes validated only a
 
 **Candidate (24)** — AA-proven, not yet app-validated:
 
-`wow` (default) · `midnight` · `slate` · `ocean` · `forest` · `emerald` · `sunset` · `amber` · `rose` · `crimson` · `plum` · `grape` · `lavender` · `teal` · `cyan` · `mint` · `nord` · `solarized` · `dracula` · `gruvbox` · `monokai` · `mono` · `graphite` · `sand`.
+`wod` (default) · `midnight` · `slate` · `ocean` · `forest` · `emerald` · `sunset` · `amber` · `rose` · `crimson` · `plum` · `grape` · `lavender` · `teal` · `cyan` · `mint` · `nord` · `solarized` · `dracula` · `gruvbox` · `monokai` · `mono` · `graphite` · `sand`.
 
 Enumerate at runtime instead of hard-coding:
 
@@ -135,16 +135,16 @@ Enumerate at runtime instead of hard-coding:
 import {
   THEMES, THEME_IDS, getTheme,
   validatedThemes, candidateThemes,
-} from '@wow-two-beta/ui/themes';
+} from '@wod-beta/ui/themes';
 
-THEME_IDS;                 // ['smart-qr','glass-harbor',…,'wow',…] — validated first
+THEME_IDS;                 // ['smart-qr','glass-harbor',…,'wod',…] — validated first
 getTheme('smart-qr')?.name;// 'Smart QR'
 validatedThemes();         // [smart-qr] — app-proven, prefer for production
 candidateThemes();         // the 24 curated presets — AA-proven, not app-validated
 THEMES.filter(t => t.meta.contrastAA);   // any theme that clears AA (≠ status)
 ```
 
-…or fetch the manifest (`@wow-two-beta/ui/themes.json`) — same shape (incl. `status`), no bundle cost.
+…or fetch the manifest (`@wod-beta/ui/themes.json`) — same shape (incl. `status`), no bundle cost.
 
 ---
 
@@ -216,7 +216,7 @@ SDK's own glass, and an app may set any of them on a subtree.
 Curated themes are produced from a small **seed** by the OKLCH generator — deterministic (same seed → same theme), perceptually-uniform, gamut-clamped, then validated for AA. No color library, no randomness.
 
 ```ts
-import { generateTheme, validateTheme } from '@wow-two-beta/ui/themes';
+import { generateTheme, validateTheme } from '@wod-beta/ui/themes';
 
 const brand = generateTheme({
   id: 'acme',
@@ -237,7 +237,7 @@ brand.meta.contrastAA;        // true ⇒ proven; false ⇒ inspect brand.meta.f
 **Emit CSS/JSON for a generated theme** (e.g. to ship a one-off app theme without adding it to the library registry):
 
 ```ts
-import { generateTheme, themeToCss, emitThemesManifest } from '@wow-two-beta/ui/themes';
+import { generateTheme, themeToCss, emitThemesManifest } from '@wod-beta/ui/themes';
 
 const theme = generateTheme({ id: 'acme', name: 'Acme', primaryHue: 265 });
 const css = themeToCss(theme);          // `.theme-acme { … }` + `.dark.theme-acme { … }`
@@ -255,9 +255,9 @@ const manifest = emitThemesManifest([theme]);
 
 Live generator + previewer — tune a seed (hue, neutral temp, accent mode, surface), see every token and component update in real time, read the AA verdict, and copy the seed or the emitted CSS.
 
-**URL:** https://wow-two-sdk-beta.github.io/wow-two-sdk-beta.ui/theme-studio
+**URL:** https://wod-sdk-beta.github.io/wod-sdk-beta.fe/theme-studio
 
-(Deployed alongside the [Storybook catalog](https://wow-two-sdk-beta.github.io/wow-two-sdk-beta.ui/) and the [Showcase](https://wow-two-sdk-beta.github.io/wow-two-sdk-beta.ui/showcase) on every release. Local: `pnpm --filter theme-studio dev`.)
+(Deployed alongside the [Storybook catalog](https://wod-sdk-beta.github.io/wod-sdk-beta.fe/) and the [Showcase](https://wod-sdk-beta.github.io/wod-sdk-beta.fe/showcase) on every release. Local: `pnpm --filter theme-studio dev`.)
 
 ---
 
@@ -265,9 +265,9 @@ Live generator + previewer — tune a seed (hue, neutral temp, accent mode, surf
 
 When asked to apply or create a theme in a consumer app:
 
-1. **Ensure both stylesheets are imported once** at the app entry: `@wow-two-beta/ui/styles.css` then `@wow-two-beta/ui/themes.css`.
+1. **Ensure both stylesheets are imported once** at the app entry: `@wod-beta/ui/styles.css` then `@wod-beta/ui/themes.css`.
 2. **Apply** by adding `theme-{id}` (and `dark` for dark mode) to the app's root element — don't hand-write `--color-*` overrides; the scoped block already defines all 39 tokens. (A theme is colors only — wire app fonts / surface treatments separately.)
-3. **Pick a valid id** from `@wow-two-beta/ui/themes.json` / `THEME_IDS` (`getTheme(id)` returns `undefined` for unknown ids). **For production, prefer a `validated` id** (`validatedThemes()` — currently `smart-qr`); `candidate` ids are fine for prototypes. Within either group, prefer `contrastAA: true`.
+3. **Pick a valid id** from `@wod-beta/ui/themes.json` / `THEME_IDS` (`getTheme(id)` returns `undefined` for unknown ids). **For production, prefer a `validated` id** (`validatedThemes()` — currently `smart-qr`); `candidate` ids are fine for prototypes. Within either group, prefer `contrastAA: true`.
 4. **A new brand theme** → `generateTheme({ id, name, primaryHue })` (add `neutralTemp` / `accentMode` / `surface` to taste); verify `meta.contrastAA`. Emit with `themeToCss(theme)`, or register the seed in `src/themes/registry.ts` (ships as a `candidate`) and rebuild.
 5. **Validating a theme** (candidate → validated) → adopt + refine it in the app, then sync the locked colors into `src/themes/validated.ts` with `status: ThemeStatus.Validated`. See [Theme lifecycle](#theme-lifecycle).
 6. **Never** add a color library — the OKLCH engine in `src/themes/` is the only color math we use.

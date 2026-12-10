@@ -14,7 +14,7 @@
 - **The seam is already shaped.** `useAppQuery.queryFn: (ctx: { signal }) => Promise<TRaw>` and the client's `get(url, { signal }): Promise<T>` are signal-for-signal compatible; the client throws `ApiError`, and `toApiError` passes `instanceof ApiError` through untouched. Transport→state integration needs **zero adapter code** — only a declaration convention.
 - **Beta-forever + zero-cost-for-new-products** — a new product should get typed data hooks by writing one small file per resource, no build step, no generator.
 - **Router precedent** (`Paths.ts`): SDK ships a ~40-LOC generic builder with type inference; the registry itself is app-local and never exported by the SDK. `queryKeys` is already documented as "the data-layer `paths`".
-- **Backend emits OpenAPI** (verified in source, not just docs): `wow-two-sdk.backend.beta` ships first-party `Microsoft.AspNetCore.OpenApi` 10.0.3 — `AddOpenApiDefaults()` + `MapOpenApiEndpoint()` at `/openapi/{documentName}.json`, wired inside the meta `AddApiDefaults()` and exposed when `ExposeOpenApi ?? IsDevelopment()`. The document exists for every conformant product; **no codegen tooling exists anywhere frontend-side today** (no orval/hey-api/openapi-fetch/ts-rest in any repo or doc).
+- **Backend emits OpenAPI** (verified in source, not just docs): `wod-sdk-beta.be` ships first-party `Microsoft.AspNetCore.OpenApi` 10.0.3 — `AddOpenApiDefaults()` + `MapOpenApiEndpoint()` at `/openapi/{documentName}.json`, wired inside the meta `AddApiDefaults()` and exposed when `ExposeOpenApi ?? IsDevelopment()`. The document exists for every conformant product; **no codegen tooling exists anywhere frontend-side today** (no orval/hey-api/openapi-fetch/ts-rest in any repo or doc).
 
 ## Options
 

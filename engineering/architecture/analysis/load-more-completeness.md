@@ -23,7 +23,7 @@ SDK, not only SCFD's slice. Shipped in `0.0.72`: `useLoadMore`, `cursorPaging` /
 | `EventsFeed.vue` (fe-events) on `useLoadMore` | defer | `useAdaptiveList` is deprecated, not removed; removed after this migration (it also lacks the `Show more` gate) |
 | `RunAuditPanel` → offset load more | defer | SCFD backlog "Run page" |
 | browsing state in the URL | defer | SCFD backlog "Browsing state in the URL" |
-| result snapshots for consistent search paging | defer | w2 backlog "Result snapshots for consistent paging" |
+| result snapshots for consistent search paging | defer | WoD backlog "Result snapshots for consistent paging" |
 | sticky headers in windowed tables | defer | first table with a sticky head |
 | reverse / two-way loading (chat, older at top) | skip | no consumer; a different design |
 | `VirtualScrollArea` `end-reached` | keep | a fixed-height area is the scroller `useLoadMore` already finds |

@@ -61,7 +61,7 @@ The sub-controls edit the **whole object** (`onChange({...value, url})` → `f.s
 ## Item 2 — Recursive deep-path value typing
 
 > **SHIPPED 2026-07-10 — as option (b), the typed array-row helper (item 2b).** `useFieldArray<TItem>(form, path)`
-> (`src/forms-engine/UseFieldArray.tsx`, exported from `@wow-two-beta/ui/forms-engine`): reactive `rows` + stable keys,
+> (`src/forms-engine/UseFieldArray.tsx`, exported from `@wod-beta/ui/forms-engine`): reactive `rows` + stable keys,
 > element-typed ops delegating to `form.array`, and a cast-free row field — `<array.Field index={row.index} name="…">`
 > binds `f.value` typed as `TItem['…']` (one `keyof TItem`, no recursion, no vendor `DeepKeys`). Engine-free: it composes
 > only the contract (`form.array` · `form.Field` · `form.useFormState`), so ONE implementation serves both adapters —

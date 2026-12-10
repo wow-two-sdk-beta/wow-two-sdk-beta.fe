@@ -1,8 +1,8 @@
 # Architecture
 
-> Applies the ecosystem's [wow-two-ws frontend architecture](../../../../../conventions/development/frontend/architecture/architecture.md) to `@wow-two-beta/ui`. The `wow-two-ws/conventions/` are the converging single source of truth; this doc is the SDK's local application + ESLint mechanics.
+> Applies the ecosystem's [wod-ws frontend architecture](../../../../../conventions/development/frontend/architecture/architecture.md) to `@wod-beta/ui`. The `wod-ws/conventions/` are the converging single source of truth; this doc is the SDK's local application + ESLint mechanics.
 
-The single architectural rule of `@wow-two-beta/ui`: **layered imports**.
+The single architectural rule of `@wod-beta/ui`: **layered imports**.
 
 ## Layers
 
@@ -25,20 +25,20 @@ Foundation is internally ordered (informal — not ESLint-enforced, but respecte
 
 - **`utils`** — pure helpers (`cn`, ref/event composition, polymorphic types, `tv` wrapper).
 - **`hooks`** — pure React hooks (state, refs, observers). May use `utils`.
-- **`icons`** — `<Icon>` and `Spinner`. May use `utils`. Every icon draws one stroke, `--icon-stroke` ([Icon.spec.md](../codebase/wow-two-sdk-beta-fe/src/foundation/icons/icon/Icon.spec.md#stroke)).
+- **`icons`** — `<Icon>` and `Spinner`. May use `utils`. Every icon draws one stroke, `--icon-stroke` ([Icon.spec.md](../codebase/wod-sdk-beta-fe/src/foundation/icons/icon/Icon.spec.md#stroke)).
 - **`primitives`** — headless components (Slot, Portal, FocusScope, etc.). Behavior + a11y only, no visuals beyond layout. May use `utils` + `hooks`. **This is L2.**
-- **`themes`** — OKLCH theming engine + tokens (JS at `@wow-two-beta/ui/foundation/themes`; `themes.css` / `themes.json` stay top-level).
+- **`themes`** — OKLCH theming engine + tokens (JS at `@wod-beta/ui/foundation/themes`; `themes.css` / `themes.json` stay top-level).
 - **`http`** — HTTP client helpers.
 
 ## Domain layer
 
 Pure value-types + operations — no React, no presentation. Depends only on foundation.
 
-- **`color`** — the `Gradient` union + `withStop` / `reverseStops` / `withAngle` / `withRadius`, `GradientType`; color math. Exported at `@wow-two-beta/ui/domain/color`.
+- **`color`** — the `Gradient` union + `withStop` / `reverseStops` / `withAngle` / `withRadius`, `GradientType`; color math. Exported at `@wod-beta/ui/domain/color`.
 
 ## Why the foundation rule
 
-Foundation never depending on domain/presentation keeps `utils/`, `hooks/`, `icons/`, `primitives/` standalone. They can be lifted to a `@wow-two-beta/core` package any time without touching component code.
+Foundation never depending on domain/presentation keeps `utils/`, `hooks/`, `icons/`, `primitives/` standalone. They can be lifted to a `@wod-beta/core` package any time without touching component code.
 
 ## Cross-group rule (revised 2026-05-04)
 
@@ -116,10 +116,10 @@ Spec before code. Stories cover every visual state in spec. Components without v
 
 ## Vue package
 
-`@wow-two-beta/fe` (`engineering/codebase/wow-two-sdk-beta-fe/`), the fe sdk, is the active package (npm name
-`@wow-two-beta/ui-vue` through `0.0.17`); React implementation and release are parked. Settled decisions:
+`@wod-beta/fe` (`engineering/codebase/wod-sdk-beta-fe/`), the fe sdk, is the active package (npm name
+`ui-vue` through `0.0.17`); React implementation and release are parked. Settled decisions:
 
-- Package `@wow-two-beta/fe`, `0.x.y` beta-forever — the React package's release contract; the patch sequence
+- Package `@wod-beta/fe`, `0.x.y` beta-forever — the React package's release contract; the patch sequence
   continues across the rename.
 - Vue 3.5+ `<script setup>` SFCs, not TSX — the DX gain is the point of the port.
 - Vite library mode + `@vitejs/plugin-vue` + `vite-plugin-dts` — `tsup` cannot compile SFCs.

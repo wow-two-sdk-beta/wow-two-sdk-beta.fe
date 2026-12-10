@@ -1867,7 +1867,7 @@ The cleanest path to making custom elements participate as form controls.
 
 ## 9. React / client-side ecosystem
 
-What's available in the React orbit that an UI lib consumer might combine with `@wow-two-beta/ui`. Verdicts on adoption live in `targets.md`.
+What's available in the React orbit that an UI lib consumer might combine with `@wod-beta/ui`. Verdicts on adoption live in `targets.md`.
 
 ### 9.1 React 19 features
 
@@ -2610,7 +2610,7 @@ These compete with React for "build a UI app" but make different trade-offs. UI 
 
 ## 11. Cross-framework UI ecosystem (beyond React)
 
-The wow-two ecosystem is React-first, but knowing what other framework communities ship sharpens design decisions. Each framework has its own headless/styled split.
+The WoD ecosystem is React-first, but knowing what other framework communities ship sharpens design decisions. Each framework has its own headless/styled split.
 
 ### 11.1 Vue ecosystem
 

@@ -4,7 +4,7 @@
 
 > Every capability an app frame integrates, with a verdict: ship-now, defer with a named trigger, or skip with a
 > reason. Trigger: the Events integration (2026-11-10), where the developer asked for one bar, edges and account menu
-> across every WoW2 console and Ocharo app. Sources: the eleven local frames (seven Ocharo apps, Wheelhouse, SCFD,
+> across every WoD console and Ocharo app. Sources: the eleven local frames (seven Ocharo apps, Wheelhouse, SCFD,
 > Events, FSS). Adoption: [app-frame-migration.md](../app-frame-migration.md).
 
 ## Picks

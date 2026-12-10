@@ -1,15 +1,15 @@
 name: release
 
-# React package release. Scoped to `engineering/codebase/wow-two-front-beta-sdk/` so a
-# Vue-only push never republishes `@wow-two-beta/ui`. Without this filter every push to
+# React package release. Scoped to `engineering/codebase/wod-front-beta-sdk/` so a
+# Vue-only push never republishes `@wod-beta/ui`. Without this filter every push to
 # `main` bumped and republished React with no React source change — ui-vue's first release
 # alone cost a no-op `0.0.106`. Mirrors the `paths:` block in `release-fe.yml`.
 on:
   push:
     branches: [main]
     paths:
-      - 'engineering/codebase/wow-two-front-beta-sdk/**'
-      - '!engineering/codebase/wow-two-front-beta-sdk/apps/**'
+      - 'engineering/codebase/wod-front-beta-sdk/**'
+      - '!engineering/codebase/wod-front-beta-sdk/apps/**'
   # App-only changes do not publish the parked React SDK. Workflow changes can be dispatched explicitly.
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
       version: ${{ steps.bump.outputs.version }}
     defaults:
       run:
-        working-directory: engineering/codebase/wow-two-front-beta-sdk
+        working-directory: engineering/codebase/wod-front-beta-sdk
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -41,14 +41,14 @@ jobs:
         uses: pnpm/action-setup@v6
         with:
           # version inferred from packageManager field in the nested package.json
-          package_json_file: engineering/codebase/wow-two-front-beta-sdk/package.json
+          package_json_file: engineering/codebase/wod-front-beta-sdk/package.json
 
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'pnpm'
-          cache-dependency-path: engineering/codebase/wow-two-front-beta-sdk/pnpm-lock.yaml
+          cache-dependency-path: engineering/codebase/wod-front-beta-sdk/pnpm-lock.yaml
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install
@@ -101,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="v${VERSION}"
-          BASE_URL="https://wow-two-sdk-beta.github.io/wow-two-sdk-beta.ui"
+          BASE_URL="https://wod-sdk-beta.github.io/wod-sdk-beta.fe"
 
           # Previous tag (the one before this just-pushed tag). Empty on first release.
           PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
@@ -130,7 +130,7 @@ jobs:
           }
 
           {
-            echo "Published \`@wow-two-beta/ui\` v${VERSION} to npm."
+            echo "Published \`@wod-beta/ui\` v${VERSION} to npm."
             echo
             CHANGELOG=$(
               section 'feat'     'Features'
@@ -177,7 +177,7 @@ jobs:
       - name: Upload Storybook artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: engineering/codebase/wow-two-front-beta-sdk/storybook-static
+          path: engineering/codebase/wod-front-beta-sdk/storybook-static
 
   pages:
     name: deploy Storybook

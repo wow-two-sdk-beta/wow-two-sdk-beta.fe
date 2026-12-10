@@ -1,8 +1,8 @@
 # Theming
 
-How `@wow-two-beta/ui` colors are organized, how to switch dark mode, and how consumers override tokens.
+How `@wod-beta/ui` colors are organized, how to switch dark mode, and how consumers override tokens.
 
-> All colors are defined as CSS variables inside `src/index.css` (shipped as `dist/index.css`, exposed at `@wow-two-beta/ui/styles.css`). Tailwind v4's `@theme` directive consumes them and emits matching utility classes (`bg-primary`, `text-foreground`, `border-border`, etc.).
+> All colors are defined as CSS variables inside `src/index.css` (shipped as `dist/index.css`, exposed at `@wod-beta/ui/styles.css`). Tailwind v4's `@theme` directive consumes them and emits matching utility classes (`bg-primary`, `text-foreground`, `border-border`, etc.).
 
 ---
 
@@ -106,7 +106,7 @@ Re-declare the variable in your CSS, after our import:
 
 ```css
 @import "tailwindcss";
-@import "@wow-two-beta/ui/styles.css";
+@import "@wod-beta/ui/styles.css";
 
 :root  { --color-primary: #9333ea; }   /* purple */
 .dark  { --color-primary: #a855f7; }

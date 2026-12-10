@@ -1,4 +1,4 @@
-# Handoff — `@wow-two-beta/ui`
+# Handoff — `@wod-beta/ui`
 
 *Last updated: 2026-07-13*
 
@@ -6,7 +6,7 @@ Fresh-chat handoff. Repo is GREEN and mid-way through **vector-improvement** wor
 
 ## Repo state
 
-- pkg `@wow-two-beta/ui` @ `0.0.10x` (npm; CI auto-bumps `0.0.y` per push). Code dir: `engineering/codebase/wow-two-front-beta-sdk/` (run all `pnpm` from there).
+- pkg `@wod-beta/ui` @ `0.0.10x` (npm; CI auto-bumps `0.0.y` per push). Code dir: `engineering/codebase/wod-front-beta-sdk/` (run all `pnpm` from there).
 - **3917 tests** across 3 vitest projects — per-project: `unit` 2097 · `browser` 946 · `storybook` 874, all green. `typecheck`/`lint`/`build` exit 0.
 - (superseded) 3519 tests
 - (superseded) 3223 tests

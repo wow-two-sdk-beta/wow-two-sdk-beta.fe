@@ -59,7 +59,7 @@ Scale check: 3 of 4 products' forms are ≤8 flat fields (login, set-secret, reg
 
 **Interface: Standard Schema v1 — spec-typed, never lib-typed.** `@standard-schema/spec` **1.1.0** is a types-only package ([standardschema.dev](https://standardschema.dev/), [repo](https://github.com/standard-schema/standard-schema)); vendor the ~30-line `StandardSchemaV1` type into `foundation` (spec is MIT and designed for copying) → zero runtime dep, zero peer. All three candidate libs implement it natively: zod ≥3.24/4, valibot ≥1.0, arktype ≥2.0. Both v1 engines consume it natively (tanstack built-in; house calls `~standard.validate`, which may return a Promise — the contract's `isValidating` covers async schemas for free). Consequence: **swapping validation lib is a per-form choice, invisible to the SDK.**
 
-**Default lib for wow-two apps: `zod` 4 (4.4.3)** — documented default, not a dependency:
+**Default lib for WoD apps: `zod` 4 (4.4.3)** — documented default, not a dependency:
 
 - **.NET ergonomics** — fluent chain `z.string().min(3).regex(…)` is FluentValidation muscle memory; valibot's `v.pipe(v.string(), v.minLength(3))` reads functional-first.
 - **DX / agent-codegen ubiquity** — zod is the schema lingua franca (tRPC, AI SDKs, OpenAPI codegen); in an agent-driven workflow model-generated zod is consistently idiomatic. Bundle answer inside the same lib: `zod/mini` at ~3.9 kB gz when a surface is size-critical ([pkgpulse](https://www.pkgpulse.com/guides/zod-v4-vs-arktype-vs-typebox-vs-valibot-2026)).
@@ -150,13 +150,13 @@ export interface FormEngine {
 **The seam is the import path, not a runtime registry.** React hooks can't hide behind a runtime-swappable object without breaking rules-of-hooks + tree-shaking; import-level polymorphism is the React-idiomatic adapter seam:
 
 ```
-@wow-two-beta/ui/forms-engine            ← contract types + Field/Subscribe glue + fieldErrors wiring (engine-free)
-@wow-two-beta/ui/forms-engine/tanstack   ← useAppForm over @tanstack/react-form   (optional peer)   ← DEFAULT
-@wow-two-beta/ui/forms-engine/house      ← useAppForm over the house micro-store  (zero deps)
-@wow-two-beta/ui/forms-engine/rhf        ← phase 2, on trigger (react-hook-form optional peer)
+@wod-beta/ui/forms-engine            ← contract types + Field/Subscribe glue + fieldErrors wiring (engine-free)
+@wod-beta/ui/forms-engine/tanstack   ← useAppForm over @tanstack/react-form   (optional peer)   ← DEFAULT
+@wod-beta/ui/forms-engine/house      ← useAppForm over the house micro-store  (zero deps)
+@wod-beta/ui/forms-engine/rhf        ← phase 2, on trigger (react-hook-form optional peer)
 ```
 
-- **Per-app swap point = one line.** Convention (documented, stamped by `create-repo`): apps re-export from `src/form.ts` — `export { useAppForm } from '@wow-two-beta/ui/forms-engine/tanstack';` — screens import `useAppForm` from `@/form`. Changing engines is editing that one line; no screen touches a vendor name.
+- **Per-app swap point = one line.** Convention (documented, stamped by `create-repo`): apps re-export from `src/form.ts` — `export { useAppForm } from '@wod-beta/ui/forms-engine/tanstack';` — screens import `useAppForm` from `@/form`. Changing engines is editing that one line; no screen touches a vendor name.
 - **Peer wiring** — the exact `/query` pattern: `@tanstack/react-form` added to `peerDependencies` + `peerDependenciesMeta.optional: true`; `/forms-engine/house` and the contract entry stay dep-free. `tsup` entry per subpath; `package.json` `exports` gains the three keys.
 - **ESLint boundaries** gate the peer to its adapter folder (same rule shape that fences `/router`/`/query`): only `src/formsEngine/tanstack/**` may import `@tanstack/react-form` — the leak-proofing the root CLAUDE.md already prescribes for new peers.
 - **Conformance suite** — the anti-LCD instrument: one spec file (`formEngineContract.shared.ts`) runs the full behavioral matrix (R1–R13: validateOn timing, error merge/precedence, server-error clearing, array ops, reset semantics, dirty tracking) against **every** adapter. An adapter is done when the suite is green; a contract change without a green matrix doesn't ship. This pins semantics, not just signatures — the difference between "two engines" and "two behaviors."
@@ -168,7 +168,7 @@ export interface FormEngine {
 
 ```tsx
 // src/form.ts — the app's engine pin (the only vendor-touching line in the app)
-export { useAppForm } from '@wow-two-beta/ui/forms-engine/tanstack';
+export { useAppForm } from '@wod-beta/ui/forms-engine/tanstack';
 
 const save = useAppMutation({ mutationFn: registerProduct, invalidates: () => [productKeys.list] });
 const form = useAppForm({

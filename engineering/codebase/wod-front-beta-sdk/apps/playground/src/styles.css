@@ -1,0 +1,3 @@
+/* Include the SDK utility classes used by source aliases in this app. */
+@import '@wod-beta/ui/styles.css';
+@source "../../../src";

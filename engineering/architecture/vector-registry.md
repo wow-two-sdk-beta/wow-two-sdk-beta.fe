@@ -6,7 +6,7 @@
 
 ## 1. Shipped modules (public subpaths)
 
-Concrete deliverables — each an `@wow-two-beta/ui/*` subpath export.
+Concrete deliverables — each an `@wod-beta/ui/*` subpath export.
 
 | Vector | Subpath | State | Detail |
 |---|---|---|---|

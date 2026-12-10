@@ -1,17 +1,17 @@
-# wow-two-sdk-beta.fe
+# wod-sdk-beta.fe
 
 ## What is this
 
-The fe sdk. It publishes one package, Vue `@wow-two-beta/fe` from `engineering/codebase/wow-two-sdk-beta-fe/`
-(npm name `@wow-two-beta/ui-vue` through `0.0.17`). The React package `@wow-two-beta/ui` in
-`engineering/codebase/wow-two-front-beta-sdk/` is parked and unpublished.
+The fe sdk. It publishes one package, Vue `@wod-beta/fe` from `engineering/codebase/wod-sdk-beta-fe/`
+(npm name `ui-vue` through `0.0.17`). The React package `@wod-beta/ui` in
+`engineering/codebase/wod-front-beta-sdk/` is parked and unpublished.
 Both remain intentionally pre-1.0. The active sweep is Vue; the legacy React-specific sections below apply only to React.
 
 > **Beta-forever rules**: no CHANGELOG, no PR gates, direct main releases, fix-forward when broken. Package-scoped CI auto-bumps `0.0.y`. The fe sdk release CI (`release-fe.yml`) gates types, lint, format, tests, build and the actual packed consumer; the legacy React workflow and guidance remain separate.
 
 ## Vue sweep scope
 
-- The active conventions sweep targets `engineering/codebase/wow-two-sdk-beta-fe/` (`@wow-two-beta/fe`).
+- The active conventions sweep targets `engineering/codebase/wod-sdk-beta-fe/` (`@wod-beta/fe`).
 - React implementation and release are parked; the React-specific guidance below does not override the Vue sweep.
 - Vue source follows the workspace frontend conventions; instance API contracts live in adjacent `*.spec.md` files.
 - Vue tests and executable demos live under `tests/` and `apps/playground/`; do not add colocated React stories.
@@ -50,7 +50,7 @@ Each domain may co-locate non-component utility files alongside its component fo
 
 These files are not exported from the domain barrel — they're consumed by the domain's components only. The "internal" signal is "absent from `index.ts`", not file naming.
 
-The `*Extensions.ts` postfix is borrowed from .NET extension methods — files of this shape extend an existing type with utilities. Most JS libs use camelCase for utilities; we deliberately diverge for consistency with the broader wow-two ecosystem (which is .NET-heavy).
+The `*Extensions.ts` postfix is borrowed from .NET extension methods — files of this shape extend an existing type with utilities. Most JS libs use camelCase for utilities; we deliberately diverge for consistency with the broader WoD ecosystem (which is .NET-heavy).
 
 ## Per-component pattern
 
@@ -112,9 +112,9 @@ Templates exist at [`engineering/architecture/templates/component-standard.md`](
 
 ## Theming
 
-- "Use theme X" / generate a brand theme → **[`THEMES.md`](./THEMES.md)** (token contract, curated ids, `generateTheme` seed, how to apply: import `@wow-two-beta/ui/themes.css` + add `theme-{id}` & `dark`).
+- "Use theme X" / generate a brand theme → **[`THEMES.md`](./THEMES.md)** (token contract, curated ids, `generateTheme` seed, how to apply: import `@wod-beta/ui/themes.css` + add `theme-{id}` & `dark`).
 - Themes carry a `validated | candidate` status — `validated` (e.g. `smart-qr`) is app-proven and safe for production; `candidate` is AA-proven but not yet app-validated. Prefer `validated` for real apps. Full lifecycle in `THEMES.md`.
-- Engine lives in `src/themes/` (OKLCH, no color library); ships at `@wow-two-beta/ui/themes` + `themes.css` + `themes.json`. [Studio](https://wow-two-sdk-beta.github.io/wow-two-sdk-beta.ui/theme-studio).
+- Engine lives in `src/themes/` (OKLCH, no color library); ships at `@wod-beta/ui/themes` + `themes.css` + `themes.json`. [Studio](https://wod-sdk-beta.github.io/wod-sdk-beta.fe/theme-studio).
 
 ## Working rules
 

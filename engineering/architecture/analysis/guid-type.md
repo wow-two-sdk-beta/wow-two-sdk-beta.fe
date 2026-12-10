@@ -2,7 +2,7 @@
 
 *Last updated: 2026-07-11*
 
-A branded-string `Guid` for `@wow-two-beta/ui` that mirrors the backend `System.Guid` 1:1 — same wire shape, plus `.NET 9`-style static creation including **UUIDv7** (`Guid.createV7()` ↔ `Guid.CreateVersion7()`) for client-generated, time-ordered ids that pair with optimistic inserts. This analysis fixes the representation, the API, where it lives, and whether to pull a library.
+A branded-string `Guid` for `@wod-beta/ui` that mirrors the backend `System.Guid` 1:1 — same wire shape, plus `.NET 9`-style static creation including **UUIDv7** (`Guid.createV7()` ↔ `Guid.CreateVersion7()`) for client-generated, time-ordered ids that pair with optimistic inserts. This analysis fixes the representation, the API, where it lives, and whether to pull a library.
 
 ---
 
@@ -108,7 +108,7 @@ Notes:
 
 ## 4. Location + naming
 
-**`src/foundation/identifiers/Guid.ts`**, barrel `index.ts`, subpath **`@wow-two-beta/ui/foundation/identifiers`**.
+**`src/foundation/identifiers/Guid.ts`**, barrel `index.ts`, subpath **`@wod-beta/ui/foundation/identifiers`**.
 
 - **New foundation sibling `identifiers/`**, alongside `http` / `storage` / `resilience`. A concept-noun folder (matching those siblings) leaves room for future branded ids (`Slug`, `ShortId`) without a rename — cleaner than a single-type `foundation/guid/`.
 - Not in `foundation/http/` next to `DateBrands`: id **creation** (`createV7`) is not an HTTP concern — it drives optimistic inserts + React keys independent of any request. The brand is wire-adjacent but the factory is not.
@@ -178,8 +178,8 @@ function createV7(timestamp?: number | Temporal.Instant): Guid {
 The real reason a **client-generated** v7 id matters — it lets an optimistic row carry its *final* id before the server round-trips, so the React key is stable across the optimistic → confirmed swap and the row lands in the correct sort slot immediately.
 
 ```typescript
-import { Guid } from '@wow-two-beta/ui/foundation/identifiers';
-import { useOptimisticMutation } from '@wow-two-beta/ui/query';
+import { Guid } from '@wod-beta/ui/foundation/identifiers';
+import { useOptimisticMutation } from '@wod-beta/ui/query';
 
 function useCreateCode() {
   return useOptimisticMutation<CodeDto, CreateUpdateCodeApiRequest>({

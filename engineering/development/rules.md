@@ -1,8 +1,8 @@
-# wow-two-sdk-beta.fe — Engineering Rules
+# wod-sdk-beta.fe — Engineering Rules
 
 *Last updated: 2026-11-28*
 
-> Working rules for agents in this repo — repo-specific deltas only. Shared rules: wow-two-ws/conventions/.
+> Working rules for agents in this repo — repo-specific deltas only. Shared rules: wod-ws/conventions/.
 > Planning: [`backlog.md`](../planning/backlog.md) and the newest [`version-track/`](../planning/version-track/) folder.
 
 ## Scope
@@ -41,7 +41,7 @@
 
 ## Pre-push gate
 
-- Before any push touching `engineering/codebase/wow-two-sdk-beta-fe/`, run `pnpm gate` in the package directory. It
+- Before any push touching `engineering/codebase/wod-sdk-beta-fe/`, run `pnpm gate` in the package directory. It
   runs the `release-fe` validation in Docker as CI does (Playwright image, `CI=true`): install, typecheck,
   lint, format, tests, build, playground build, playground smoke (430x900) and the packed consumer.
 - It shows what the Mac cannot: Firefox, forced-colors Chromium, `hover: none` left behind by touch emulation, WebKit

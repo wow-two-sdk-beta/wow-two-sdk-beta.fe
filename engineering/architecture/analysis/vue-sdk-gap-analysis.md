@@ -2,7 +2,7 @@
 
 *Last updated: 2026-09-29*
 
-> What `@wow-two-beta/ui-vue` lacks after the published `0.0.7` sweep — missing components, shallow families and
+> What `ui-vue` lacks after the published `0.0.7` sweep — missing components, shallow families and
 > small defects — ranked for the gap-close iteration in [`v0.1`](../../planning/version-track/v0.1/v0.1.md).
 > React is out of scope; the React package is parked.
 >

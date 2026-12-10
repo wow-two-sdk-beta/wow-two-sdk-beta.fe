@@ -24,7 +24,7 @@ Answered thread by thread, then I codify the doctrine + launch the completeness 
 
 ```tsx
 // src/form.ts — the ONE vendor-touching line in the app
-export { useAppForm } from '@wow-two-beta/ui/forms-engine/tanstack';
+export { useAppForm } from '@wod-beta/ui/forms-engine/tanstack';
 
 // ProductForm.schema.ts — validation is OPTIONAL; zod is already fluent where it belongs
 export const ProductSchema = z.object({ slug: z.string().min(1, 'Required'), name: z.string().min(1) });
@@ -109,7 +109,7 @@ Completeness map done: **51 capabilities → 28 shipped · 6 ship-now · 5 defer
 | defer (named trigger) | 5 — async-field-validation · warnings channel · i18n→P6 · autosave→W2-c · devtools |
 | skip (userland / other-module) | 12 — incl. schema-driven field-gen + `subForm`, deliberately rejected |
 
-Full map: [forms-completeness.md](workbench/wow-two-sdk-beta/wow-two-sdk-beta.ui/docs/analysis/forms-completeness.md).
+Full map: [forms-completeness.md](engineering/architecture/analysis/forms-completeness.md).
 
 ---
 

@@ -2,7 +2,7 @@
 
 *Last updated: 2026-07-07*
 
-> State + remaining backlog for the frontend doc/enum convention sweep on `@wow-two-beta/ui`.
+> State + remaining backlog for the frontend doc/enum convention sweep on `@wod-beta/ui`.
 > The **Done** work is committed + pushed. This file lists what's **Left**, with rule + detection + recommendation per nit class, so the next chat can pick up without re-deriving.
 
 ## Done (pushed)

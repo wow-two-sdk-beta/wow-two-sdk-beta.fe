@@ -15,7 +15,7 @@
 | **Forms engine** | TanStack Form `1.33.1` MIT (pub 07-09) · react-hook-form `7.81.0` MIT (pub 07-10) | **wrap-as-peer** → `/forms-engine`, TanStack Form | Controlled-first + Standard Schema native fits `FormControlContext`/`FormField`; RHF's register/ref model fights controlled SDK inputs; 3rd TanStack peer = stack consistency; house add = `ProblemDetails.errors`→field mapping | **Wave 2** (#5, E#2) |
 | **Drag & drop** | `@dnd-kit/core` `6.3.1` MIT (**pub 2024-12 — stale 19 mo**) · `@dnd-kit/react` `0.5.0` MIT (active, pre-1.0) · `@atlaskit/pragmatic-drag-and-drop` `2.0.1` Apache-2.0 (pub 06-17) | **wrap-as-peer** → `/dnd`, **pragmatic-d&d primary** (⚠ diverges from §10.2 — see §4) | Wrap-don't-build stands; but dnd-kit's stable core is unmaintained and its successor is 0.x, while pragmatic is active, tiny (~4.7 kB core), Trello/Jira-proven; house API absorbs its DIY a11y (keyboard alternative + `AnnouncementFn`) | LATER — first SortableList/Kanban consumer (§2.15); re-verify libs at trigger |
 | **Virtualization** | `@tanstack/react-virtual` `3.14.5` MIT (pub 06-30) · `virtua` `0.49.2` MIT (active, 0.x) | **internal-dep** → `@tanstack/react-virtual` (agree §10.3 wrap; shape refined — see §4) | Headless ~4 kB hook consumed *inside* Table/Listbox/Combobox — floating-ui pattern, not an app-level peer; virtua rejected: 0.x + component-shaped DOM (fights house styling) | **P6** — Table batch 6, large-list Listbox/Select (§2.10) |
-| **Tables (beyond shipped)** | `@tanstack/react-table` `8.21.3` MIT (pub 07-09) | core: **build-own (done)** — keep `dataTable`/`dataGrid` · companion: **wrap-companion** TanStack Table | Shipped components already carry the §4 delegate surface; spreadsheet-grade (column virtual, pinning, grouping, cell edit) re-implements TanStack Table — wrap it in `@wow-two-beta/ui-grid` instead | §8 trigger — haven needs spreadsheet-grade editing |
+| **Tables (beyond shipped)** | `@tanstack/react-table` `8.21.3` MIT (pub 07-09) | core: **build-own (done)** — keep `dataTable`/`dataGrid` · companion: **wrap-companion** TanStack Table | Shipped components already carry the §4 delegate surface; spreadsheet-grade (column virtual, pinning, grouping, cell edit) re-implements TanStack Table — wrap it in `@wod-beta/ui-grid` instead | §8 trigger — haven needs spreadsheet-grade editing |
 | **State management** | `zustand` `5.0.14` MIT (prism ×5 stores + whiteout already on it) · `jotai` `2.20.1` MIT | **skip module — bless zustand consumer-side** | No benchmark stack bundles a state lib (E#26); SDK ships a zustand-`StateStorage`-shaped persist adapter over `StorageBroker` in storage v2 — structural interface, **zero dep**; jotai: zero product usage | **Wave 2** (#7 storage v2) |
 | **Animation / springs** | `motion` `12.42.2` MIT (active) | **build-own** — CSS + WAAPI `useFlip`/`<AnimatedLayout>` (agree §10.4) | FLIP consumers (§2.8) are bounded list/indicator reflows — WAAPI + View Transitions cover them; motion's ~30 kB+ React runtime unjustified; escape hatch: `motion/mini` (~5 kB WAAPI subset) only if a real spring consumer (Sheet momentum) lands | **P6** — layout-animation targets |
 | **Charts** | `recharts` `3.9.2` MIT (pub 07-04) · visx (`@visx/*` `4.0.0` MIT, modular) · `echarts` `6.1.0` Apache-2.0 | **wrap-companion** → `ui-charts`, Recharts v3 primary | v3 fixed React-19/internals debt; declarative composition matches house component style; house add = token bridge (CSS vars → series colors, prism `usePlanPalette` precedent); visx = fallback for bespoke viz; echarts skip (canvas/imperative + bundle) | §8 trigger — haven dashboard |
@@ -38,7 +38,7 @@
 
 ### 1. TanStack Form → `/forms-engine` — Wave 2
 
-Subpath `@wow-two-beta/ui/forms-engine`; `@tanstack/react-form` as optional peer (exact `/query` pattern), every other entry stays form-lib-free.
+Subpath `@wod-beta/ui/forms-engine`; `@tanstack/react-form` as optional peer (exact `/query` pattern), every other entry stays form-lib-free.
 House API: `useAppForm` binds field state into the existing `FormControlContext`/`FormField` (label/error/describedBy auto-wired), Standard Schema pass-through, and `ApiError.problem.errors` → per-field errors — the .NET validation contract closed end-to-end.
 Deletes the ~500 LOC of `useState` form glue in wheelhouse/secrets-vault/smart-qr/transcript-forge; validators remain the consumer's (§9 lock respected).
 
@@ -50,17 +50,17 @@ Unblocks §2.10 NEXT and the large-list Select/Combobox cases without consumers 
 
 ### 3. pragmatic-drag-and-drop → `/dnd` — LATER, first sortable consumer
 
-Subpath `@wow-two-beta/ui/dnd`; `@atlaskit/pragmatic-drag-and-drop` (+ its hitbox/auto-scroll addons) as optional peers.
+Subpath `@wod-beta/ui/dnd`; `@atlaskit/pragmatic-drag-and-drop` (+ its hitbox/auto-scroll addons) as optional peers.
 House API: `useSortable`/`useDropTarget` + `<SortableList>` recipe; SDK supplies the a11y the lib leaves DIY — keyboard move mode, `AnnouncementFn` live region (§4 delegate), drop indicators from house tokens.
 Feeds SortableList reflow, KanbanBoard, DataGrid row reorder (§2.8 FLIP consumers). Re-verify candidates at trigger — if `@dnd-kit/react` has reached 1.0 by then, re-run this comparison.
 
-### 4. TanStack Table → `@wow-two-beta/ui-grid` companion — §8 trigger
+### 4. TanStack Table → `@wod-beta/ui-grid` companion — §8 trigger
 
 Separate package (heavy component domain); `@tanstack/react-table` as peer, house `DataGrid` rendering layer on top.
 House API: same §4 delegate names (`KeySelector`, `Comparator`, `CellRenderer`…) mapped onto TanStack column defs, so upgrading from core `dataGrid` to `ui-grid` is a prop-compatible swap.
 Only build when haven (or a product) demands pinning/grouping/edit-in-cell — core DataTable/DataGrid stay own and sufficient.
 
-### 5. Recharts v3 → `@wow-two-beta/ui-charts` companion — §8 trigger (haven dashboard)
+### 5. Recharts v3 → `@wod-beta/ui-charts` companion — §8 trigger (haven dashboard)
 
 Separate package; `recharts` as peer; wrap the 6–8 chart shapes products need (line/area/bar/pie/stat-spark) as house components.
 House API: theme bridge reading the 24 semantic tokens → series palette (prism `usePlanPalette` precedent), `ValueFormatter` delegates for axes/tooltips (locale-aware via `useLocaleFormatters`), empty/loading/error states from core.

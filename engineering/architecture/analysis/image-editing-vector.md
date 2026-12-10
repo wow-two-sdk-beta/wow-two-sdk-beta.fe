@@ -8,7 +8,7 @@ reset, bounded undo/redo, keyboard-labelled controls, caller busy/error states, 
 intents. Values live in `src/domain/imageEditing`; `presentation/forms/imageEditor` composes the existing crop engine.
 No pixel-processing dependency or network client is loaded by this surface.
 
-Backend counterpart already exists: `WoW2.Sdk.Backend.Beta` `Media.Images.IImageService`, implemented with SkiaSharp.
+Backend counterpart already exists: `WoD.Sdk.Beta.Be` `Media.Images.IImageService`, implemented with SkiaSharp.
 The host owns original/derivative lineage, organization authorization, limits, uploads and approval. Background removal
 is an explicit service capability, not simulated by color erasure. Its engine/model provenance belongs to the adapter.
 

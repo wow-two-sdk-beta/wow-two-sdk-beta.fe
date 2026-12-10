@@ -3,16 +3,13 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-/** Earlier npm names of the fe sdk; their published versions stay in its patch sequence. */
-export const PREVIOUS_NAMES = ["@wow-two-beta/ui-vue"];
-
 const PATCH = /^0\.0\.(0|[1-9]\d*)$/;
 
 const isPatch = (version) => PATCH.exec(version)?.[0] === version;
 
 /**
- * Beta-forever patch sequence: one past the highest of the local version and every version published
- * under any of the package's npm names, so neither a rename nor a failed Git update restarts or reuses it.
+ * Beta-forever patch sequence: one past the highest of the local version and every published version,
+ * so neither a rename nor a failed Git update restarts or reuses it.
  */
 export function nextFeVersion(localVersion, publishedVersionLists) {
   if (!isPatch(localVersion))
@@ -68,14 +65,7 @@ if (
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   const manifest = JSON.parse(readFileSync("package.json", "utf8"));
-  const names = [
-    manifest.name,
-    ...PREVIOUS_NAMES.filter((name) => name !== manifest.name),
-  ];
   console.log(
-    nextFeVersion(
-      manifest.version,
-      names.map((name) => publishedVersions(name)),
-    ),
+    nextFeVersion(manifest.version, [publishedVersions(manifest.name)]),
   );
 }

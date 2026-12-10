@@ -1,15 +1,15 @@
 name: release-fe
 
-# fe sdk release (`@wow-two-beta/fe`, the Vue package). Mirrors `release.yml` (the parked React
-# package) but is scoped to `engineering/codebase/wow-two-sdk-beta-fe/` via the `paths:` filter
-# below, so a React-only push never publishes `@wow-two-beta/fe` and vice versa. Tags carry an
-# `fe-v` prefix (`ui-vue-v` up to 0.0.17, under the old npm name `@wow-two-beta/ui-vue`) so the
+# fe sdk release (`@wod-beta/fe`, the Vue package). Mirrors `release.yml` (the parked React
+# package) but is scoped to `engineering/codebase/wod-sdk-beta-fe/` via the `paths:` filter
+# below, so a React-only push never publishes `@wod-beta/fe` and vice versa. Tags carry an
+# `fe-v` prefix (`ui-vue-v` up to 0.0.17, under the old npm name `ui-vue`) so the
 # two packages' tag namespaces never collide.
 on:
   push:
     branches: [main]
     paths:
-      - 'engineering/codebase/wow-two-sdk-beta-fe/**'
+      - 'engineering/codebase/wod-sdk-beta-fe/**'
       - '.github/workflows/release-fe.yml'
       - '.github/scripts/fe-release-version*'
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
       version: ${{ steps.bump.outputs.version }}
     defaults:
       run:
-        working-directory: engineering/codebase/wow-two-sdk-beta-fe
+        working-directory: engineering/codebase/wod-sdk-beta-fe
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -45,14 +45,14 @@ jobs:
         uses: pnpm/action-setup@v6.1.0
         with:
           # version inferred from packageManager field in the nested package.json
-          package_json_file: engineering/codebase/wow-two-sdk-beta-fe/package.json
+          package_json_file: engineering/codebase/wod-sdk-beta-fe/package.json
 
       - name: Setup Node
         uses: actions/setup-node@v7.0.0
         with:
           node-version: '24'
           cache: 'pnpm'
-          cache-dependency-path: engineering/codebase/wow-two-sdk-beta-fe/pnpm-lock.yaml
+          cache-dependency-path: engineering/codebase/wod-sdk-beta-fe/pnpm-lock.yaml
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -73,7 +73,7 @@ jobs:
         run: pnpm test
 
       # Next patch = one past the highest of package.json and every version npm holds under
-      # `@wow-two-beta/fe` or the old name `@wow-two-beta/ui-vue`, so the rename never restarts it.
+      # `@wod-beta/fe`; package.json carries the version line across a package rename.
       - name: Bump patch version
         id: bump
         run: |
@@ -81,7 +81,7 @@ jobs:
           VERSION=$(node ../../../.github/scripts/fe-release-version.mjs)
           pnpm version "$VERSION" --no-git-tag-version
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "::notice::Releasing @wow-two-beta/fe v$VERSION"
+          echo "::notice::Releasing @wod-beta/fe v$VERSION"
 
       - name: Build
         run: pnpm build
@@ -127,8 +127,8 @@ jobs:
           set -euo pipefail
           TAG="fe-v${VERSION}"
 
-          # Previous fe tag (the one before this just-pushed tag); `ui-vue-v*` covers releases before
-          # the rename. `--match` keeps the React package's `v*` tags out. Empty on first release.
+          # Previous fe tag (the one before this just-pushed tag); `ui-vue-v*` covers releases through
+          # 0.0.17. `--match` keeps the React package's `v*` tags out. Empty on first release.
           PREV=$(git describe --tags --abbrev=0 --match 'fe-v*' --match 'ui-vue-v*' "${TAG}^" 2>/dev/null || true)
           if [ -n "$PREV" ]; then
             RANGE="${PREV}..HEAD"
@@ -157,7 +157,7 @@ jobs:
           }
 
           {
-            echo "Published \`@wow-two-beta/fe\` v${VERSION} to npm."
+            echo "Published \`@wod-beta/fe\` v${VERSION} to npm."
             echo
             CHANGELOG=$(
               section 'feat'     'Features'

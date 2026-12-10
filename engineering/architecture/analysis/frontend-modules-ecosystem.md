@@ -2,7 +2,7 @@
 
 *Last updated: 2026-07-10*
 
-> **Question**: beyond components + `/router` + `/query`, what app-infrastructure modules should `@wow-two-beta/ui` ship so a new product gets advanced functionality at zero cost?
+> **Question**: beyond components + `/router` + `/query`, what app-infrastructure modules should `@wod-beta/ui` ship so a new product gets advanced functionality at zero cost?
 >
 > **Method**: benchmark against what leading stacks bundle — Next.js app conventions (minus SSR), Remix utils, TanStack ecosystem (Query/Router/Form/Virtual/Devtools/Pacer/DB), RedwoodJS & Blitz app layers, Wasp, shadcn ecosystem add-ons (sonner/cmdk/vaul/RHF-zod `<Form>`/blocks), react-admin & refine provider architecture, Vercel platform SDKs (analytics / speed-insights / flags / toolbar) — then verdict each space against [`ui-philosophy/targets.md`](./ui-philosophy/targets.md).
 >

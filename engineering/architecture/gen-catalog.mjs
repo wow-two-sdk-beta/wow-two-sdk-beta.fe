@@ -10,9 +10,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SRC = path.join(HERE, '../codebase/wow-two-front-beta-sdk/src');
+const SRC = path.join(HERE, '../codebase/wod-front-beta-sdk/src');
 const OUT = path.join(HERE, 'component-catalog.md');
-const LINK = '../codebase/wow-two-front-beta-sdk/src'; // from this doc back to the source
+const LINK = '../codebase/wod-front-beta-sdk/src'; // from this doc back to the source
 
 const GROUPS = ['actions', 'display', 'feedback', 'forms', 'layout', 'nav', 'overlays'];
 
@@ -132,7 +132,7 @@ for (const g of GROUPS) {
   const dirs = componentDirs(path.join(SRC, 'presentation', g));
   total += dirs.length;
   body += `\n### presentation/${g}\n\n`;
-  body += `\`import { … } from '@wow-two-beta/ui/presentation/${g}'\` · ${dirs.length} components\n\n`;
+  body += `\`import { … } from '@wod-beta/ui/presentation/${g}'\` · ${dirs.length} components\n\n`;
   body += `| Component | Purpose |\n|---|---|\n`;
   for (const d of dirs) {
     const { name, purpose } = extract(d);
@@ -142,7 +142,7 @@ for (const g of GROUPS) {
 }
 const prims = componentDirs(path.join(SRC, 'foundation', 'primitives'));
 body += `\n### foundation/primitives\n\n`;
-body += `\`import { … } from '@wow-two-beta/ui/foundation/primitives'\` · ${prims.length} primitives (L2 headless)\n\n`;
+body += `\`import { … } from '@wod-beta/ui/foundation/primitives'\` · ${prims.length} primitives (L2 headless)\n\n`;
 body += `| Primitive | Purpose |\n|---|---|\n`;
 for (const d of prims) {
   const { name, purpose } = extract(d);
@@ -153,7 +153,7 @@ const header = `# Component Catalog
 
 *Last updated: 2026-07-13*
 
-Every shipped component in \`@wow-two-beta/ui\`, grouped by presentation group + foundation primitives. Import from the group **subpath** (tree-shakes to just that slice); each name links to its source folder (spec + stories live there).
+Every shipped component in \`@wod-beta/ui\`, grouped by presentation group + foundation primitives. Import from the group **subpath** (tree-shakes to just that slice); each name links to its source folder (spec + stories live there).
 
 **${total + prims.length} entries** — ${total} presentation components across ${GROUPS.length} groups + ${prims.length} foundation primitives (L2 headless).
 
@@ -161,7 +161,7 @@ Every shipped component in \`@wow-two-beta/ui\`, grouped by presentation group +
 
 - **Derived, not hand-maintained.** This file is generated from the component folders (\`src/{layer}/{group}/{component}/\`) by [\`gen-catalog.mjs\`](./gen-catalog.mjs). Regenerate after adding/removing a component: \`node engineering/architecture/gen-catalog.mjs\`. Never hand-edit rows — they drift.
 - **Row** = one component folder. **Name** = its \`*.spec.md\` h1 (or PascalCase folder). **Purpose** = the spec's \`## Purpose\` line; spec-less components carry a hand-authored one-liner in the generator's \`OVERRIDES\` map.
-- **Import from the group subpath**, not the package root: \`@wow-two-beta/ui/presentation/{group}\` (or \`/foundation/primitives\`). Deep single-component paths are not public API.
+- **Import from the group subpath**, not the package root: \`@wod-beta/ui/presentation/{group}\` (or \`/foundation/primitives\`). Deep single-component paths are not public API.
 - A component lands here once its folder ships \`{Name}.tsx\` + \`index.ts\`; its stories live under \`tests/stories/\`.
 
 ---

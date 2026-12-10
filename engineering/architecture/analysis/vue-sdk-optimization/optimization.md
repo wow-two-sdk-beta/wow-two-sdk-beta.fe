@@ -59,11 +59,11 @@ Deterministic scale regressions cover a 12,000-node tree, 30,000-action history 
 
 ## CI diagnosis and correction
 
-The failed Vue release inspected during the audit was [run 34718320600](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.ui/actions/runs/34718320600), workflow run 8, commit `efaa23d6678b78524151571b004a8b1764cc3765`. Its typecheck reported missing `JsonEditorHelpers`, `JsonEditorContext`, `PdfViewer.vue`, `Fab.vue` and `Fab.variants`. The Git tree at that commit still recorded legacy uppercase spellings. macOS resolved local files while Linux rejected the imports. The job failed before npm publication; this run does not establish a credential problem.
+The failed Vue release inspected during the audit was [run 34718320600](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/actions/runs/34718320600), workflow run 8, commit `efaa23d6678b78524151571b004a8b1764cc3765`. Its typecheck reported missing `JsonEditorHelpers`, `JsonEditorContext`, `PdfViewer.vue`, `Fab.vue` and `Fab.variants`. The Git tree at that commit still recorded legacy uppercase spellings. macOS resolved local files while Linux rejected the imports. The job failed before npm publication; this run does not establish a credential problem.
 
 The earlier local implementation commit `3ae7df7` records the case-only renames. The new capability gate additionally verifies imports against exact filenames and checks Git's index for missing case-only renames. Two host-independent regressions prevent this macOS/Linux discrepancy from recurring.
 
-The successful Vue release inspected during the audit was [run 31788268470](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.ui/actions/runs/31788268470), August 14, before the later failed releases. These observations predate the owner's implementation push on September 14; they do not establish the status of the newly triggered runs.
+The successful Vue release inspected during the audit was [run 31788268470](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/actions/runs/31788268470), August 14, before the later failed releases. These observations predate the owner's implementation push on September 14; they do not establish the status of the newly triggered runs.
 
 Release changes:
 
@@ -74,7 +74,7 @@ Release changes:
 - Keep Vue and React concurrency groups separate. A shared group can evict a pending run from the other package because GitHub retains only one pending run per group.
 - Exclude React app-only edits from automatic React publication. React package behavior/release upgrades and its legacy advisory test workflow remain parked; its existing automatic test retry is not used by the gated Vue release.
 
-September 15 follow-up: [run 34932447116](https://github.com/wow-two-sdk-beta/wow-two-sdk-beta.ui/actions/runs/34932447116)
+September 15 follow-up: [run 34932447116](https://github.com/wod-sdk-beta/wod-sdk-beta.fe/actions/runs/34932447116)
 at `f6c396c` failed in typechecking before publication. Playground state tests import `theme.ts`, whose public theme
 subpath resolved to `dist`; the test TypeScript configuration lacked the playground's source aliases. Existing local
 build output masked the dependency. A temporary package copy without `dist` reproduced both CI diagnostics and two
@@ -97,8 +97,8 @@ Workflow YAML and all shell step syntax pass; three release-version helper tests
 is not verified. Before pushing this change, the owner must authorize the package-side trusted publisher:
 
 - Provider: GitHub Actions.
-- Organization: `wow-two-sdk-beta`.
-- Repository: `wow-two-sdk-beta.ui`.
+- Organization: `wod-sdk-beta`.
+- Repository: `wod-sdk-beta.fe`.
 - Workflow: `release-vue.yml`.
 - Environment: empty (the workflow declares none).
 - Direct `npm publish`: allowed, matching the existing automatic release flow.
@@ -120,7 +120,7 @@ No npm settings or GitHub secrets were changed. Creating this trust still requir
 - September 15 correction: `vue-tsc` and all 1,774 unit/DOM/SSR plus 30 Chromium tests passed in the temporary copy
   without `dist`. Full `pnpm typecheck` (including the Git-index gate and 407 SFCs), ESLint and changed-config formatting
   passed in the SDK checkout. The temporary copy reused installed dependencies; it was not a fresh dependency install.
-- GitHub run `34998940096`, attempt 2, passed every hosted gate and published `@wow-two-beta/ui-vue@0.0.6`
+- GitHub run `34998940096`, attempt 2, passed every hosted gate and published `ui-vue@0.0.6`
   through npm trusted publishing. The public tarball has signed provenance and integrity
   `sha512-n14JnUL46s4VZljI8qZkn8uEoBbmPHAoN2cXhrKFWz9qCX7yhXbPN/Xt59hgXM/OPsl3LGXRbc+AnV9PwhQRLA==`.
   Release commit `e2ca132`, tag `ui-vue-v0.0.6` and the matching GitHub release are published.

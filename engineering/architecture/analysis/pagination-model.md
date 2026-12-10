@@ -2,7 +2,7 @@
 
 *Last updated: 2026-07-11*
 
-Design for the paginated-response shape `@wow-two-beta/ui` ships: not one monolithic `PageDto`, but a set of small single-concern interfaces that concrete page types compose. Grounded in the current query hooks, the real product/backend contracts (every one read + cited below), and the frontend/backend model conventions. Owner intent: page size, cursor/token, total count, and optional query timing are each their own composable; `Page<T>` (offset) and `TokenPage<T>` (cursor) are built from them.
+Design for the paginated-response shape `@wod-beta/ui` ships: not one monolithic `PageDto`, but a set of small single-concern interfaces that concrete page types compose. Grounded in the current query hooks, the real product/backend contracts (every one read + cited below), and the frontend/backend model conventions. Owner intent: page size, cursor/token, total count, and optional query timing are each their own composable; `Page<T>` (offset) and `TokenPage<T>` (cursor) are built from them.
 
 **Naming decided (owner 2026-07-11) — rework the tables below to this when built (v0.1 iter 5):** use the **`IHas*`** interface prefix (`IHasPageSize`, `IHasTotalCount`, `IHasQueryTiming`, …). The token composable is **generic**: `IHasPageToken<TToken>` (default `TToken = string`) — so a token may be `string`, `number`, an id, or any opaque cursor type. `TokenPage<T, TToken>` carries it through.
 
@@ -20,7 +20,7 @@ The two paging hooks are **fully generic over the page shape** — the SDK ships
 
 ### 1b. The envelope does NOT model pages
 
-- `ApiResponse<T> = { data: T }` (`src/foundation/http/ApiResponse.ts:2`) — success wrapper only. `wowTwoEnvelope.unwrap` strips `.data` (`Envelope.ts:34`); the client returns the inner `T` (here `TPage`). `ProblemDetails` is the error channel. **No page/paged/cursor/offset/totalCount type exists anywhere in `src/`** (grep-confirmed — only the UI `presentation/nav/pagination/Pagination.tsx` component, unrelated, and the test fixtures).
+- `ApiResponse<T> = { data: T }` (`src/foundation/http/ApiResponse.ts:2`) — success wrapper only. `wodEnvelope.unwrap` strips `.data` (`Envelope.ts:34`); the client returns the inner `T` (here `TPage`). `ProblemDetails` is the error channel. **No page/paged/cursor/offset/totalCount type exists anywhere in `src/`** (grep-confirmed — only the UI `presentation/nav/pagination/Pagination.tsx` component, unrelated, and the test fixtures).
 
 ### 1c. Real product + backend shapes — nobody paginates yet
 
@@ -34,8 +34,8 @@ Every list endpoint across all three products returns a **plain, unpaged array**
 
 Findings:
 - **Paradigm today: neither offset nor cursor — unbounded arrays.** No `Skip`/`Take`, no `pageSize`, no `totalCount`, no cursor/token in any of the 94 (wheelhouse) / 195 (smart-qr) / 109 (secrets-vault) `.cs` files, nor in the frontend `types.ts`. `searchSecrets` is the closest to a list query and it carries only **filter** params (`ns`, `key`), no paging.
-- **The one `limit`** is wheelhouse's GitHub-releases passthrough `GetReleasesAsync(string repo, int limit, …)` (`FakeGitHubClient.cs:46`) — a proxy to GitHub's own API, not a first-class wow-two paged contract (no total, no cursor).
-- The **backend SDK** (`wow-two-sdk.backend.beta`) also ships **no paged type** — greenfield on both sides of the wire.
+- **The one `limit`** is wheelhouse's GitHub-releases passthrough `GetReleasesAsync(string repo, int limit, …)` (`FakeGitHubClient.cs:46`) — a proxy to GitHub's own API, not a first-class WoD paged contract (no total, no cursor).
+- The **backend SDK** (`wod-sdk-beta.be`) also ships **no paged type** — greenfield on both sides of the wire.
 
 **Consequence:** this is a clean-slate contract, not a retrofit. Zero existing consumers constrain the shape — the design defines the paradigm rather than mirroring one. Products will add pagination as list sizes grow (codes, secrets, audit logs); the SDK should have the shape waiting (SDK doctrine: build the whole vector before the product needs it).
 
@@ -132,7 +132,7 @@ type AuditPage = Page<AuditRowDto> & WithQueryTiming;    // screen that shows "q
 - **`foundation/http/`, alongside `ApiResponse`** — a page is a wire-contract shape in the same family as the envelope it rides inside (`ApiResponse<Page<T>>`). Same layer, same concern. Not `domain/` — that layer holds UI domains (`color`, `emoji`), not HTTP contracts. Not a new top-level `pagination/` slice — nine tiny interfaces + two types are a cohesive family, not a feature slice with hooks/components (over-structuring).
 - **One file, not one-per-interface** — `models.md:34` "group tight: a cohesive family used together → one file." The composables are never used apart from the page types; splitting into nine files would be the C#/assembly one-type-per-file rule that TS has no reason to import. File named `Page.ts` after its primary export (`naming.md` file-matches-export).
 - **No clash with the `Pagination` UI component** — `presentation/nav/pagination/Pagination.tsx` is a different layer + folder; centering this file on `Page` (not the word `Pagination`) keeps the import surfaces unambiguous.
-- **Barrel** — add to `src/foundation/http/index.ts` (which already re-exports `ApiResponse`, `ProblemDetails`, `Envelope`, …), so consumers pull `Page`/`TokenPage`/`With*` from `@wow-two-beta/ui/foundation/http` next to the envelope.
+- **Barrel** — add to `src/foundation/http/index.ts` (which already re-exports `ApiResponse`, `ProblemDetails`, `Envelope`, …), so consumers pull `Page`/`TokenPage`/`With*` from `@wod-beta/ui/foundation/http` next to the envelope.
 
 ---
 
@@ -142,5 +142,5 @@ type AuditPage = Page<AuditRowDto> & WithQueryTiming;    // screen that shows "q
 
 - The shipped `page: query.data` raw access (M5 fix, `UseAppPaginatedQuery.ts:58`) is **untouched**. It already returns the raw `TPage`; this design just gives products a typed shape to bind `TPage` to. `result.page?.totalCount` goes from "app-invented field on an app-defined interface" to "SDK-typed field on `Page<T>`" — same runtime, better types.
 - **No product paginates today** (§1c), so there are **no consumers to migrate**. The SDK gains new type-only exports; every existing generic `TPage` call site compiles unchanged (bare-array pages, test fixtures, and future bespoke shapes all still satisfy the un-constrained `TPage`).
-- **Backend alignment is forward-only** — when a product first paginates, its backend returns `ApiResponse<Page<CodeRowDto>>` (the wrapper `T` that `response-models.md:62` mandates for pagination metadata), the `.NET` side mirrors these fields (camelCase per `type-mapping.md`), and the frontend binds `TPage = Page<CodeRowDto>`. The `WoW2.Sdk.Backend.Beta` should grow the symmetric `Page<T>`/`PagedResult<T>` record in the same pass (currently absent) so both sides of the wire share one contract.
+- **Backend alignment is forward-only** — when a product first paginates, its backend returns `ApiResponse<Page<CodeRowDto>>` (the wrapper `T` that `response-models.md:62` mandates for pagination metadata), the `.NET` side mirrors these fields (camelCase per `type-mapping.md`), and the frontend binds `TPage = Page<CodeRowDto>`. The `WoD.Sdk.Beta.Be` should grow the symmetric `Page<T>`/`PagedResult<T>` record in the same pass (currently absent) so both sides of the wire share one contract.
 - **Optional later** — the constrained-`mapPage` overload and `byPageToken`/`pageParamOf` helpers (§4) are a separate ergonomic pass; nothing here depends on them.

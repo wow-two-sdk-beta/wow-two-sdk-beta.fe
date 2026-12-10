@@ -1,8 +1,8 @@
-# Common Standards — `@wow-two-beta/ui`
+# Common Standards — `@wod-beta/ui`
 
 Project-wide conventions that aren't component-specific. Each rule uses RFC 2119
 keywords (MUST · SHOULD · MAY) and is independently verifiable. Stays local
-until `wow-two-standards` is ready to absorb cross-library standards.
+until `wod-hq.standards` is ready to absorb cross-library standards.
 
 Numbering runs continuously across groups so rules stay citable as
 `Common.N` from any spec, standard, or PR.

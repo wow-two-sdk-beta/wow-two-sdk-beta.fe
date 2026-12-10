@@ -1,5 +1,5 @@
 {
-  "package": "/Users/max/Projects/10x-ws/workbench/career/engineering/wow-two/wow-two-ws/workbench/wow-two-sdk-beta/wow-two-sdk-beta.ui/engineering/codebase/wow-two-front-vue-beta-sdk",
+  "package": "engineering/codebase/wod-sdk-beta-fe",
   "scope": [
     "foundation/errors",
     "foundation/results",

@@ -5,7 +5,7 @@
 ## Scope
 
 This analysis treats ForeverPin's current React frontend as the product capability inventory and
-`@wow-two-beta/ui-vue@0.0.6` as the migration target. It does not design or preserve the React SDK API.
+`ui-vue@0.0.6` as the migration target. It does not design or preserve the React SDK API.
 ForeverPin migration remains a separate product lane after the SDK review and release.
 
 The [2026-09-25 deeper audit](vue-sdk-optimization/deeper-audit.md) reproduced additional integration and

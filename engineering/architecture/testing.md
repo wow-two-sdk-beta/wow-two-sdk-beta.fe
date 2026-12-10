@@ -2,7 +2,7 @@
 
 *Last updated: 2026-11-29*
 
-> Test-layer design for `@wow-two-beta/ui`. **Analysis + plan only** — not yet executed.
+> Test-layer design for `@wod-beta/ui`. **Analysis + plan only** — not yet executed.
 > Philosophy mirrors the backend: behavior-first ("E2E covers most"), focused units only where E2E is awkward.
 
 ## Goal
