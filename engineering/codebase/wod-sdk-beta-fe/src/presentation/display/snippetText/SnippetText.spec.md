@@ -4,7 +4,7 @@ Renders code text with a copy button, inline for one-liners or block for multi-l
 
 Source: [SnippetText.vue](SnippetText.vue).
 
-Public import: `import { SnippetText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { SnippetText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

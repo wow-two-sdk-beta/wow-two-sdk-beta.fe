@@ -4,7 +4,7 @@ Renders a labelled `role="group"` band of palette items.
 
 Source: [CommandPaletteModalGroup.vue](CommandPaletteModalGroup.vue).
 
-Public import: `import { CommandPaletteModalGroup } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { CommandPaletteModalGroup } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

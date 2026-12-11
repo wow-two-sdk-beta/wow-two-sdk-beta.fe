@@ -4,7 +4,7 @@ Renders a `<legend>` styled to match `LabelText`, naming the group of controls a
 
 Source: [LegendText.vue](LegendText.vue).
 
-Public import: `import { LegendText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { LegendText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

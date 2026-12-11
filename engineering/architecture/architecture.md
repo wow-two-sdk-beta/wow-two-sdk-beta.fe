@@ -116,10 +116,10 @@ Spec before code. Stories cover every visual state in spec. Components without v
 
 ## Vue package
 
-`@wod-beta/fe` (`engineering/codebase/wod-sdk-beta-fe/`), the fe sdk, is the active package (npm name
+`@wod-sdk-beta/fe` (`engineering/codebase/wod-sdk-beta-fe/`), the fe sdk, is the active package (npm name
 `ui-vue` through `0.0.17`); React implementation and release are parked. Settled decisions:
 
-- Package `@wod-beta/fe`, `0.x.y` beta-forever — the React package's release contract; the patch sequence
+- Package `@wod-sdk-beta/fe`, `0.x.y` beta-forever — the React package's release contract; the patch sequence
   continues across the rename.
 - Vue 3.5+ `<script setup>` SFCs, not TSX — the DX gain is the point of the port.
 - Vite library mode + `@vitejs/plugin-vue` + `vite-plugin-dts` — `tsup` cannot compile SFCs.

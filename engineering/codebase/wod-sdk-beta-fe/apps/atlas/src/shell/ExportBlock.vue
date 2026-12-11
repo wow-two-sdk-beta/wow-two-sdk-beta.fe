@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CopyButton } from '@wod-beta/fe/presentation/actions';
+import { CopyButton } from '@wod-sdk-beta/fe/presentation/actions';
 
 /** A labelled, copyable code block — one studio export format. */
 defineProps<{

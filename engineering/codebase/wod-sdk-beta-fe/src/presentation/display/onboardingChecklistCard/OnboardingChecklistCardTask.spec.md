@@ -4,7 +4,7 @@ Renders one checklist row and registers it with the enclosing `OnboardingCheckli
 
 Source: [OnboardingChecklistCardTask.vue](OnboardingChecklistCardTask.vue).
 
-Public import: `import { OnboardingChecklistCardTask } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { OnboardingChecklistCardTask } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

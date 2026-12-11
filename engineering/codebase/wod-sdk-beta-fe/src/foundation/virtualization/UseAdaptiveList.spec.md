@@ -2,7 +2,7 @@
 
 Returns a cursor-paged list that loads its next page before the reader reaches the end. Source: [UseAdaptiveList.ts](UseAdaptiveList.ts).
 
-Public import: `import { useAdaptiveList } from '@wod-beta/fe/foundation/virtualization';`.
+Public import: `import { useAdaptiveList } from '@wod-sdk-beta/fe/foundation/virtualization';`.
 
 > **Deprecated** since `0.0.72`: use [`useLoadMore`](UseLoadMore.spec.md) with `LoadMoreButton`. It stays until its
 > last consumers (fe-events `EventsFeed.vue`, the playground `FormsGroup.vue`) move, then it is removed.

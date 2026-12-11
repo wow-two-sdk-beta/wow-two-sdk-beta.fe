@@ -4,7 +4,7 @@ Renders the shell's bottom bar into the `footer` grid area.
 
 Source: [AppShellFooter.vue](AppShellFooter.vue).
 
-Public import: `import { AppShellFooter } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AppShellFooter } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

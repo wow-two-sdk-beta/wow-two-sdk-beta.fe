@@ -4,7 +4,7 @@ Renders a search field with a leading magnifier and an optional clear button ins
 
 Source: [SearchInput.vue](SearchInput.vue).
 
-Public import: `import { SearchInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SearchInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

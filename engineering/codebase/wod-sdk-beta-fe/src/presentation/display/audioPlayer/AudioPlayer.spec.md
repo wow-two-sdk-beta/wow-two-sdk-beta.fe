@@ -4,7 +4,7 @@ Renders an audio player with play/pause, a scrubber, volume, and speed over a na
 
 Source: [AudioPlayer.vue](AudioPlayer.vue).
 
-Public import: `import { AudioPlayer } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { AudioPlayer } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

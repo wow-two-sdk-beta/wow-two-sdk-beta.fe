@@ -4,7 +4,7 @@ Renders the text box driving the combobox — it opens the panel, filters rows, 
 
 Source: [ComboboxPickerInput.vue](ComboboxPickerInput.vue).
 
-Public import: `import { ComboboxPickerInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ComboboxPickerInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders children hidden until they enter the viewport, then fades and slides the
 
 Source: [ScrollRevealGroup.vue](ScrollRevealGroup.vue).
 
-Public import: `import { ScrollRevealGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ScrollRevealGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

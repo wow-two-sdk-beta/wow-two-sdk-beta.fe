@@ -4,7 +4,7 @@ Renders the horizontal strip of items; arrow-key navigation comes from `RovingFo
 
 Source: [NavigationMenuList.vue](NavigationMenuList.vue).
 
-Public import: `import { NavigationMenuList } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { NavigationMenuList } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

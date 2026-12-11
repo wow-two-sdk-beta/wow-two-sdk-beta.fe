@@ -4,7 +4,7 @@ Renders a single-pointer and keyboard alternative to dragging an item.
 
 Source: [SortableGroupMoveButton.vue](SortableGroupMoveButton.vue).
 
-Public import: `import { SortableGroupMoveButton } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SortableGroupMoveButton } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

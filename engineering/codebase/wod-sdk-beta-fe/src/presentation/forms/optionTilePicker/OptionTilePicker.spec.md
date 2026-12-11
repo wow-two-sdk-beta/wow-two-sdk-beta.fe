@@ -4,7 +4,7 @@ Renders one square, icon-only tile of a single-select preset grid, washed with t
 
 Source: [OptionTilePicker.vue](OptionTilePicker.vue).
 
-Public import: `import { OptionTilePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { OptionTilePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

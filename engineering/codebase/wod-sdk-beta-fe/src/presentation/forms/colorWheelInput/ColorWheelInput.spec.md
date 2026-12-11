@@ -4,7 +4,7 @@ Renders a circular hue ring, pointer-draggable and fully keyboard-operable as an
 
 Source: [ColorWheelInput.vue](ColorWheelInput.vue).
 
-Public import: `import { ColorWheelInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ColorWheelInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

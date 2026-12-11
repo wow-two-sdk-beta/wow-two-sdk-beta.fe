@@ -1,12 +1,20 @@
-# @wod-beta/fe
+# @wod-sdk-beta/fe
 
 The WoD fe sdk: Vue 3 components, application adapters and browser capabilities.
 This beta package evolves independently of React. Pin an exact version when upgrading.
 
 ## Install
 
+The package lives on GitHub Packages (`https://npm.pkg.github.com`), which needs a token with `read:packages` even
+for public packages. Map the scope in the consumer's `.npmrc`, keeping the token in the environment:
+
+```ini
+@wod-sdk-beta:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${WOD_PACKAGES_TOKEN}
+```
+
 ```bash
-pnpm add @wod-beta/fe vue
+pnpm add @wod-sdk-beta/fe vue
 ```
 
 Vue is required. Install optional peers only for the entries you use:
@@ -26,8 +34,8 @@ The manifest's `exports` map is the entry inventory; builds fail for missing sou
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@wod-beta/fe/presentation/actions';
-import '@wod-beta/fe/styles.css';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import '@wod-sdk-beta/fe/styles.css';
 </script>
 
 <template>
@@ -55,7 +63,7 @@ Fading the thumb while idle is opt-in and off by default. `AppShellMain`, `Scrol
 `VirtualScrollArea` take `hasAutoHideScrollbar`; a plain element takes `class="scrollbar-auto-hide"`. The thumb
 fades out when nothing scrolls and returns while the pointer is over the element and while it carries `data-scrolling`.
 The components set that attribute while their content scrolls; on a plain element, call `useScrollActivity(target)`
-from `@wod-beta/fe/foundation/dom`, or set the attribute yourself, to bring the thumb back on touch devices, where
+from `@wod-sdk-beta/fe/foundation/dom`, or set the attribute yourself, to bring the thumb back on touch devices, where
 no pointer hovers. The track keeps its space, so the layout never shifts. The fade needs the styled bar, so it applies
 wherever the bar does; `prefers-reduced-motion` makes it instant.
 
@@ -95,13 +103,13 @@ base mixed with transparent (`0` is transparent, `100` the opaque base), and the
 (default `#fff`) and `--shade-color` (default `#000`) on `:root` or on any subtree re-tint every step below it, the
 style defaults included.
 
-`AppFrame` (`@wod-beta/fe/presentation/layout`) is the frame every app shares: a 56px bar with the brand or app
+`AppFrame` (`@wod-sdk-beta/fe/presentation/layout`) is the frame every app shares: a 56px bar with the brand or app
 switcher and a `VersionBadge` above the sidebar, the sidebar toggle, the trail, the app's own bar controls and the
 `AccountMenu`; a sidebar that collapses to an icon rail and is remembered; and the page column. Its dimensions are
 four custom properties in `styles.css`, the same in every theme, so moving between two apps never moves the bar:
 `--frame-bar-height` (56px), `--frame-sidebar-width` (248px), `--frame-rail-width` (64px) and `--frame-content-max`
 (1536px). An app passes its brand, navigation, app list and slots; `useRunningVersion`
-(`@wod-beta/fe/foundation/net`) feeds the badge the release the host serves, so a tab left open offers a reload
+(`@wod-sdk-beta/fe/foundation/net`) feeds the badge the release the host serves, so a tab left open offers a reload
 after a deployment.
 
 ```vue
@@ -116,10 +124,10 @@ The root exports presentation components and the `styles`, `dom`, `optionals`, `
 `color` and `emoji` namespaces. Dedicated subpaths expose application adapters:
 
 ```ts
-import { createAppRouter } from '@wod-beta/fe/router';
-import { queryPlugin, useAppQuery } from '@wod-beta/fe/query';
-import { useAppForm } from '@wod-beta/fe/forms-engine/house';
-import { THEMES } from '@wod-beta/fe/foundation/themes';
+import { createAppRouter } from '@wod-sdk-beta/fe/router';
+import { queryPlugin, useAppQuery } from '@wod-sdk-beta/fe/query';
+import { useAppForm } from '@wod-sdk-beta/fe/forms-engine/house';
+import { THEMES } from '@wod-sdk-beta/fe/foundation/themes';
 ```
 
 Use capability names `/foundation/formatters`, `/foundation/channels`, `/foundation/history`
@@ -132,9 +140,9 @@ or `bigint`; native safe integers have an explicit factory. Native floating-poin
 precision already lost. Operations return the SDK `Result`:
 
 ```ts
-import { ExactNumber, NumberRounding } from '@wod-beta/fe/foundation/numbers';
-import { LosslessJson } from '@wod-beta/fe/foundation/json';
-import { createApiClient } from '@wod-beta/fe/foundation/http';
+import { ExactNumber, NumberRounding } from '@wod-sdk-beta/fe/foundation/numbers';
+import { LosslessJson } from '@wod-sdk-beta/fe/foundation/json';
+import { createApiClient } from '@wod-sdk-beta/fe/foundation/http';
 
 const left = ExactNumber.parse('0.1');
 const right = ExactNumber.parse('0.2');
@@ -172,7 +180,7 @@ requests. A token issued before a sign-in or sign-out is refreshed once through 
 Writes that return `ApiResponse<T>.Ok(data, warnings)` decode with `decodeWarned` and `unwrap: false`:
 
 ```ts
-import { createApiClient, decodeWarned, wodEnvelope } from '@wod-beta/fe/foundation/http';
+import { createApiClient, decodeWarned, wodEnvelope } from '@wod-sdk-beta/fe/foundation/http';
 
 const api = createApiClient({
   envelope: wodEnvelope,
@@ -242,7 +250,8 @@ The repository's `release-fe` workflow validates, bumps the beta patch version, 
 consumer and publishes that verified tarball. Tags use `fe-v`. React is parked.
 
 The package was published as `ui-vue` through `0.0.17` (tags `ui-vue-v*`) and as `fe` in the previous npm scope
-through `0.0.87`; `@wod-beta/fe` continues the same `0.0.y` sequence from `0.0.88`.
+through `0.0.87`; `@wod-beta/fe` on npmjs held `0.0.88`. `@wod-sdk-beta/fe` on GitHub Packages continues the same
+`0.0.y` sequence from `0.0.89`; the workflow publishes with its own `GITHUB_TOKEN` (`packages: write`), no stored secret.
 
 ## License
 
@@ -250,7 +259,7 @@ MIT
 
 ## Public runtime support matrix
 
-This matrix covers all **72 manifest export keys**: 68 JavaScript entries and four asset/metadata entries. Public paths below are relative to `@wod-beta/fe`; `.` means the package root. The package gate imports/types **64 JavaScript entries without optional adapter peers**, then all **68 with the selected peers installed**, in Node without DOM globals. Those are import/declaration checks: they do not invoke every browser operation or prove component server rendering. The final release artifact must rerun `check:package` after source changes.
+This matrix covers all **72 manifest export keys**: 68 JavaScript entries and four asset/metadata entries. Public paths below are relative to `@wod-sdk-beta/fe`; `.` means the package root. The package gate imports/types **64 JavaScript entries without optional adapter peers**, then all **68 with the selected peers installed**, in Node without DOM globals. Those are import/declaration checks: they do not invoke every browser operation or prove component server rendering. The final release artifact must rerun `check:package` after source changes.
 
 Verified baseline: Node **20.10.0**, Vue **3.5.41**, TypeScript **5.9.3**, ES2022 ESM build output, and Chromium **151.0.7922.34** with Playwright **1.62.1**. Chromium normal/forced-colors checks pass **30 tests across six project files**. Firefox and WebKit behavior is unverified; **no broader browser minimum is verified**. ES2022 is a compilation target, not evidence of browser API/CSS availability. Peer ranges describe install compatibility, not an assertion that every allowed version was tested. Optional adapters' tested versions appear above.
 

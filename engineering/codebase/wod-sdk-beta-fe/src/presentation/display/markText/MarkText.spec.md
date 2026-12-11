@@ -4,7 +4,7 @@ Renders a semantic `<mark>` tint over text — search matches, "you mentioned th
 
 Source: [MarkText.vue](MarkText.vue).
 
-Public import: `import { MarkText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MarkText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

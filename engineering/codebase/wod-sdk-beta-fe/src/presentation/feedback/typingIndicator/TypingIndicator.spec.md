@@ -4,7 +4,7 @@ Renders an optional "who" label beside three animating dots — the "someone is 
 
 Source: [TypingIndicator.vue](TypingIndicator.vue).
 
-Public import: `import { TypingIndicator } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { TypingIndicator } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

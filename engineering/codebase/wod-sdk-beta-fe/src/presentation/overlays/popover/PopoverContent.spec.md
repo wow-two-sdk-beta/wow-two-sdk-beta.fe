@@ -4,7 +4,7 @@ Renders the anchored, dismissable popover panel.
 
 Source: [PopoverContent.vue](PopoverContent.vue).
 
-Public import: `import { PopoverContent } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { PopoverContent } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

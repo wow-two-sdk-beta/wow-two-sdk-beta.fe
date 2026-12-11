@@ -2,7 +2,7 @@
 
 Source: [ProblemDetailsExtensions.ts](ProblemDetailsExtensions.ts), [ApiFailureExtensions.ts](ApiFailureExtensions.ts).
 
-Public import: `import { ApiFailureExtensions, ProblemDetailsExtensions } from '@wod-beta/fe/foundation/http';`.
+Public import: `import { ApiFailureExtensions, ProblemDetailsExtensions } from '@wod-sdk-beta/fe/foundation/http';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a markdown pane, a formatting toolbar and a sanitized live preview, in s
 
 Source: [MarkdownEditor.vue](MarkdownEditor.vue).
 
-Public import: `import { MarkdownEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MarkdownEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

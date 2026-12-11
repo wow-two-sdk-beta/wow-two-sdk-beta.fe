@@ -4,7 +4,7 @@ Renders a section header: a `Heading` title, an optional `Text` description, and
 
 Source: [SectionHeading.vue](SectionHeading.vue).
 
-Public import: `import { SectionHeading } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { SectionHeading } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

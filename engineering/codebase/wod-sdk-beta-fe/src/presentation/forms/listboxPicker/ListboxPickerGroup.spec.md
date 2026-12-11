@@ -4,7 +4,7 @@ Renders a heading above a subset of items and wires it as that group's accessibl
 
 Source: [ListboxPickerGroup.vue](ListboxPickerGroup.vue).
 
-Public import: `import { ListboxPickerGroup } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ListboxPickerGroup } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

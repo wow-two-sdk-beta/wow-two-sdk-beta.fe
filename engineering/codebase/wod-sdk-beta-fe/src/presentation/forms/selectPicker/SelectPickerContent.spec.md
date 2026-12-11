@@ -4,7 +4,7 @@ Renders the floating panel below the trigger — an optional search box over the
 
 Source: [SelectPickerContent.vue](SelectPickerContent.vue).
 
-Public import: `import { SelectPickerContent } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SelectPickerContent } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

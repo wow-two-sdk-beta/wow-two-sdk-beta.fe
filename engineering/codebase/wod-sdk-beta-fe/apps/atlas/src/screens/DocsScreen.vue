@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue';
-import { Callout } from '@wod-beta/fe/presentation/feedback';
-import { CodeText, KbdText } from '@wod-beta/fe/presentation/display';
-import { NavItem, TableOfContents } from '@wod-beta/fe/presentation/nav';
+import { Callout } from '@wod-sdk-beta/fe/presentation/feedback';
+import { CodeText, KbdText } from '@wod-sdk-beta/fe/presentation/display';
+import { NavItem, TableOfContents } from '@wod-sdk-beta/fe/presentation/nav';
 
 /* Docs archetype: section navigation, an article held to a readable measure, and an on-this-page outline that
    follows the reader. The atlas routes by hash, so the outline scrolls in place instead of rewriting the URL. */

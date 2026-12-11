@@ -4,7 +4,7 @@ Renders one `ActivityTimeline` row: avatar rail, the activity sentence, optional
 
 Source: [ActivityItem.vue](ActivityItem.vue).
 
-Public import: `import { ActivityItem } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ActivityItem } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

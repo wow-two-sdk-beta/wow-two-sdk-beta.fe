@@ -4,7 +4,7 @@ Renders its subtree until a descendant throws while rendering, then renders a fa
 
 Source: [ErrorBoundary.vue](ErrorBoundary.vue).
 
-Public import: `import { ErrorBoundary } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { ErrorBoundary } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

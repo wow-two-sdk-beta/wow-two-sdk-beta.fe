@@ -4,7 +4,7 @@ Renders a page whose head holds still while only its body scrolls, inside an `Ap
 
 Source: [LockedHeadLayout.vue](LockedHeadLayout.vue).
 
-Public import: `import { LockedHeadLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { LockedHeadLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

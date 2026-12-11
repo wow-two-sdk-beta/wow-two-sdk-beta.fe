@@ -4,7 +4,7 @@ Renders the modal panel the palette lives in — full-bleed, no gap, no padding.
 
 Source: [CommandPaletteModalContent.vue](CommandPaletteModalContent.vue).
 
-Public import: `import { CommandPaletteModalContent } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { CommandPaletteModalContent } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

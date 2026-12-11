@@ -4,7 +4,7 @@ Renders a lightweight header band (`<header>`) with `start` / `center` / `end` s
 
 Source: [Navbar.vue](Navbar.vue).
 
-Public import: `import { Navbar } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { Navbar } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

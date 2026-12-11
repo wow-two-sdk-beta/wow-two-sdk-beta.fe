@@ -4,7 +4,7 @@ Renders a standalone heading row inside a menu — no `role`, purely visual.
 
 Source: [MenuLabel.vue](MenuLabel.vue).
 
-Public import: `import { MenuLabel } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuLabel } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

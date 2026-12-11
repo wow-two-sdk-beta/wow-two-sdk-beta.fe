@@ -4,7 +4,7 @@ Renders a selectable leaf of a `TreeViewer`.
 
 Source: [TreeViewerItem.vue](TreeViewerItem.vue).
 
-Public import: `import { TreeViewerItem } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TreeViewerItem } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

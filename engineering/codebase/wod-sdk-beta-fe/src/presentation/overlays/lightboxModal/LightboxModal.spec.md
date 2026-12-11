@@ -4,7 +4,7 @@ Renders uncropped photos on a black viewport-sized stage. A thumbnail strip belo
 
 Source: [LightboxModal.vue](LightboxModal.vue) · built on [Modal](../modal/Modal.spec.md).
 
-Public import: `import { LightboxModal, type LightboxImage } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { LightboxModal, type LightboxImage } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

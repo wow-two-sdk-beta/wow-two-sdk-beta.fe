@@ -4,7 +4,7 @@ Renders a wrapping horizontal row with a consistent gap.
 
 Source: [InlineLayout.vue](InlineLayout.vue).
 
-Public import: `import { InlineLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { InlineLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

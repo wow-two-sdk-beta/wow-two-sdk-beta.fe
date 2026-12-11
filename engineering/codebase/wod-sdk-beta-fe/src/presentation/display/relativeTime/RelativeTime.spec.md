@@ -5,7 +5,7 @@ live tick.
 
 Source: [RelativeTime.vue](RelativeTime.vue).
 
-Public import: `import { RelativeTime } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { RelativeTime } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

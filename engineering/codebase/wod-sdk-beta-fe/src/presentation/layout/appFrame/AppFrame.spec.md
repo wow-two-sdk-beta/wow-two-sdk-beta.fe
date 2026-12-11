@@ -5,7 +5,7 @@ whatever the theme. An app passes its brand, its navigation, its app list and it
 
 Source: [AppFrame.vue](AppFrame.vue).
 
-Public import: `import { AppFrame } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AppFrame } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

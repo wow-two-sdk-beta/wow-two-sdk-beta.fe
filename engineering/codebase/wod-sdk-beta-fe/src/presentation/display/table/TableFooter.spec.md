@@ -4,7 +4,7 @@ Renders the `tfoot` section of a `Table`, for summary rows under the body.
 
 Source: [TableFooter.vue](TableFooter.vue).
 
-Public import: `import { TableFooter } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TableFooter } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

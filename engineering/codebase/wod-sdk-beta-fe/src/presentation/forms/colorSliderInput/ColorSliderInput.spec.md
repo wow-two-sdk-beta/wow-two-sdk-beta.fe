@@ -4,7 +4,7 @@ Renders a single-channel hue/saturation/value/alpha track, pointer-draggable and
 
 Source: [ColorSliderInput.vue](ColorSliderInput.vue).
 
-Public import: `import { ColorSliderInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ColorSliderInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

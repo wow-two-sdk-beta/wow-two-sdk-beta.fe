@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, shallowRef } from 'vue';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { DescriptionGroup } from '@wod-beta/fe/presentation/display';
-import { Alert } from '@wod-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { DescriptionGroup } from '@wod-sdk-beta/fe/presentation/display';
+import { Alert } from '@wod-sdk-beta/fe/presentation/feedback';
 import {
   ChoiceCard,
   EmailInput,
@@ -14,7 +14,7 @@ import {
   WizardFormFooter,
   WizardFormStep,
   WizardFormSteps,
-} from '@wod-beta/fe/presentation/forms';
+} from '@wod-sdk-beta/fe/presentation/forms';
 
 /* Wizard archetype: one task per step, visible steps, a steady footer. Each step validates before Next moves on,
    so an error stays beside the field that caused it. */

@@ -4,7 +4,7 @@ Renders two-or-more resizable panes split by draggable separators.
 
 Source: [ResizablePanelsLayout.vue](ResizablePanelsLayout.vue).
 
-Public import: `import { ResizablePanelsLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { ResizablePanelsLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

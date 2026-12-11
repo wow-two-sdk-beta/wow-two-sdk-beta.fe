@@ -4,7 +4,7 @@ Renders an app's version beside its logo, and follows the release the host serve
 
 Source: [VersionBadge.vue](VersionBadge.vue).
 
-Public import: `import { VersionBadge } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { VersionBadge } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 
@@ -13,7 +13,7 @@ Public import: `import { VersionBadge } from '@wod-beta/fe/presentation/display'
 - Without `runningVersion`, or while it names the same release, the badge is a `span` with a `title` (`label`).
 - While `runningVersion` names another release, the badge shows that release, is marked `data-stale`, and becomes a
   `button` named by `updateLabel` that emits `reload`. The caller reloads the page.
-- `runningVersion` comes from `useRunningVersion` (`@wod-beta/fe/foundation/net`): the bundle's own version is a
+- `runningVersion` comes from `useRunningVersion` (`@wod-sdk-beta/fe/foundation/net`): the bundle's own version is a
   build-time constant and cannot learn of a later deployment.
 - The badge never grows past its container: the version text is its own `truncate` element, so a version wider than
   the room ends in an ellipsis, and the full text stays on the badge's `title` (and the stale badge's accessible name).

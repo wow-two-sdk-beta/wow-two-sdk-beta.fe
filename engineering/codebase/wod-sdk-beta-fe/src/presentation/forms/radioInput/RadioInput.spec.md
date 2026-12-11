@@ -4,7 +4,7 @@ Renders a native radio behind a custom visual; same-`name` siblings form one mut
 
 Source: [RadioInput.vue](RadioInput.vue).
 
-Public import: `import { RadioInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RadioInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

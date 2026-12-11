@@ -4,7 +4,7 @@ Renders the button that opens the dropdown, showing the selected pills and a che
 
 Source: [MultiSelectPickerTrigger.vue](MultiSelectPickerTrigger.vue).
 
-Public import: `import { MultiSelectPickerTrigger } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MultiSelectPickerTrigger } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

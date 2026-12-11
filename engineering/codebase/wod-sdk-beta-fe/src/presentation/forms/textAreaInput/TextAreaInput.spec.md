@@ -4,7 +4,7 @@ Renders a fixed-height multi-line textarea on the shared input visual base, size
 
 Source: [TextAreaInput.vue](TextAreaInput.vue).
 
-Public import: `import { TextAreaInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TextAreaInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

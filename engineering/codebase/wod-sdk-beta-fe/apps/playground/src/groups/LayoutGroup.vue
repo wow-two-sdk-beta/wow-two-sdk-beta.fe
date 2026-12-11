@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue';
-import { ControlGroupField } from '@wod-beta/fe/presentation/forms';
-import * as layout from '@wod-beta/fe/presentation/layout';
-import { cn } from '@wod-beta/fe/foundation/styles';
+import { ControlGroupField } from '@wod-sdk-beta/fe/presentation/forms';
+import * as layout from '@wod-sdk-beta/fe/presentation/layout';
+import { cn } from '@wod-sdk-beta/fe/foundation/styles';
 import Demo from '../gallery/Demo.vue';
 import Matrix from '../gallery/Matrix.vue';
 import AutoGroup from '../gallery/AutoGroup.vue';

@@ -4,7 +4,7 @@ Renders a switch, its label and an optional description in one clickable `<label
 
 Source: [SwitchField.vue](SwitchField.vue).
 
-Public import: `import { SwitchField } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SwitchField } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

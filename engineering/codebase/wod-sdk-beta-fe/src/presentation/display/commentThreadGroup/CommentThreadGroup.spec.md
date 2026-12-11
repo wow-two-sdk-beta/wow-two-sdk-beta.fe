@@ -4,7 +4,7 @@ Renders the root of a nested comment tree, owning the ARIA `tree` role and nothi
 
 Source: [CommentThreadGroup.vue](CommentThreadGroup.vue).
 
-Public import: `import { CommentThreadGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CommentThreadGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

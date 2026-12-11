@@ -4,7 +4,7 @@ Renders a row of dots for a position in a longer series, calculating its own win
 
 Source: [DotsIndicator.vue](DotsIndicator.vue); the dots come from [DotsIndicatorWindow.ts](DotsIndicatorWindow.ts), which draws the general window rule `slidingWindowOf` of `foundation/collections`.
 
-Public import: `import { DotsIndicator } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { DotsIndicator } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

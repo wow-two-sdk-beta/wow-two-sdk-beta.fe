@@ -4,7 +4,7 @@ Renders one notification row — icon, title, description, timestamp, and an unr
 
 Source: [NotificationCenterGroupItem.vue](NotificationCenterGroupItem.vue).
 
-Public import: `import { NotificationCenterGroupItem } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { NotificationCenterGroupItem } from '@wod-sdk-beta/fe/presentation/display';`.
 
 `NotificationItem` and `NotificationItemProps` remain as deprecated aliases of this component and its props for one release.
 

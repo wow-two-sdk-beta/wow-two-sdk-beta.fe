@@ -138,7 +138,7 @@ importers:
 
   apps/atlas:
     dependencies:
-      '@wod-beta/fe':
+      '@wod-sdk-beta/fe':
         specifier: workspace:*
         version: link:../..
       vue:
@@ -169,7 +169,7 @@ importers:
 
   apps/playground:
     dependencies:
-      '@wod-beta/fe':
+      '@wod-sdk-beta/fe':
         specifier: workspace:*
         version: link:../..
       vue:

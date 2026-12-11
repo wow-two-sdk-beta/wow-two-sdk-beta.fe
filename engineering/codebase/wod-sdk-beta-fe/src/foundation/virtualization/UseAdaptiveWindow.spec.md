@@ -3,7 +3,7 @@
 Windows an already-paged list inside its scroller and asks for the next page before the reader reaches the end, sizing
 the page by how fast they scroll. Source: [UseAdaptiveWindow.ts](UseAdaptiveWindow.ts).
 
-Public import: `import { useAdaptiveWindow, continuationSize } from '@wod-beta/fe/foundation/virtualization';`.
+Public import: `import { useAdaptiveWindow, continuationSize } from '@wod-sdk-beta/fe/foundation/virtualization';`.
 
 ## Contract
 

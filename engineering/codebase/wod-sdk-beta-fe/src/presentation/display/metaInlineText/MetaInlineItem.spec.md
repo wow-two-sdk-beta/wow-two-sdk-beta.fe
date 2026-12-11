@@ -5,7 +5,7 @@ screen readers and a tone.
 
 Source: [MetaInlineItem.vue](MetaInlineItem.vue).
 
-Public import: `import { MetaInlineItem, MetaInlineItemTone } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MetaInlineItem, MetaInlineItemTone } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -3,8 +3,8 @@
 A portable image-editing surface. It composes `ImageCropEditor`, the shared snapshot history, buttons,
 checkboxes and numeric inputs. Processing and persistence belong to the caller.
 
-Public component: `@wod-beta/fe/presentation/forms`.
-Public values: `@wod-beta/fe/domain/imageEditing` (also exported by `presentation/forms`).
+Public component: `@wod-sdk-beta/fe/presentation/forms`.
+Public values: `@wod-sdk-beta/fe/domain/imageEditing` (also exported by `presentation/forms`).
 
 ## State and intents
 

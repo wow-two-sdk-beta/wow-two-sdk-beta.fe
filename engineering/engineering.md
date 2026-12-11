@@ -2,7 +2,7 @@
 
 *Last updated: 2026-10-16*
 
-The doc-bearing shell for the fe sdk (`@wod-beta/fe`) — everything except the shipped npm package itself.
+The doc-bearing shell for the fe sdk (`@wod-sdk-beta/fe`) — everything except the shipped npm package itself.
 
 | Dir | Holds |
 |---|---|

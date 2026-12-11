@@ -4,7 +4,7 @@ Renders the no-items message as a disabled option row, perceivable to AT but ski
 
 Source: [ListboxPickerEmpty.vue](ListboxPickerEmpty.vue).
 
-Public import: `import { ListboxPickerEmpty } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ListboxPickerEmpty } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

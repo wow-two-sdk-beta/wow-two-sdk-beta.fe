@@ -4,7 +4,7 @@ Renders a row or column of inputs as one connected control, collapsing the radii
 
 Source: [InputGroup.vue](InputGroup.vue).
 
-Public import: `import { InputGroup } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { InputGroup } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

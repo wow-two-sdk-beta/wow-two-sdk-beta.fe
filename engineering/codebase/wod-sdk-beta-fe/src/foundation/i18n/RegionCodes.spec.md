@@ -2,7 +2,7 @@
 
 The ISO 3166-1 alpha-2 region list and its names. Source: [RegionCodes.ts](RegionCodes.ts).
 
-Public import: `import { RegionCodes, isRegionCode, regionName, regionFlag } from '@wod-beta/fe/foundation/i18n';`.
+Public import: `import { RegionCodes, isRegionCode, regionName, regionFlag } from '@wod-sdk-beta/fe/foundation/i18n';`.
 
 ## Contract
 

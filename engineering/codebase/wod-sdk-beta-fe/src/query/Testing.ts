@@ -1,7 +1,7 @@
-// @wod-beta/fe/query/testing — test-only helpers for the query layer, kept out of the
+// @wod-sdk-beta/fe/query/testing — test-only helpers for the query layer, kept out of the
 // runtime `/query` barrel so `@vue/test-utils` never leaks into a shipped app bundle. Imported only
 // from tests: `import { mountWithQuery, createTestQueryClient, runWithQuery } from
-// '@wod-beta/fe/query/testing'`.
+// '@wod-sdk-beta/fe/query/testing'`.
 //
 // React's half of this sat on `@testing-library/react`, which has no Vue equivalent; `@vue/test-utils`
 // is the counterpart and MOUNTS a component instead of rendering an element, so `renderWithQuery`

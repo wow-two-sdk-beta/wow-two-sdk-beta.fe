@@ -4,7 +4,7 @@ Renders the Back and Next control row, where Next turns into Finish on the wizar
 
 Source: [WizardFormFooter.vue](WizardFormFooter.vue).
 
-Public import: `import { WizardFormFooter } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { WizardFormFooter } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

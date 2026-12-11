@@ -3,7 +3,7 @@
 `formatRelativeTime(value, unit, locale, options?)` writes a signed distance in one unit ("3 days ago", "in 2 hours").
 Source: [RelativeTimeFormatter.ts](RelativeTimeFormatter.ts), wording in [LocaleTables.ts](LocaleTables.ts).
 
-Public import: `import { formatRelativeTime } from '@wod-beta/fe/foundation/i18n';`.
+Public import: `import { formatRelativeTime } from '@wod-sdk-beta/fe/foundation/i18n';`.
 
 ## Contract
 

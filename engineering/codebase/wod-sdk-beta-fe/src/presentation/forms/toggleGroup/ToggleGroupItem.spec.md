@@ -4,7 +4,7 @@ Renders one toggle button of a `ToggleGroup` — a label with an optional leadin
 
 Source: [ToggleGroupItem.vue](ToggleGroupItem.vue).
 
-Public import: `import { ToggleGroupItem } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ToggleGroupItem } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

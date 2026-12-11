@@ -4,7 +4,7 @@ Renders one keyboard key as a `<kbd>` with a subtle border and inset shadow.
 
 Source: [KbdText.vue](KbdText.vue).
 
-Public import: `import { KbdText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { KbdText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the date divider between message groups in a `MessageGroup`.
 
 Source: [DaySeparator.vue](DaySeparator.vue).
 
-Public import: `import { DaySeparator } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { DaySeparator } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

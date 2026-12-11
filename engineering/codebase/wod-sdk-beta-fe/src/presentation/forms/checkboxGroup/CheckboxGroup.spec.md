@@ -4,7 +4,7 @@ Renders a fieldset of `CheckboxField` children as one multi-select group, keyed 
 
 Source: [CheckboxGroup.vue](CheckboxGroup.vue).
 
-Public import: `import { CheckboxGroup } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CheckboxGroup } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

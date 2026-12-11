@@ -4,7 +4,7 @@ Renders children on a 3D tilt that follows the cursor through `rotateX` / `rotat
 
 Source: [TiltLayout.vue](TiltLayout.vue).
 
-Public import: `import { TiltLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { TiltLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

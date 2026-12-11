@@ -4,7 +4,7 @@ Renders a hairline divider, horizontal by default or vertical for column splits.
 
 Source: [SeparatorLayout.vue](SeparatorLayout.vue).
 
-Public import: `import { SeparatorLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { SeparatorLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

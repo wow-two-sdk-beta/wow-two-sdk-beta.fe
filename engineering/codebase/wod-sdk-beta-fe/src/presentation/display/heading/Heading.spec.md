@@ -4,7 +4,7 @@ Renders a semantic heading whose tag (`h1`-`h6`) and visual size are set indepen
 
 Source: [Heading.vue](Heading.vue).
 
-Public import: `import { Heading } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { Heading } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

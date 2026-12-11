@@ -5,7 +5,7 @@ the root.
 
 Source: [AlertModalContent.vue](AlertModalContent.vue).
 
-Public import: `import { AlertModalContent } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { AlertModalContent } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

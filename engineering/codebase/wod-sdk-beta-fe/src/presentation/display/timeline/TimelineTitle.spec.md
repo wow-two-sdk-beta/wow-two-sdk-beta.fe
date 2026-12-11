@@ -4,7 +4,7 @@ Renders the headline of a `TimelineItem`, at the rail title weight.
 
 Source: [TimelineTitle.vue](TimelineTitle.vue).
 
-Public import: `import { TimelineTitle } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TimelineTitle } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

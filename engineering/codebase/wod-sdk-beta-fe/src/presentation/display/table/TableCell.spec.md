@@ -4,7 +4,7 @@ Renders a `td` in a `Table`, padded to the root density.
 
 Source: [TableCell.vue](TableCell.vue).
 
-Public import: `import { TableCell } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TableCell } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

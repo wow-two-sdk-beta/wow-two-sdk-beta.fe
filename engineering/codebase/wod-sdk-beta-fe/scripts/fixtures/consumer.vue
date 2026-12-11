@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { defineConfig, json } from '@wod-beta/fe/foundation/config';
-import { createFlagClient, useObjectFlag } from '@wod-beta/fe/flags';
-import { createAuthBridge } from '@wod-beta/fe/auth';
-import { createApiClient, ApiFailureFactory } from '@wod-beta/fe/foundation/http';
+import { defineConfig, json } from '@wod-sdk-beta/fe/foundation/config';
+import { createFlagClient, useObjectFlag } from '@wod-sdk-beta/fe/flags';
+import { createAuthBridge } from '@wod-sdk-beta/fe/auth';
+import { createApiClient, ApiFailureFactory } from '@wod-sdk-beta/fe/foundation/http';
 import { shallowRef } from 'vue';
-import { ExactNumber } from '@wod-beta/fe/foundation/numbers';
-import { ResultExtensions } from '@wod-beta/fe/foundation/results';
-import { useAppForm } from '@wod-beta/fe/forms-engine/house';
-import { useFieldArray } from '@wod-beta/fe/forms-engine';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { ExactNumberInput, TextInput, Field } from '@wod-beta/fe/presentation/forms';
-import { DataTable, type DataTableColumn } from '@wod-beta/fe/presentation/display';
+import { ExactNumber } from '@wod-sdk-beta/fe/foundation/numbers';
+import { ResultExtensions } from '@wod-sdk-beta/fe/foundation/results';
+import { useAppForm } from '@wod-sdk-beta/fe/forms-engine/house';
+import { useFieldArray } from '@wod-sdk-beta/fe/forms-engine';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { ExactNumberInput, TextInput, Field } from '@wod-sdk-beta/fe/presentation/forms';
+import { DataTable, type DataTableColumn } from '@wod-sdk-beta/fe/presentation/display';
 
 const decodeTitle = (value: unknown) =>
   typeof value === 'object' && value !== null && 'title' in value && typeof value.title === 'string'

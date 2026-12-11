@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue';
-import { Politeness } from '@wod-beta/fe/foundation/primitives';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import { Politeness } from '@wod-sdk-beta/fe/foundation/primitives';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import {
   ContextScenarios,
   DefaultToastLabSettings,

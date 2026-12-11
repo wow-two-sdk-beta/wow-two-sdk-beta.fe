@@ -4,7 +4,7 @@ Renders the Google sign-in button — the Google-owned control for the GIS ID-to
 
 Source: [GoogleSignInButton.vue](GoogleSignInButton.vue).
 
-Public import: `import { GoogleSignInButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { GoogleSignInButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

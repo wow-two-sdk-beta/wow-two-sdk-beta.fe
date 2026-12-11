@@ -4,7 +4,7 @@ Renders the stacked header region of a `Card` — title above description.
 
 Source: [CardHeader.vue](CardHeader.vue).
 
-Public import: `import { CardHeader } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CardHeader } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

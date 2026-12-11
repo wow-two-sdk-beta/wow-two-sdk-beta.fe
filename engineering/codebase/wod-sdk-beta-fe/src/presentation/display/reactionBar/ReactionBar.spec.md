@@ -4,7 +4,7 @@ Renders a row of reaction pills with an optional trailing add-reaction button.
 
 Source: [ReactionBar.vue](ReactionBar.vue).
 
-Public import: `import { ReactionBar } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ReactionBar } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

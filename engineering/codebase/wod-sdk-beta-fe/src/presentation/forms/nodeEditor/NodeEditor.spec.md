@@ -4,7 +4,7 @@ Renders a pannable, wheel-zoomable node graph whose nodes drag to reposition.
 
 Source: [NodeEditor.vue](NodeEditor.vue).
 
-Public import: `import { NodeEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { NodeEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

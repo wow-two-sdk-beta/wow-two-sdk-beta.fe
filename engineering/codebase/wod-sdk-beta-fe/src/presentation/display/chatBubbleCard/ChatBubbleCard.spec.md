@@ -4,7 +4,7 @@ Renders one chat message bubble with author, timestamp, delivery status, and a f
 
 Source: [ChatBubbleCard.vue](ChatBubbleCard.vue).
 
-Public import: `import { ChatBubbleCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ChatBubbleCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

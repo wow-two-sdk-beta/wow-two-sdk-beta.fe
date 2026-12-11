@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import {
   InertPill,
   Card,
@@ -16,9 +16,9 @@ import {
   TabsGroupPanel,
   TabsGroupTab,
   Tag,
-} from '@wod-beta/fe/presentation/display';
-import { Alert, Banner, ProgressBar } from '@wod-beta/fe/presentation/feedback';
-import { CheckboxField, SwitchField, TextInput, ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
+} from '@wod-sdk-beta/fe/presentation/display';
+import { Alert, Banner, ProgressBar } from '@wod-sdk-beta/fe/presentation/feedback';
+import { CheckboxField, SwitchField, TextInput, ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
 
 /* A product surface built only from SDK components and theme tokens — "how does this theme feel". Everything
    stays inline (no popovers or dialogs): portaled UI would leave the preview scope for the atlas theme. */

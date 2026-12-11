@@ -17,13 +17,13 @@ export default defineConfig({
   resolve: {
     alias: libSourceAliases(libRoot, [
       {
-        find: '@wod-beta/fe/styles.css',
+        find: '@wod-sdk-beta/fe/styles.css',
         replacement: path.resolve(libRoot, 'src/index.css'),
       },
       { find: /^@src\//, replacement: `${path.resolve(libRoot, 'src')}/` },
     ]),
   },
   optimizeDeps: {
-    exclude: ['@wod-beta/fe'],
+    exclude: ['@wod-sdk-beta/fe'],
   },
 });

@@ -4,7 +4,7 @@ Renders a decorative rule between groups of items, hidden from the accessibility
 
 Source: [ListboxPickerSeparator.vue](ListboxPickerSeparator.vue).
 
-Public import: `import { ListboxPickerSeparator } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ListboxPickerSeparator } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

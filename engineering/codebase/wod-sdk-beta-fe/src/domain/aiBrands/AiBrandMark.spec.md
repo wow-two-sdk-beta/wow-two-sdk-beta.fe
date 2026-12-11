@@ -1,6 +1,6 @@
 # AiBrandMark
 
-Source: [AiBrandMark.vue](AiBrandMark.vue), [AiBrands.ts](AiBrands.ts), [AiBrandMarkData.ts](AiBrandMarkData.ts) (generated). Exported from `domain/aiBrands`, subpath `@wod-beta/fe/domain/aiBrands`; not part of the root barrel.
+Source: [AiBrandMark.vue](AiBrandMark.vue), [AiBrands.ts](AiBrands.ts), [AiBrandMarkData.ts](AiBrandMarkData.ts) (generated). Exported from `domain/aiBrands`, subpath `@wod-sdk-beta/fe/domain/aiBrands`; not part of the root barrel.
 
 Draws the mark of the AI brand that named a model — Claude, Gemini, OpenAI and the other providers — so a console can show which model processed a record. A brand the SDK does not know draws a neutral pill, never an empty box. Lucide has no brand logos, so the marks are vendored; the module has no runtime dependency beyond `lucide-vue-next` for the pill glyph.
 
@@ -72,4 +72,4 @@ The inner markup is rendered with `v-html` on the `<svg>`. It is generated, allo
 
 ## Placement
 
-`@wod-beta/fe-ai` is the natural home for the resolver, but it is unpublished (its first npm publish is a hand step), so a package that must depend on the core SDK cannot depend on it yet. `domain/` already holds product-level helpers (`color`, `emoji`); the resolver is to move to `fe-ai` once that package publishes.
+`@wod-sdk-beta/fe-ai` is the natural home for the resolver, but it is unpublished (its first npm publish is a hand step), so a package that must depend on the core SDK cannot depend on it yet. `domain/` already holds product-level helpers (`color`, `emoji`); the resolver is to move to `fe-ai` once that package publishes.

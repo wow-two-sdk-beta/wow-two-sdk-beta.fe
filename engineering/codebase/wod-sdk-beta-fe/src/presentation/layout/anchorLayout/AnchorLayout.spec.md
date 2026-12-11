@@ -4,7 +4,7 @@ Renders a positioned overlay anchored to its nearest positioned ancestor — for
 
 Source: [AnchorLayout.vue](AnchorLayout.vue).
 
-Public import: `import { AnchorLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AnchorLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

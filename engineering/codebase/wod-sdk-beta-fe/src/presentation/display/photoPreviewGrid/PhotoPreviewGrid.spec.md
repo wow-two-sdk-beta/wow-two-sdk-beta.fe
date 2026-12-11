@@ -5,7 +5,7 @@ previews and nothing else: the viewer that opens at the reported index belongs t
 
 Source: [PhotoPreviewGrid.vue](PhotoPreviewGrid.vue).
 
-Public import: `import { PhotoPreviewGrid, PhotoPreviewLimit } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { PhotoPreviewGrid, PhotoPreviewLimit } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Anatomy
 

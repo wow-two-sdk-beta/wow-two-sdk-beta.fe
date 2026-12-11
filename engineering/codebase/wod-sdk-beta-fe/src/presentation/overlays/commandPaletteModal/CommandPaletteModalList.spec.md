@@ -4,7 +4,7 @@ Renders the scrollable `role="listbox"` the search input drives.
 
 Source: [CommandPaletteModalList.vue](CommandPaletteModalList.vue).
 
-Public import: `import { CommandPaletteModalList } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { CommandPaletteModalList } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

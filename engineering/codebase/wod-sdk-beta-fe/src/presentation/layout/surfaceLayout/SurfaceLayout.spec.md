@@ -4,7 +4,7 @@ Renders a styled visual surface composed from the `surfaceVariants` matrix.
 
 Source: [SurfaceLayout.vue](SurfaceLayout.vue).
 
-Public import: `import { SurfaceLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { SurfaceLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

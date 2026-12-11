@@ -1,6 +1,6 @@
 # MapLinks
 
-Source: [MapLinks.vue](MapLinks.vue), [MapBrandMark.vue](MapBrandMark.vue), [MapSearchUrl.ts](MapSearchUrl.ts), [MapProvider.ts](MapProvider.ts), [MapBrandMarkData.ts](MapBrandMarkData.ts) (vendored). Exported from `domain/maps`, subpath `@wod-beta/fe/domain/maps`; not part of the root barrel.
+Source: [MapLinks.vue](MapLinks.vue), [MapBrandMark.vue](MapBrandMark.vue), [MapSearchUrl.ts](MapSearchUrl.ts), [MapProvider.ts](MapProvider.ts), [MapBrandMarkData.ts](MapBrandMarkData.ts) (vendored). Exported from `domain/maps`, subpath `@wod-sdk-beta/fe/domain/maps`; not part of the root barrel.
 
 Renders an inline row of icon-only links that open a place in Yandex Maps and Google Maps, such as right after an event's location text. Each link searches the place's text in that map, so no geocoding is needed; the map decides what the text means and may find nothing. Flagging places neither map finds belongs to a later Locations domain, not here. First consumers: the SCFD console beside an extracted event's location, then Ocharo's event pages.
 

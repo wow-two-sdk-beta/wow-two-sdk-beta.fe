@@ -1,19 +1,28 @@
-# @wod-beta/fe migration
+# @wod-sdk-beta/fe migration
 
-*Last updated: 2026-12-10*
+*Last updated: 2026-12-12*
 
 Consumer-facing changes per published version, newest first. The package was `ui-vue` through `0.0.17` and `fe` in
-the previous npm scope through `0.0.87`; `@wod-beta/fe` continues the same `0.0.y` sequence. React is parked and has a
-different public API; importing the Vue package is not a symbol-for-symbol package swap.
+the previous npm scope through `0.0.87`; `@wod-beta/fe` on npmjs held `0.0.88`; `@wod-sdk-beta/fe` on GitHub Packages
+continues the same `0.0.y` sequence from `0.0.89`. React is parked and has a different public API; importing the Vue
+package is not a symbol-for-symbol package swap.
+
+## 0.0.89 — GitHub Packages
+
+The package moved from npmjs to GitHub Packages as `@wod-sdk-beta/fe` (GitHub accepts only the owning org as the
+scope). Replace `@wod-beta/fe` with `@wod-sdk-beta/fe` in `package.json`, every import, stylesheet and Tailwind
+`@source` path; every subpath stays the same. Add the scope mapping and a `read:packages` token to the consumer's
+`.npmrc`: `@wod-sdk-beta:registry=https://npm.pkg.github.com` and
+`//npm.pkg.github.com/:_authToken=${WOD_PACKAGES_TOKEN}`. There is no API change.
 
 ## 0.0.88 — WoD rename
 
-Install `@wod-beta/fe`, remove `@wow-two-beta/fe` and replace the specifier prefix in every import, stylesheet and
+Install `@wod-sdk-beta/fe`, remove `@wow-two-beta/fe` and replace the specifier prefix in every import, stylesheet and
 Tailwind `@source` path; every subpath stays the same. Values saved under the old storage keys are not read.
 
 | Was (`0.0.87`) | Now |
 |---|---|
-| Package `@wow-two-beta/fe` | `@wod-beta/fe` |
+| Package `@wow-two-beta/fe` | `@wod-sdk-beta/fe` |
 | `wowTwoEnvelope` (`foundation/http`) | `wodEnvelope` |
 | `AppFrame` `collapseStorageKey` default `wow-two.app-frame.sidebar-collapsed` | `wod.app-frame.sidebar-collapsed`; pass the old key to keep the saved state |
 | `EmojiRecentsKey` value `wow-two-beta.emoji.recents` | `wod-beta.emoji.recents` |

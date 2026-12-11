@@ -4,7 +4,7 @@ Renders an inline row of meta items with an optional trailing actions slot.
 
 Source: [MetaInlineText.vue](MetaInlineText.vue).
 
-Public import: `import { MetaInlineText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MetaInlineText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

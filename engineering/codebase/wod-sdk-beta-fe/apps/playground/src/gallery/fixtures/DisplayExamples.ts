@@ -183,7 +183,7 @@ const inCarousel = (node: VNode): VNode => h(Carousel, null, () => node);
 const inCarouselViewport = (node: VNode): VNode => inCarousel(h(CarouselViewport, null, () => node));
 
 /**
- * Every component `@wod-beta/fe/presentation/display` exports, as smoke cases.
+ * Every component `@wod-sdk-beta/fe/presentation/display` exports, as smoke cases.
  * Imported through the public barrel on purpose — a component missing from `index.ts` fails
  * here before a consumer finds it.
  */
@@ -249,7 +249,7 @@ export const displayExamples: readonly SmokeCase[] = [
 
   smokeCase('RelativeTime', RelativeTime, { value: Date.UTC(2026, 9, 12), now: Date.UTC(2026, 9, 15) }),
 
-  smokeCase('SnippetText', SnippetText, { text: 'pnpm add @wod-beta/fe' }),
+  smokeCase('SnippetText', SnippetText, { text: 'pnpm add @wod-sdk-beta/fe' }),
 
   smokeCase('NotificationIndicator', NotificationIndicator, {}),
 

@@ -4,7 +4,7 @@ Renders one `role="option"` row, hiding itself while the current filter excludes
 
 Source: [CommandPaletteModalItem.vue](CommandPaletteModalItem.vue).
 
-Public import: `import { CommandPaletteModalItem } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { CommandPaletteModalItem } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

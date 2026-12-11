@@ -1,7 +1,7 @@
-import { NoticePriority } from '@wod-beta/fe/feedback';
-import type { Politeness } from '@wod-beta/fe/foundation/primitives';
-import { OverlayPosition } from '@wod-beta/fe/foundation/styles';
-import { ToastGroupMotion, ToastMotion, ToastSurface, ToastTimer } from '@wod-beta/fe/presentation/feedback';
+import { NoticePriority } from '@wod-sdk-beta/fe/feedback';
+import type { Politeness } from '@wod-sdk-beta/fe/foundation/primitives';
+import { OverlayPosition } from '@wod-sdk-beta/fe/foundation/styles';
+import { ToastGroupMotion, ToastMotion, ToastSurface, ToastTimer } from '@wod-sdk-beta/fe/presentation/feedback';
 
 /** The entry and exit motions the lab offers, each with its label and timing detail. */
 export const ToastMotions = {

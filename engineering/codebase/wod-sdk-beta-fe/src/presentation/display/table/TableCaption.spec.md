@@ -4,7 +4,7 @@ Renders the `caption` of a `Table`, placed below the grid.
 
 Source: [TableCaption.vue](TableCaption.vue).
 
-Public import: `import { TableCaption } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TableCaption } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

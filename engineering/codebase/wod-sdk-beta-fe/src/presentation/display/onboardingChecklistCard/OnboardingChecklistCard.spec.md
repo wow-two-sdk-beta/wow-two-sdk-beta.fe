@@ -4,7 +4,7 @@ Renders an onboarding card — title, progress meter, and the checklist rows in 
 
 Source: [OnboardingChecklistCard.vue](OnboardingChecklistCard.vue).
 
-Public import: `import { OnboardingChecklistCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { OnboardingChecklistCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

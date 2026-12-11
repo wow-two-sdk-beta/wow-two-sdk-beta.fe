@@ -4,7 +4,7 @@ Renders a rotational dial whose arc, pointer and readout track one value, turned
 
 Source: [KnobInput.vue](KnobInput.vue).
 
-Public import: `import { KnobInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { KnobInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

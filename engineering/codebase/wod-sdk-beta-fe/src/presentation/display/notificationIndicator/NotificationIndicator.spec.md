@@ -4,7 +4,7 @@ Renders a tiny coloured unread dot, absolutely placed over its parent when given
 
 Source: [NotificationIndicator.vue](NotificationIndicator.vue).
 
-Public import: `import { NotificationIndicator } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { NotificationIndicator } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the selected item's label inside the trigger, or the placeholder while n
 
 Source: [SelectPickerValue.vue](SelectPickerValue.vue).
 
-Public import: `import { SelectPickerValue } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SelectPickerValue } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

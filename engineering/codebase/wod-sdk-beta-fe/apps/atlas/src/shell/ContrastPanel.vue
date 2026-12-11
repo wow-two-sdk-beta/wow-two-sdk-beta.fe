@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Theme } from '@wod-beta/fe/foundation/themes';
-import { InertPill } from '@wod-beta/fe/presentation/display';
+import type { Theme } from '@wod-sdk-beta/fe/foundation/themes';
+import { InertPill } from '@wod-sdk-beta/fe/presentation/display';
 import { contrastReport, type PairResult } from '../content/contrast';
 
 /** The live WCAG report for both modes: pass counts, failures first, then the pairs with the least headroom. */

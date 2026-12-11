@@ -4,7 +4,7 @@ Renders the floating panel below the trigger, hosting the rows as a multi-select
 
 Source: [MultiSelectPickerContent.vue](MultiSelectPickerContent.vue).
 
-Public import: `import { MultiSelectPickerContent } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MultiSelectPickerContent } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

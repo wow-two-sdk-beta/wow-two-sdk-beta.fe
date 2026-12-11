@@ -4,7 +4,7 @@ Renders only its slot, owning the open state and hover timing of the HoverCard t
 
 Source: [HoverCard.vue](HoverCard.vue).
 
-Public import: `import { HoverCard } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { HoverCard } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

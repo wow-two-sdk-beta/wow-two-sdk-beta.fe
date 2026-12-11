@@ -1,13 +1,13 @@
 /* ---------------------------------------------------------------------------
- * @wod-beta/fe — themes (foundation module).
+ * @wod-sdk-beta/fe — themes (foundation module).
  *
  * A theme ENGINE: derive proven light/dark token sets from an OKLCH seed, apply
  * a curated theme by name, validate any theme for WCAG AA, and emit the scoped
  * CSS / JSON manifest an app (or Claude) uses to "use theme X".
  *
- * Import: `import { THEMES, getTheme, generateTheme } from '@wod-beta/fe/themes'`
+ * Import: `import { THEMES, getTheme, generateTheme } from '@wod-sdk-beta/fe/themes'`
  * Apply : add `theme-{id}` to a root element; toggle `.dark` for dark mode.
- *         The matching stylesheet ships at `@wod-beta/fe/themes.css`.
+ *         The matching stylesheet ships at `@wod-sdk-beta/fe/themes.css`.
  *
  * Foundation layer — no upward imports (ESLint enforces).
  * ------------------------------------------------------------------------- */

@@ -4,7 +4,7 @@ Renders the anchored panel for one item.
 
 Source: [NavigationMenuContent.vue](NavigationMenuContent.vue).
 
-Public import: `import { NavigationMenuContent } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { NavigationMenuContent } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

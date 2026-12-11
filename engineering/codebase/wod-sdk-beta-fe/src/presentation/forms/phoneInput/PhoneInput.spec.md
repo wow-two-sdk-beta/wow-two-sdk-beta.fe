@@ -4,7 +4,7 @@ Renders a country dial-code select beside a national-number field, emitting one 
 
 Source: [PhoneInput.vue](PhoneInput.vue).
 
-Public import: `import { PhoneInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { PhoneInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders one tab button; the selected tab is the roving tab stop, per APG.
 
 Source: [TabsGroupTab.vue](TabsGroupTab.vue).
 
-Public import: `import { TabsGroupTab } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TabsGroupTab } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

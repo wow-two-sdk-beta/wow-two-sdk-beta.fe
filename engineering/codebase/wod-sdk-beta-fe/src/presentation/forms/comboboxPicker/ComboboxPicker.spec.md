@@ -4,7 +4,7 @@ Renders a type-to-filter picker — the input and panel children, plus the hidde
 
 Source: [ComboboxPicker.vue](ComboboxPicker.vue).
 
-Public import: `import { ComboboxPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ComboboxPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

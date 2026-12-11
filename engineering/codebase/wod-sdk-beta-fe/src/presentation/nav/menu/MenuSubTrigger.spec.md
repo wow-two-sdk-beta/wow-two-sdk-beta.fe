@@ -4,7 +4,7 @@ Renders the menu row that opens its `MenuSub`'s submenu beside it, with a traili
 
 Source: [MenuSubTrigger.vue](MenuSubTrigger.vue).
 
-Public import: `import { MenuSubTrigger } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuSubTrigger } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

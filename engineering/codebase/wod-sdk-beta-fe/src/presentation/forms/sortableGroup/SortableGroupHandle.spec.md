@@ -4,7 +4,7 @@ Renders the grab affordance of a `SortableGroupItem` — pointer arms the drag, 
 
 Source: [SortableGroupHandle.vue](SortableGroupHandle.vue).
 
-Public import: `import { SortableGroupHandle } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SortableGroupHandle } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

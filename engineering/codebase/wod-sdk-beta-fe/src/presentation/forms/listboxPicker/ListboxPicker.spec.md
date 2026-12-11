@@ -4,7 +4,7 @@ Renders a keyboard-navigable option list with type-to-select, single or multi se
 
 Source: [ListboxPicker.vue](ListboxPicker.vue).
 
-Public import: `import { ListboxPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ListboxPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

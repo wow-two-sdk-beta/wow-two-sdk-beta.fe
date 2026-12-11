@@ -4,7 +4,7 @@ Renders the edit-mode input, shown only while editing, focused with the caret at
 
 Source: [EditableInputInput.vue](EditableInputInput.vue).
 
-Public import: `import { EditableInputInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EditableInputInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

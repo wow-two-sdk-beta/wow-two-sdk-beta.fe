@@ -4,7 +4,7 @@ Renders one `<li>` of the strip, pairing a trigger or link with its content pane
 
 Source: [NavigationMenuItem.vue](NavigationMenuItem.vue).
 
-Public import: `import { NavigationMenuItem } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { NavigationMenuItem } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

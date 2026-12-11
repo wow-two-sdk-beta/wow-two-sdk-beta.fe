@@ -4,7 +4,7 @@ Renders a cron-string input with a live plain-English preview of when the expres
 
 Source: [CronInput.vue](CronInput.vue).
 
-Public import: `import { CronInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CronInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

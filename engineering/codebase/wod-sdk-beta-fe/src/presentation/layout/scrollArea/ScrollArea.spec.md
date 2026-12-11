@@ -4,7 +4,7 @@ Renders a native scrollable container with stable visuals.
 
 Source: [ScrollArea.vue](ScrollArea.vue).
 
-Public import: `import { ScrollArea } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { ScrollArea } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

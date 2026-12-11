@@ -4,7 +4,7 @@ Renders a `NumberInput` with a trailing `%` decoration; the typed value stays th
 
 Source: [PercentInput.vue](PercentInput.vue).
 
-Public import: `import { PercentInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { PercentInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

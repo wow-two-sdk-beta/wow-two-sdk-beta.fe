@@ -4,7 +4,7 @@ Renders the tabs root that owns the active value and shares it with its parts.
 
 Source: [TabsGroup.vue](TabsGroup.vue).
 
-Public import: `import { TabsGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TabsGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

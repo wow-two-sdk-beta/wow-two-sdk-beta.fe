@@ -4,7 +4,7 @@ Renders a checkbox, its right-side label and an optional description in one clic
 
 Source: [CheckboxField.vue](CheckboxField.vue).
 
-Public import: `import { CheckboxField } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CheckboxField } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

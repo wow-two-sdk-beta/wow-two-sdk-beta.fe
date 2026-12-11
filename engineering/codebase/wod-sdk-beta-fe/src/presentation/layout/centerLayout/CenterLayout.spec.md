@@ -4,7 +4,7 @@ Renders a flex shorthand that centers its children on both axes.
 
 Source: [CenterLayout.vue](CenterLayout.vue).
 
-Public import: `import { CenterLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { CenterLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

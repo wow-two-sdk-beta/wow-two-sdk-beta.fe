@@ -4,7 +4,7 @@ Renders the muted supporting line under a `CardTitle`, at body-text scale.
 
 Source: [CardDescription.vue](CardDescription.vue).
 
-Public import: `import { CardDescription } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CardDescription } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

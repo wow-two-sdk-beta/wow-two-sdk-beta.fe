@@ -4,7 +4,7 @@ Renders the app's transient notification stack from the feedback bus. Mount once
 
 Source: [FeedbackToastHost.vue](FeedbackToastHost.vue).
 
-Public import: `import { FeedbackToastHost } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { FeedbackToastHost } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

@@ -36,7 +36,7 @@ import Button from '../button/Button.vue';
 /**
  * Renders the refresh control a region reruns its reads with — a `Button` preset that swaps the refresh icon for the
  * spinner while `isRefreshing`, keeps its label and width, and swallows repeat clicks until the refresh settles. Pair
- * it with `useRefresh` from `@wod-beta/fe/query`, which also drives the region's placeholders.
+ * it with `useRefresh` from `@wod-sdk-beta/fe/query`, which also drives the region's placeholders.
  */
 defineOptions({ name: 'RefreshButton', inheritAttrs: false });
 

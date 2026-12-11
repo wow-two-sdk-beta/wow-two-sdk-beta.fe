@@ -4,7 +4,7 @@ Renders a single-choice dropdown — the popover hosting trigger and panel, plus
 
 Source: [SelectPicker.vue](SelectPicker.vue).
 
-Public import: `import { SelectPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SelectPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

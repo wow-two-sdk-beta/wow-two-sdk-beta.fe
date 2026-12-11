@@ -4,7 +4,7 @@ Renders a numbered "how it works" step — faint step number, tinted icon badge,
 
 Source: [StepCard.vue](StepCard.vue).
 
-Public import: `import { StepCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { StepCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

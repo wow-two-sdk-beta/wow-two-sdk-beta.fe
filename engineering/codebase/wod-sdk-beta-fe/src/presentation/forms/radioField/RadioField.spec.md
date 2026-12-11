@@ -4,7 +4,7 @@ Renders a radio, its right-side label and an optional description in one clickab
 
 Source: [RadioField.vue](RadioField.vue).
 
-Public import: `import { RadioField } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RadioField } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

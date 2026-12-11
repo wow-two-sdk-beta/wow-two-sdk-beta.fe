@@ -4,7 +4,7 @@ Renders a trigger button that opens a popover `RangeCalendarPicker` and closes o
 
 Source: [DateRangePicker.vue](DateRangePicker.vue).
 
-Public import: `import { DateRangePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { DateRangePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

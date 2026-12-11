@@ -4,7 +4,7 @@ Renders a `StackLayout` locked to `direction="row"` — children laid out left t
 
 Source: [HStackLayout.vue](HStackLayout.vue).
 
-Public import: `import { HStackLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { HStackLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

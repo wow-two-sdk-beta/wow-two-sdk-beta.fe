@@ -4,7 +4,7 @@ Headless incident reporting — the trail of what the user did, frozen when some
 
 Source: [CreateReporter.ts](CreateReporter.ts) · [IncidentReport.ts](IncidentReport.ts) · [ReportSink.ts](ReportSink.ts).
 
-Public import: `import { createReporter, httpReportSink } from '@wod-beta/fe/reporting';`.
+Public import: `import { createReporter, httpReportSink } from '@wod-sdk-beta/fe/reporting';`.
 
 ## Wiring
 

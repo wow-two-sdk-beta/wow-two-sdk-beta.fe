@@ -41,7 +41,7 @@ serves now.
   returns; a failed read keeps the last answer.
 
 ```ts
-import { useRunningVersion } from '@wod-beta/fe/foundation/net';
+import { useRunningVersion } from '@wod-sdk-beta/fe/foundation/net';
 
 const { version: runningVersion } = useRunningVersion(async () => (await api.status()).version);
 // No API: useRunningVersion(async () => (await (await fetch('/version.json', { cache: 'no-store' })).json()).version)
@@ -51,7 +51,7 @@ const { version: runningVersion } = useRunningVersion(async () => (await api.sta
 
 ## An Ocharo app
 
-Applies to Desk, Brand, Catalogue, Marketing, Editorial, Studio and Assets. Pin `@wod-beta/fe` to the release
+Applies to Desk, Brand, Catalogue, Marketing, Editorial, Studio and Assets. Pin `@wod-sdk-beta/fe` to the release
 that carries `AppFrame`; all seven sit on `0.0.42`, so no other breaking change is crossed.
 
 ### Delete
@@ -207,7 +207,7 @@ Applies to SCFD, Events, Wheelhouse and FSS, each in its own UI round.
 ### Wheelhouse (fe `0.0.38`)
 
 - The pin crosses `0.0.41`, which renamed the BFF routes and sign-in helpers; Wheelhouse signs in through GitHub, so
-  check its imports from `@wod-beta/fe/auth` first.
+  check its imports from `@wod-sdk-beta/fe/auth` first.
 - Delete from `bootstrap/AppLayout.vue`: the shell markup, the brand cell, the version badge, the toggle,
   `SidebarWidth`, the header's `border-(--wh-glass-edge)` and `shadow-(--wh-glass-shadow)`; delete `NavDrawer.vue`.
 - `theme-platform` now carries the frame glass: `--wh-glass-color`, `-edge`, `-highlight` and `-shadow` equal

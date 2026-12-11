@@ -4,7 +4,7 @@ Renders one comment: avatar and collapse rail, header line, body, actions, and n
 
 Source: [Comment.vue](Comment.vue).
 
-Public import: `import { Comment } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { Comment } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

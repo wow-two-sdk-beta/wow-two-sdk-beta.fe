@@ -3,7 +3,7 @@
 Renders the `N new` pill over a long collection while live items wait for the reader; activating shows them.
 Source: [NewItemsButton.vue](NewItemsButton.vue).
 
-Public import: `import { NewItemsButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { NewItemsButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

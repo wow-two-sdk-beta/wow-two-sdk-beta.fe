@@ -4,7 +4,7 @@ Renders an editable data grid with keyboard navigation between cells and per-cel
 
 Source: [DataGridEditor.vue](DataGridEditor.vue).
 
-Public import: `import { DataGridEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { DataGridEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

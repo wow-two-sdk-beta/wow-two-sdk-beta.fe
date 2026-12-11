@@ -4,7 +4,7 @@ Renders a scroll area that keeps only the rows near its viewport in the DOM.
 
 Source: [VirtualScrollArea.vue](VirtualScrollArea.vue).
 
-Public import: `import { VirtualScrollArea } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { VirtualScrollArea } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

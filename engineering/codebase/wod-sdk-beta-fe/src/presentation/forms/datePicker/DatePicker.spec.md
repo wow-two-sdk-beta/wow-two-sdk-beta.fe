@@ -4,7 +4,7 @@ Renders a trigger button that opens a popover `CalendarPicker` and shows the pic
 
 Source: [DatePicker.vue](DatePicker.vue).
 
-Public import: `import { DatePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { DatePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

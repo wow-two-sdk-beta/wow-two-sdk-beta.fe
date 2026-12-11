@@ -4,7 +4,7 @@ Renders the button that toggles the enclosing `DropdownMenu` and anchors its pan
 
 Source: [DropdownMenuTrigger.vue](DropdownMenuTrigger.vue).
 
-Public import: `import { DropdownMenuTrigger } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { DropdownMenuTrigger } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

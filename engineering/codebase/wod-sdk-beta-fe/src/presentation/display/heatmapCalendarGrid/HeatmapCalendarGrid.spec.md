@@ -4,8 +4,8 @@ Renders per-day activity as week columns over weekday rows, month labels above, 
 
 Source: [HeatmapCalendarGrid.vue](HeatmapCalendarGrid.vue).
 
-Public import: `import { HeatmapCalendarGrid } from '@wod-beta/fe/presentation/display';` (also from the
-package root, `@wod-beta/fe`).
+Public import: `import { HeatmapCalendarGrid } from '@wod-sdk-beta/fe/presentation/display';` (also from the
+package root, `@wod-sdk-beta/fe`).
 
 ## Contract
 

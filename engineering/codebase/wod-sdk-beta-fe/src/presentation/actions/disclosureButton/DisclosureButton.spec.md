@@ -4,7 +4,7 @@ Renders a full-width labelled button with a rotating chevron that expands or col
 
 Source: [DisclosureButton.vue](DisclosureButton.vue).
 
-Public import: `import { DisclosureButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { DisclosureButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

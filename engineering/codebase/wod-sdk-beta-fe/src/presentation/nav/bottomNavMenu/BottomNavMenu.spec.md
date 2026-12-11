@@ -4,7 +4,7 @@ Renders the mobile bottom navigation bar — three to five top-level destination
 
 Source: [BottomNavMenu.vue](BottomNavMenu.vue) · [BottomNavMenuItem.vue](BottomNavMenuItem.vue).
 
-Public import: `import { BottomNavMenu, BottomNavMenuItem } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { BottomNavMenu, BottomNavMenuItem } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

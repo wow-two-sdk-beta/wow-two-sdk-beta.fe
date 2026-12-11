@@ -6,7 +6,7 @@ is a plain confirm that still awaits the action.
 
 Source: [TypedConfirmModal.vue](TypedConfirmModal.vue).
 
-Public import: `import { TypedConfirmModal } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { TypedConfirmModal } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the main content region of a `Card`, padded to match its header and foot
 
 Source: [CardBody.vue](CardBody.vue).
 
-Public import: `import { CardBody } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CardBody } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

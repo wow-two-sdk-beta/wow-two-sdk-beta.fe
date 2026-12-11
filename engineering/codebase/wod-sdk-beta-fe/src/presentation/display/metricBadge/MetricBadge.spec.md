@@ -4,7 +4,7 @@ Renders an inline-flex label-value pill with a tone-tinted leading icon and an u
 
 Source: [MetricBadge.vue](MetricBadge.vue).
 
-Public import: `import { MetricBadge } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MetricBadge } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

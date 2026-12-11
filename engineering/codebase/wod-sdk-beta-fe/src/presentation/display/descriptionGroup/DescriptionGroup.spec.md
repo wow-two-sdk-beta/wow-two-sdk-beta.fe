@@ -4,7 +4,7 @@ Renders label-value pairs as a semantic `<dl>` for settings and property lists.
 
 Source: [DescriptionGroup.vue](DescriptionGroup.vue).
 
-Public import: `import { DescriptionGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { DescriptionGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

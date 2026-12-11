@@ -4,7 +4,7 @@ Renders an inline palette of selectable color swatches, arrow-key navigable in b
 
 Source: [ColorSwatchPicker.vue](ColorSwatchPicker.vue).
 
-Public import: `import { ColorSwatchPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ColorSwatchPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

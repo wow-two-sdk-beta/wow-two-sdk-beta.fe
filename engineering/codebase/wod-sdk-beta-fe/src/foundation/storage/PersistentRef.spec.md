@@ -2,7 +2,7 @@
 
 Source: [PersistentRef.ts](PersistentRef.ts).
 
-Public import: `import { createPersistentRef } from '@wod-beta/fe/foundation/storage';`.
+Public import: `import { createPersistentRef } from '@wod-sdk-beta/fe/foundation/storage';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a `keys` sequence as `KbdText` pills joined by connectors.
 
 Source: [KeyboardShortcutText.vue](KeyboardShortcutText.vue).
 
-Public import: `import { KeyboardShortcutText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { KeyboardShortcutText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a clipboard-copy button — for code blocks, ID / URL fields, and inline
 
 Source: [CopyButton.vue](CopyButton.vue).
 
-Public import: `import { CopyButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { CopyButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

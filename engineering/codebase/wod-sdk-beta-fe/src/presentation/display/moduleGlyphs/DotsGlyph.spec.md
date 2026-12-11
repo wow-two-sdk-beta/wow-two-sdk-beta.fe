@@ -4,7 +4,7 @@ Renders a three-dot glyph.
 
 Source: [DotsGlyph.vue](DotsGlyph.vue).
 
-Public import: `import { DotsGlyph } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { DotsGlyph } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

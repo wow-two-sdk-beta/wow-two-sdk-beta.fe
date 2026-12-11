@@ -4,7 +4,7 @@ Renders a page's identity — title, description and actions — with an outlet 
 
 Source: [PageHeader.vue](PageHeader.vue).
 
-Public import: `import { PageHeader } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { PageHeader } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

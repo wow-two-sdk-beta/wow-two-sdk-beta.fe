@@ -4,7 +4,7 @@ Renders the refresh control a region reruns its reads with — a `Button` preset
 
 Source: [RefreshButton.vue](RefreshButton.vue).
 
-Public import: `import { RefreshButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { RefreshButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

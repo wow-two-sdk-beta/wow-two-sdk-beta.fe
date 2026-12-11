@@ -4,7 +4,7 @@ Renders label, control, helper and error as one block, wiring the control throug
 
 Source: [Field.vue](Field.vue).
 
-Public import: `import { Field } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { Field } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

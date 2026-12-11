@@ -4,7 +4,7 @@ Renders a marketing feature tile — tinted icon badge, title, description — i
 
 Source: [FeatureCard.vue](FeatureCard.vue).
 
-Public import: `import { FeatureCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { FeatureCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

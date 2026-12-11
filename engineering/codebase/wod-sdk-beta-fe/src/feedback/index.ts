@@ -1,4 +1,4 @@
-// @wod-beta/fe/feedback — headless feedback bus: publishers call `notify`, a presentation adapter renders.
+// @wod-sdk-beta/fe/feedback — headless feedback bus: publishers call `notify`, a presentation adapter renders.
 
 // Bus — notice model, hub factory, default singleton
 export {

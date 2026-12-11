@@ -4,7 +4,7 @@ Renders the sliding track, wrapping each child in its own `role="group"` slide f
 
 Source: [CarouselSlides.vue](CarouselSlides.vue).
 
-Public import: `import { CarouselSlides } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselSlides } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

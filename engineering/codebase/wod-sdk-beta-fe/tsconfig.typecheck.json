@@ -8,10 +8,10 @@
     // Tests import playground modules; resolve their public subpaths to source before dist exists.
     "paths": {
       "@src/*": ["src/*"],
-      "@wod-beta/fe": ["src/index.ts"],
-      "@wod-beta/fe/foundation/*": ["src/foundation/*/index.ts"],
-      "@wod-beta/fe/domain/*": ["src/domain/*/index.ts"],
-      "@wod-beta/fe/presentation/*": ["src/presentation/*/index.ts"]
+      "@wod-sdk-beta/fe": ["src/index.ts"],
+      "@wod-sdk-beta/fe/foundation/*": ["src/foundation/*/index.ts"],
+      "@wod-sdk-beta/fe/domain/*": ["src/domain/*/index.ts"],
+      "@wod-sdk-beta/fe/presentation/*": ["src/presentation/*/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "tests/**/*.ts", "tests/**/*.vue"],

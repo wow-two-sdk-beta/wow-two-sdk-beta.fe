@@ -5,7 +5,7 @@ Renders the result pill of a filtered collection: the filters button, the "{matc
 
 Source: [FilterSummary.vue](FilterSummary.vue), [FilterSummaryFiltersButton.vue](FilterSummaryFiltersButton.vue).
 
-Public import: `import { FilterSummary, FilterSummaryFiltersButton } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { FilterSummary, FilterSummaryFiltersButton } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

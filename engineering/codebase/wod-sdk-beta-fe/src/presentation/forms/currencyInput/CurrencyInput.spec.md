@@ -4,7 +4,7 @@ Renders a `NumberInput` behind a leading currency symbol; the typed value stays 
 
 Source: [CurrencyInput.vue](CurrencyInput.vue).
 
-Public import: `import { CurrencyInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CurrencyInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

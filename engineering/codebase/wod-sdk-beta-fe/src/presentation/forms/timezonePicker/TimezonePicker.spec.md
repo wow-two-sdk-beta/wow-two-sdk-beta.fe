@@ -4,7 +4,7 @@ Renders a searchable picker of IANA time zones, each labelled with its UTC offse
 
 Source: [TimezonePicker.vue](TimezonePicker.vue).
 
-Public import: `import { TimezonePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TimezonePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

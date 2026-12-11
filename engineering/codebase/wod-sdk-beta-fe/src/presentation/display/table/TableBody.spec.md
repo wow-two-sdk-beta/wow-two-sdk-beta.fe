@@ -4,7 +4,7 @@ Renders the `tbody` of a `Table`, picking up striping and hover from the root.
 
 Source: [TableBody.vue](TableBody.vue).
 
-Public import: `import { TableBody } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TableBody } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

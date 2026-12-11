@@ -4,7 +4,7 @@ Renders text filled with a gradient through `background-clip: text`.
 
 Source: [GradientText.vue](GradientText.vue).
 
-Public import: `import { GradientText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { GradientText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

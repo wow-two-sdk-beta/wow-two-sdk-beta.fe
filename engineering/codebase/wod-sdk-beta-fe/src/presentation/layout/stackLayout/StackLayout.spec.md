@@ -4,7 +4,7 @@ Renders a vertical (default) or horizontal flex container with gap and alignment
 
 Source: [StackLayout.vue](StackLayout.vue).
 
-Public import: `import { StackLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { StackLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a full-bleed `<section>` band with an inner centered `ContainerLayout`.
 
 Source: [Section.vue](Section.vue).
 
-Public import: `import { Section } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { Section } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

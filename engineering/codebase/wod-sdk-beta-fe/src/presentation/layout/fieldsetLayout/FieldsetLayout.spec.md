@@ -4,7 +4,7 @@ Renders a semantic `<fieldset>` grouping related controls, labelled by a `Legend
 
 Source: [FieldsetLayout.vue](FieldsetLayout.vue).
 
-Public import: `import { FieldsetLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { FieldsetLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

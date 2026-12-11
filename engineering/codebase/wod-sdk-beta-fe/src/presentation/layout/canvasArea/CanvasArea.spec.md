@@ -4,7 +4,7 @@ Renders caller content on a plane that pans and zooms inside a fixed box.
 
 Source: [CanvasArea.vue](CanvasArea.vue).
 
-Public import: `import { CanvasArea } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { CanvasArea } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

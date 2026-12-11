@@ -5,7 +5,7 @@ Renders a `ListGroup` row with an optional check marker, leading / trailing ador
 
 Source: [ListGroupItem.vue](ListGroupItem.vue).
 
-Public import: `import { ListGroupItem } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ListGroupItem } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

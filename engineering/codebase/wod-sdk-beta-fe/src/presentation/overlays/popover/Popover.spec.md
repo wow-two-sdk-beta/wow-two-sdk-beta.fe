@@ -4,7 +4,7 @@ Renders only its slot, owning the open state and placement of the Popover tree b
 
 Source: [Popover.vue](Popover.vue).
 
-Public import: `import { Popover } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { Popover } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

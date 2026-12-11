@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, h, ref, shallowRef, watch } from 'vue';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { InertPill, DataTable } from '@wod-beta/fe/presentation/display';
-import { SearchInput, ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
-import { Pagination } from '@wod-beta/fe/presentation/nav';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { InertPill, DataTable } from '@wod-sdk-beta/fe/presentation/display';
+import { SearchInput, ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { Pagination } from '@wod-sdk-beta/fe/presentation/nav';
 
 /* Data console archetype: filters and search over a dense table, a bulk bar once rows are picked, and pagination.
    Filters reset the page, and a bulk action applies to exactly the picked rows. */

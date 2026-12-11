@@ -4,7 +4,7 @@ Renders the one-click Report action a failure notice carries — Report → Send
 
 Source: [ReportAction.vue](ReportAction.vue).
 
-Public import: `import { ReportAction } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { ReportAction } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders one slide's content box.
 
 Source: [CarouselSlide.vue](CarouselSlide.vue).
 
-Public import: `import { CarouselSlide } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselSlide } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

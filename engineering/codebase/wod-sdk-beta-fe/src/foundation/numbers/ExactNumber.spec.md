@@ -1,6 +1,6 @@
 # ExactNumber
 
-Immutable finite decimal values and explicit arithmetic. Public entry: `@wod-beta/fe/foundation/numbers`.
+Immutable finite decimal values and explicit arithmetic. Public entry: `@wod-sdk-beta/fe/foundation/numbers`.
 
 ## Creation and identity
 

@@ -4,7 +4,7 @@ Renders an icon, title, description, and actions laid over the `AlertSimple` ato
 
 Source: [Alert.vue](Alert.vue).
 
-Public import: `import { Alert } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { Alert } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

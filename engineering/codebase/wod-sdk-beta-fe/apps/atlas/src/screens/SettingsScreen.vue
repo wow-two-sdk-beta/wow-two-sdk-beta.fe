@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, shallowRef } from 'vue';
 import { Bell, CreditCard, Shield, User } from 'lucide-vue-next';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { DescriptionGroup, LegendText } from '@wod-beta/fe/presentation/display';
-import { Field, SwitchField, TextAreaInput, TextInput } from '@wod-beta/fe/presentation/forms';
-import { FieldsetLayout } from '@wod-beta/fe/presentation/layout';
-import { NavItem } from '@wod-beta/fe/presentation/nav';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { DescriptionGroup, LegendText } from '@wod-sdk-beta/fe/presentation/display';
+import { Field, SwitchField, TextAreaInput, TextInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { FieldsetLayout } from '@wod-sdk-beta/fe/presentation/layout';
+import { NavItem } from '@wod-sdk-beta/fe/presentation/nav';
 
 /* Settings archetype: a section list beside grouped forms. Edits stay a draft until "Save", which states what
    happened — the save feedback the archetype names. */

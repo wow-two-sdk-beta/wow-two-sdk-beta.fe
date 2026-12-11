@@ -4,7 +4,7 @@ Renders a two-pane layout — fixed-width aside + flexible main.
 
 Source: [TwoColumnLayout.vue](TwoColumnLayout.vue).
 
-Public import: `import { TwoColumnLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { TwoColumnLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

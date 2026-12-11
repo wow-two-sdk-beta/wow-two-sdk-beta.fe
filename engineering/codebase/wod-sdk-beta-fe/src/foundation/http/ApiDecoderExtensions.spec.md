@@ -2,7 +2,7 @@
 
 Source: [ApiDecoderExtensions.ts](ApiDecoderExtensions.ts).
 
-Public import: `import { ApiDecoderExtensions } from '@wod-beta/fe/foundation/http';`.
+Public import: `import { ApiDecoderExtensions } from '@wod-sdk-beta/fe/foundation/http';`.
 
 ## Contract
 

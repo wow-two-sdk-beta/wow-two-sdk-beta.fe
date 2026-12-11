@@ -4,7 +4,7 @@ Renders the step-forward nav button.
 
 Source: [CarouselNext.vue](CarouselNext.vue).
 
-Public import: `import { CarouselNext } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselNext } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders its trigger and, once pressed, an anchored panel that asks the reader to
 
 Source: [ConfirmPopover.vue](ConfirmPopover.vue).
 
-Public import: `import { ConfirmPopover } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { ConfirmPopover } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

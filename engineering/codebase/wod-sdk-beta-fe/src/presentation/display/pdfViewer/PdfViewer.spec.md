@@ -4,7 +4,7 @@ Renders a PDF inline with page and zoom controls over the browser built-in viewe
 
 Source: [PdfViewer.vue](PdfViewer.vue).
 
-Public import: `import { PdfViewer } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { PdfViewer } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

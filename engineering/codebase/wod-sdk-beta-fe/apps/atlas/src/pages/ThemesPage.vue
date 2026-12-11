@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { Check } from 'lucide-vue-next';
-import { THEMES, type Theme } from '@wod-beta/fe/foundation/themes';
+import { THEMES, type Theme } from '@wod-sdk-beta/fe/foundation/themes';
 import { findArchetype } from '../content/layouts';
 import { isDark, themeId } from '../theme';
 import ChoicePills from '../shell/ChoicePills.vue';

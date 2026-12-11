@@ -4,7 +4,7 @@ Renders a colored dot encoding a person's presence — online / idle / busy / of
 
 Source: [PresenceIndicator.vue](PresenceIndicator.vue).
 
-Public import: `import { PresenceIndicator } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { PresenceIndicator } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

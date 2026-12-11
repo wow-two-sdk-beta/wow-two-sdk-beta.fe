@@ -4,7 +4,7 @@ Renders the option rows in a portalled panel anchored under the input, dismissed
 
 Source: [ComboboxPickerContent.vue](ComboboxPickerContent.vue).
 
-Public import: `import { ComboboxPickerContent } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ComboboxPickerContent } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

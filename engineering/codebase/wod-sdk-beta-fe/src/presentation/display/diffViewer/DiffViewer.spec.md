@@ -4,7 +4,7 @@ Renders a line-level diff in split or unified columns, from its own LCS pass.
 
 Source: [DiffViewer.vue](DiffViewer.vue).
 
-Public import: `import { DiffViewer } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { DiffViewer } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

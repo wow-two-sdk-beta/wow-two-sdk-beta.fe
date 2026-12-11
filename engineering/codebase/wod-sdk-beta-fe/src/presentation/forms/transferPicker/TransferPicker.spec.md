@@ -4,7 +4,7 @@ Renders two lists side by side — what is available and what is selected — wi
 
 Source: [TransferPicker.vue](TransferPicker.vue) · lists: [ListboxPicker](../listboxPicker/ListboxPicker.spec.md).
 
-Public import: `import { TransferPicker, type TransferOption } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TransferPicker, type TransferOption } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

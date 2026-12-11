@@ -4,7 +4,7 @@ Renders a calendar in day, week, month, year, or agenda view, under a header of 
 
 Source: [EventCalendarViewer.vue](EventCalendarViewer.vue).
 
-Public import: `import { EventCalendarViewer } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { EventCalendarViewer } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

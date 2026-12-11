@@ -4,7 +4,7 @@ Renders a pad the reader signs with a pointer — mouse, pen or finger — plus 
 
 Source: [SignatureInput.vue](SignatureInput.vue).
 
-Public import: `import { SignatureInput, SignatureFormat } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SignatureInput, SignatureFormat } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

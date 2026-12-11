@@ -4,7 +4,7 @@ Renders an `<input type="url">` with `inputmode="url"` and `autocomplete="url"` 
 
 Source: [UrlInput.vue](UrlInput.vue).
 
-Public import: `import { UrlInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { UrlInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

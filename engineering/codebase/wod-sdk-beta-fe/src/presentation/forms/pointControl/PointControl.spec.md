@@ -1,11 +1,11 @@
 # PointControl
 
 Normalized two-axis point selection for texture anchors and spatial form values.
-Public import: `import { PointControl } from '@wod-beta/fe/presentation/forms'`.
+Public import: `import { PointControl } from '@wod-sdk-beta/fe/presentation/forms'`.
 Source: [PointControl.vue](PointControl.vue).
 
 Consumers that do not import the global SDK stylesheet import
-`@wod-beta/fe/presentation/forms/point-control/styles.css` beside their own Tailwind and semantic tokens.
+`@wod-sdk-beta/fe/presentation/forms/point-control/styles.css` beside their own Tailwind and semantic tokens.
 
 ## Value
 

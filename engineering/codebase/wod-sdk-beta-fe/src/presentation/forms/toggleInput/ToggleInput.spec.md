@@ -4,7 +4,7 @@ Renders a two-state action button that shows and announces whether it is current
 
 Source: [ToggleInput.vue](ToggleInput.vue).
 
-Public import: `import { ToggleInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

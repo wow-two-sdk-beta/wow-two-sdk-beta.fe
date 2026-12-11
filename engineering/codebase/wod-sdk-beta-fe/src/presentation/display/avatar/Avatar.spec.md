@@ -4,7 +4,7 @@ Renders a user image avatar that falls back to initials, with tone, ring, and lo
 
 Source: [Avatar.vue](Avatar.vue).
 
-Public import: `import { Avatar } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { Avatar } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

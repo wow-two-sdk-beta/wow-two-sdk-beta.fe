@@ -4,7 +4,7 @@ Renders one label-value row with an optional leading icon.
 
 Source: [InfoRow.vue](InfoRow.vue).
 
-Public import: `import { InfoRow } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { InfoRow } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

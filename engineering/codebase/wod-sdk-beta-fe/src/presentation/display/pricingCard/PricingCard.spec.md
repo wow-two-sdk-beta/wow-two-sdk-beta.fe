@@ -4,7 +4,7 @@ Renders a pricing tier: name, price baseline, tagline, checked feature list, bot
 
 Source: [PricingCard.vue](PricingCard.vue).
 
-Public import: `import { PricingCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { PricingCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

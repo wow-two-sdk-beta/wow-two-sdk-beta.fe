@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { SeparatorLayout } from '@wod-beta/fe/presentation/layout';
-import { Tooltip } from '@wod-beta/fe/presentation/overlays';
-import * as display from '@wod-beta/fe/presentation/display';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import { SeparatorLayout } from '@wod-sdk-beta/fe/presentation/layout';
+import { Tooltip } from '@wod-sdk-beta/fe/presentation/overlays';
+import * as display from '@wod-sdk-beta/fe/presentation/display';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import { ArrowUpRight, Calendar, CalendarRange, History, ImageOff, Inbox, MapPin, Shapes } from 'lucide-vue-next';
-import { Icon } from '@wod-beta/fe/foundation/icons';
-import { AiBrandIds, AiBrandMark, aiModelLabel } from '@wod-beta/fe/domain/aiBrands';
-import { MapBrandMark, MapLinks, MapProviders } from '@wod-beta/fe/domain/maps';
+import { Icon } from '@wod-sdk-beta/fe/foundation/icons';
+import { AiBrandIds, AiBrandMark, aiModelLabel } from '@wod-sdk-beta/fe/domain/aiBrands';
+import { MapBrandMark, MapLinks, MapProviders } from '@wod-sdk-beta/fe/domain/maps';
 import Demo from '../gallery/Demo.vue';
 import Matrix from '../gallery/Matrix.vue';
 import AutoGroup from '../gallery/AutoGroup.vue';
@@ -576,7 +576,7 @@ const mediaIndex = ref(0);
         <div class="space-y-2">
           <p class="text-sm">InlineLayout <CodeText>pnpm build</CodeText> in a sentence.</p>
           <CodeText variant="block">const x = 1;\nconst y = 2;</CodeText>
-          <SnippetText text="pnpm add @wod-beta/fe" />
+          <SnippetText text="pnpm add @wod-sdk-beta/fe" />
           <SnippetText variant="block" text="pnpm --filter playground dev" />
         </div>
       </Demo>

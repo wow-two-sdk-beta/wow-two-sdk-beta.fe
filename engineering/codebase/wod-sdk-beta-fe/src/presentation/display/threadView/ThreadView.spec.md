@@ -4,7 +4,7 @@ Renders the chrome of a thread panel: header, parent message, reply-count separa
 
 Source: [ThreadView.vue](ThreadView.vue).
 
-Public import: `import { ThreadView } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ThreadView } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders only its slot, pairing one `MenubarTrigger` with its `MenubarContent`.
 
 Source: [MenubarMenu.vue](MenubarMenu.vue).
 
-Public import: `import { MenubarMenu } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenubarMenu } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

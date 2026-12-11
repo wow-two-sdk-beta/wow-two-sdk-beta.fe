@@ -5,7 +5,7 @@ sites.
 
 Source: [AppSwitcherMenu.vue](AppSwitcherMenu.vue).
 
-Public import: `import { AppSwitcherMenu, AppSwitcherKind } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { AppSwitcherMenu, AppSwitcherKind } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

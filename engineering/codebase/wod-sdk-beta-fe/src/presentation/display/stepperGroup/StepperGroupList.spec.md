@@ -4,7 +4,7 @@ Renders the step strip, its arrow-key navigation coming from the surrounding `Ro
 
 Source: [StepperGroupList.vue](StepperGroupList.vue).
 
-Public import: `import { StepperGroupList } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { StepperGroupList } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

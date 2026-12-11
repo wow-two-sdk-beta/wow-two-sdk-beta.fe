@@ -4,7 +4,7 @@ Renders a numeric count badge showing `value` or `{max}+` past the cap, hidden a
 
 Source: [CountBadge.vue](CountBadge.vue).
 
-Public import: `import { CountBadge } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CountBadge } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

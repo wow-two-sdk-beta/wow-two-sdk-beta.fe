@@ -5,7 +5,7 @@ after the label.
 
 Source: [InertPill.vue](InertPill.vue).
 
-Public import: `import { InertPill } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { InertPill } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders an `<input type="email">` carrying the email `autocomplete` and `inputmo
 
 Source: [EmailInput.vue](EmailInput.vue).
 
-Public import: `import { EmailInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EmailInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

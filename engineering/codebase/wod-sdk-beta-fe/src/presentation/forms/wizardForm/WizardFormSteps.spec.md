@@ -4,7 +4,7 @@ Renders the clickable step strip, where already-visited steps stay re-selectable
 
 Source: [WizardFormSteps.vue](WizardFormSteps.vue).
 
-Public import: `import { WizardFormSteps } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { WizardFormSteps } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

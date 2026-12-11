@@ -4,7 +4,7 @@ Renders a fieldset of `RadioField` children as one exclusive group under a share
 
 Source: [RadioGroup.vue](RadioGroup.vue).
 
-Public import: `import { RadioGroup } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RadioGroup } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the anchored, focus-trapped menu surface the arrow keys walk.
 
 Source: [Menu.vue](Menu.vue).
 
-Public import: `import { Menu } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { Menu } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

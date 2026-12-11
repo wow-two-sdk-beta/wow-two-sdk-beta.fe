@@ -4,7 +4,7 @@ Renders a number that counts up to `to` on mount, or when it first enters the vi
 
 Source: [CountUpText.vue](CountUpText.vue).
 
-Public import: `import { CountUpText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CountUpText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

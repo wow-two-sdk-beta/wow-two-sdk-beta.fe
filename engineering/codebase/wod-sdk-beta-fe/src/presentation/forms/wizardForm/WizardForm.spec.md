@@ -4,7 +4,7 @@ Renders the wizard root, owning the step registry, the active step and the pendi
 
 Source: [WizardForm.vue](WizardForm.vue).
 
-Public import: `import { WizardForm } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { WizardForm } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

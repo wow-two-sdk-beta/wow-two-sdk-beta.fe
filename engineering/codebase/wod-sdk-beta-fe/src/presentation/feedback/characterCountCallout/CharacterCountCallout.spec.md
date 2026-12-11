@@ -4,7 +4,7 @@ Renders the live character count for a limited field, going destructive once `va
 
 Source: [CharacterCountCallout.vue](CharacterCountCallout.vue).
 
-Public import: `import { CharacterCountCallout } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { CharacterCountCallout } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

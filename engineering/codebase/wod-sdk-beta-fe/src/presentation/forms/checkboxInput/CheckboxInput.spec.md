@@ -4,7 +4,7 @@ Renders a native checkbox behind a custom visual — 6 variants × 5 tones, plus
 
 Source: [CheckboxInput.vue](CheckboxInput.vue).
 
-Public import: `import { CheckboxInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CheckboxInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

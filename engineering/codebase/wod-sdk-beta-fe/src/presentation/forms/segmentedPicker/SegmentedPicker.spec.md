@@ -4,7 +4,7 @@ Renders an iOS-style connected pill row of mutually exclusive options.
 
 Source: [SegmentedPicker.vue](SegmentedPicker.vue).
 
-Public import: `import { SegmentedPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SegmentedPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the dismissing button of an `AlertModal`; it closes the dialog without f
 
 Source: [AlertModalCancel.vue](AlertModalCancel.vue).
 
-Public import: `import { AlertModalCancel } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { AlertModalCancel } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

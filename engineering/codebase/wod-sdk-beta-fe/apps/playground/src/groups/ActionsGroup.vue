@@ -5,10 +5,10 @@ import {
   OptionTilePicker,
   OptionTileGroupField,
   SegmentedPicker,
-} from '@wod-beta/fe/presentation/forms';
-import { LinkItem } from '@wod-beta/fe/presentation/nav';
+} from '@wod-sdk-beta/fe/presentation/forms';
+import { LinkItem } from '@wod-sdk-beta/fe/presentation/nav';
 import { ref } from 'vue';
-import * as actions from '@wod-beta/fe/presentation/actions';
+import * as actions from '@wod-sdk-beta/fe/presentation/actions';
 import { ArrowUpRight, Check, Copy, Pencil, Plus, Share2, Star, Trash2 } from 'lucide-vue-next';
 import Demo from '../gallery/Demo.vue';
 import Matrix from '../gallery/Matrix.vue';

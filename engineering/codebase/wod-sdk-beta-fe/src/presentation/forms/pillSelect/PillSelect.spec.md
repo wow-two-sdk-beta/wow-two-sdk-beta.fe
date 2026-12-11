@@ -4,7 +4,7 @@ Renders a choice as one field — the chosen options as icon pills inside it, wi
 
 Source: [PillSelect.vue](PillSelect.vue) · [PillSelectPill.vue](PillSelectPill.vue) (internal pill) · [PillSelectHint.vue](PillSelectHint.vue) (internal tooltip).
 
-Public import: `import { PillSelect } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { PillSelect } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 Built on the SDK `Popover` (a modal one, so focus stays in the panel) and `ListboxPicker` (the listbox, its keyboard and its ARIA), with the `Tooltip` for the hints. `MultiSelectPicker` does not fit: its pills are removable text with a fixed budget, it has no icons, counts or hints, and it has no single mode.
 

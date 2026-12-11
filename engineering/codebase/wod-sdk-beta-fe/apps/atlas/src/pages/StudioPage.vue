@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue';
-import { generateTheme, themeToCss, type ThemeSeed } from '@wod-beta/fe/foundation/themes';
-import { Button, CopyButton } from '@wod-beta/fe/presentation/actions';
-import { InertPill, TabsGroup, TabsGroupList, TabsGroupPanel, TabsGroupTab } from '@wod-beta/fe/presentation/display';
-import { SliderInput, TextInput } from '@wod-beta/fe/presentation/forms';
+import { generateTheme, themeToCss, type ThemeSeed } from '@wod-sdk-beta/fe/foundation/themes';
+import { Button, CopyButton } from '@wod-sdk-beta/fe/presentation/actions';
+import { InertPill, TabsGroup, TabsGroupList, TabsGroupPanel, TabsGroupTab } from '@wod-sdk-beta/fe/presentation/display';
+import { SliderInput, TextInput } from '@wod-sdk-beta/fe/presentation/forms';
 import {
   DefaultSeed,
   GeneratedThemeId,

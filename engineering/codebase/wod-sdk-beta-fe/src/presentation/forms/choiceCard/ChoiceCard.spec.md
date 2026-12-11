@@ -4,7 +4,7 @@ Renders a radio as a whole clickable card carrying a title, description and opti
 
 Source: [ChoiceCard.vue](ChoiceCard.vue).
 
-Public import: `import { ChoiceCard } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ChoiceCard } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

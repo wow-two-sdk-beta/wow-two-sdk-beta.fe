@@ -4,7 +4,7 @@ Renders one data region through its first load, refresh, failure and empty outco
 
 Source: [DataRegion.vue](DataRegion.vue).
 
-Public import: `import { DataRegion } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { DataRegion } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

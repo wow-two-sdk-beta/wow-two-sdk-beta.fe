@@ -4,7 +4,7 @@ Renders the right-hand rail inside `AppShellMain`, and nothing at all below `asi
 
 Source: [AppShellAside.vue](AppShellAside.vue).
 
-Public import: `import { AppShellAside } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AppShellAside } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

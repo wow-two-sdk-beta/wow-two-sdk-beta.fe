@@ -4,7 +4,7 @@ Renders the disclosure pane, kept mounted by `Presence` until its close animatio
 
 Source: [CollapsibleGroupContent.vue](CollapsibleGroupContent.vue).
 
-Public import: `import { CollapsibleGroupContent } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CollapsibleGroupContent } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

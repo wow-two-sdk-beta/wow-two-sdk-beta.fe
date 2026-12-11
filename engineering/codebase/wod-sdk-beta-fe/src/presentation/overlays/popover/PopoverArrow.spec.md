@@ -4,7 +4,7 @@ Renders a tip arrow tinted to the popover surface; pair with Floating UI's `arro
 
 Source: [PopoverArrow.vue](PopoverArrow.vue).
 
-Public import: `import { PopoverArrow } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { PopoverArrow } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

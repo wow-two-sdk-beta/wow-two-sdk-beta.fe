@@ -4,7 +4,7 @@ Renders a badge, dot, or icon pinned to a corner of whatever child it wraps.
 
 Source: [BadgeOverlay.vue](BadgeOverlay.vue).
 
-Public import: `import { BadgeOverlay } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { BadgeOverlay } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

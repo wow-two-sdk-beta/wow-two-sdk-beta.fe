@@ -4,7 +4,7 @@ Renders only its slot, owning the open state and a11y ids of the Modal tree belo
 
 Source: [Modal.vue](Modal.vue).
 
-Public import: `import { Modal } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { Modal } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

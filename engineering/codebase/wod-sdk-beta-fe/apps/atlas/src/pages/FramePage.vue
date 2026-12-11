@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Density } from '@wod-beta/fe/foundation/styles';
+import { Density } from '@wod-sdk-beta/fe/foundation/styles';
 import { Screens, findScreen } from '../content/screens';
 import { route } from '../router';
 import { ScreenViews } from '../screens/views';

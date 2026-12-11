@@ -4,7 +4,7 @@ Renders the notification bell with its unread count and pop-up pause cue.
 
 Source: [NotificationCenterButton.vue](NotificationCenterButton.vue).
 
-Public import: `import { NotificationCenterButton } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { NotificationCenterButton } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

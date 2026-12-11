@@ -4,7 +4,7 @@ Renders a `LabelText` above its control with no helper, error or context wiring 
 
 Source: [LabeledField.vue](LabeledField.vue).
 
-Public import: `import { LabeledField } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { LabeledField } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

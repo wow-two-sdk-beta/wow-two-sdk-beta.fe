@@ -4,7 +4,7 @@ Renders leading and trailing addons welded to an input's border — protocol pre
 
 Source: [InputAddonLayout.vue](InputAddonLayout.vue).
 
-Public import: `import { InputAddonLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { InputAddonLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

@@ -4,10 +4,10 @@ import {
   NotificationCenterGroupItem,
   OnboardingChecklistCard,
   OnboardingChecklistCardTask,
-} from '@wod-beta/fe/presentation/display';
+} from '@wod-sdk-beta/fe/presentation/display';
 import { defineComponent, h, ref } from 'vue';
-import * as feedback from '@wod-beta/fe/presentation/feedback';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import * as feedback from '@wod-sdk-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import { Info } from 'lucide-vue-next';
 import Demo from '../gallery/Demo.vue';
 import Matrix from '../gallery/Matrix.vue';

@@ -4,7 +4,7 @@ Renders `text` with every occurrence of `query` wrapped in a `<MarkText>`.
 
 Source: [HighlightText.vue](HighlightText.vue).
 
-Public import: `import { HighlightText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { HighlightText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

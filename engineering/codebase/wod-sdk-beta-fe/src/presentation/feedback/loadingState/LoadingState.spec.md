@@ -4,7 +4,7 @@ Renders a centered spinner, title, and description filling a whole section or pa
 
 Source: [LoadingState.vue](LoadingState.vue).
 
-Public import: `import { LoadingState } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { LoadingState } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

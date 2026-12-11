@@ -7,7 +7,7 @@ const themeApi = vi.hoisted(() => ({
   getTheme: vi.fn((id: string) => ({ id })),
   themeToCss: vi.fn((theme: { id: string }) => `.theme-${theme.id}{color:red}`),
 }));
-vi.mock('@wod-beta/fe/foundation/themes', () => ({
+vi.mock('@wod-sdk-beta/fe/foundation/themes', () => ({
   ThemeCatalog: [
     { id: 'smart-qr', name: 'Smart QR', status: 'validated' },
     { id: 'wod', name: 'WoD', status: 'candidate' },

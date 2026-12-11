@@ -45,8 +45,8 @@ export interface PersistStorage<S> {
  * @example
  * import { create } from 'zustand';
  * import { persist } from 'zustand/middleware';
- * import { localStorageStorageBroker } from '@wod-beta/fe/foundation/storage';
- * import { brokerPersistStorage } from '@wod-beta/fe/foundation/storage/zustand';
+ * import { localStorageStorageBroker } from '@wod-sdk-beta/fe/foundation/storage';
+ * import { brokerPersistStorage } from '@wod-sdk-beta/fe/foundation/storage/zustand';
  *
  * const useStore = create(persist(init, { name: 'app', storage: brokerPersistStorage(localStorageStorageBroker) }));
  */

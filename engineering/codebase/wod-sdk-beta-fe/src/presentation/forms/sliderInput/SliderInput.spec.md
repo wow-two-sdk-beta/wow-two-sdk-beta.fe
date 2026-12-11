@@ -4,7 +4,7 @@ Renders one draggable thumb on a horizontal track, as a cross-browser-styled nat
 
 Source: [SliderInput.vue](SliderInput.vue).
 
-Public import: `import { SliderInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SliderInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

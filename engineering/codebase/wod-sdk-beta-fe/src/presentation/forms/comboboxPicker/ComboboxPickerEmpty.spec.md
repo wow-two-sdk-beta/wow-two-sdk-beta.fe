@@ -4,7 +4,7 @@ Renders the no-matches message as a disabled option row, perceivable to AT but s
 
 Source: [ComboboxPickerEmpty.vue](ComboboxPickerEmpty.vue).
 
-Public import: `import { ComboboxPickerEmpty } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ComboboxPickerEmpty } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

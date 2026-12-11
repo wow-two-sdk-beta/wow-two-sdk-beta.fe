@@ -4,7 +4,7 @@ Renders the disclosure root that owns the open state and the trigger / content i
 
 Source: [CollapsibleGroup.vue](CollapsibleGroup.vue).
 
-Public import: `import { CollapsibleGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CollapsibleGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

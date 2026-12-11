@@ -4,7 +4,7 @@ Renders a three-vertical-bar glyph.
 
 Source: [VerticalBarsGlyph.vue](VerticalBarsGlyph.vue).
 
-Public import: `import { VerticalBarsGlyph } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { VerticalBarsGlyph } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

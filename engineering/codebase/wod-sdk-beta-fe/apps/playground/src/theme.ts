@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue';
-import { ThemeCatalog, getTheme, themeToCss } from '@wod-beta/fe/foundation/themes';
+import { ThemeCatalog, getTheme, themeToCss } from '@wod-sdk-beta/fe/foundation/themes';
 
 /** The pilot theme is also the gallery default; lifecycle status comes from the catalog. */
 export const DEFAULT_THEME = 'smart-qr';

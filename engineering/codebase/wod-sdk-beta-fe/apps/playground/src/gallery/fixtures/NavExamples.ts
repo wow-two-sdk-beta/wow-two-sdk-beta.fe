@@ -70,7 +70,7 @@ const inNavigationMenuItem = (node: VNode): VNode =>
   inNavigationMenuList(h(NavigationMenuItem, { value: 'products' }, () => node));
 
 /**
- * Every component `@wod-beta/fe/presentation/nav` exports, as smoke cases.
+ * Every component `@wod-sdk-beta/fe/presentation/nav` exports, as smoke cases.
  * Imported through the public barrel on purpose — a component missing from `index.ts` fails
  * here before a consumer finds it.
  */

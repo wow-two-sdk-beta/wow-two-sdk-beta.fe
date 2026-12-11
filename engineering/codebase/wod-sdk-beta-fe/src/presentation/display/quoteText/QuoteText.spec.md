@@ -4,7 +4,7 @@ Renders a block quote with a subtle left border and italic body text.
 
 Source: [QuoteText.vue](QuoteText.vue).
 
-Public import: `import { QuoteText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { QuoteText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

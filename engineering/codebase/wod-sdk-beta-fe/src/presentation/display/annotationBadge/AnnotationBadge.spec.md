@@ -4,7 +4,7 @@ Renders a focusable annotation marker around content, or a bare numbered pill wi
 
 Source: [AnnotationBadge.vue](AnnotationBadge.vue).
 
-Public import: `import { AnnotationBadge } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { AnnotationBadge } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

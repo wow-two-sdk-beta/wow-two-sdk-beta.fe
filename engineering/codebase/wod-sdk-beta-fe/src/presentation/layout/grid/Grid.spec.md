@@ -4,7 +4,7 @@ Renders a CSS grid container with column and gap variants, or auto-fill columns 
 
 Source: [Grid.vue](Grid.vue).
 
-Public import: `import { Grid } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { Grid } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

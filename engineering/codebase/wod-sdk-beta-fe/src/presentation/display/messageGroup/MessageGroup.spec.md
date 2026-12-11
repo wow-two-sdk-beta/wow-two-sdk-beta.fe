@@ -4,7 +4,7 @@ Renders a scrolling message viewport with sticky auto-scroll and a jump-to-lates
 
 Source: [MessageGroup.vue](MessageGroup.vue).
 
-Public import: `import { MessageGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MessageGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

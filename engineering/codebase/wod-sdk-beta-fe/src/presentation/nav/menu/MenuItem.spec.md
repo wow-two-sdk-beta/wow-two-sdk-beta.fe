@@ -5,7 +5,7 @@ keys walk the enabled siblings.
 
 Source: [MenuItem.vue](MenuItem.vue).
 
-Public import: `import { MenuItem } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuItem } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 
@@ -20,7 +20,7 @@ Public import: `import { MenuItem } from '@wod-beta/fe/presentation/nav';`.
 - A `_blank` link ends with a visually hidden ` (opens in a new tab)`: `newTabLabel`, else the
   `MenuItem.newTabLabel` message from the nearest `LocaleProvider`. `newTabLabel=""` omits it.
 - `asChild` renders the single slot element as the row — the router integration, with `AppLink` from
-  `@wod-beta/fe/router` as the child. `role`, the disabled state, `class` and the handlers merge onto it; its own
+  `@wod-sdk-beta/fe/router` as the child. `role`, the disabled state, `class` and the handlers merge onto it; its own
   handlers run first.
 - A disabled link keeps the anchor without its `href`, sets `aria-disabled` and `data-disabled`, and never activates.
 - The row is its compact height (32px) under a fine pointer and at least 44px under a coarse one

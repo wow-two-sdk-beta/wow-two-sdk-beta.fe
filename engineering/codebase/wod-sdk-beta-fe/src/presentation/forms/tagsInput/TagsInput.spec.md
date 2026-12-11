@@ -4,7 +4,7 @@ Renders committed tags as pills beside a free-form input — Enter, comma or Tab
 
 Source: [TagsInput.vue](TagsInput.vue).
 
-Public import: `import { TagsInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TagsInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

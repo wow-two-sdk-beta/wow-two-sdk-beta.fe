@@ -4,7 +4,7 @@ Renders a many-choice dropdown — the popover hosting trigger and panel, plus o
 
 Source: [MultiSelectPicker.vue](MultiSelectPicker.vue).
 
-Public import: `import { MultiSelectPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MultiSelectPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

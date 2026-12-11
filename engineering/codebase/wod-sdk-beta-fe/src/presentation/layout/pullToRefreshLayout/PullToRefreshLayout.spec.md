@@ -4,7 +4,7 @@ Renders a pull-to-refresh wrapper.
 
 Source: [PullToRefreshLayout.vue](PullToRefreshLayout.vue).
 
-Public import: `import { PullToRefreshLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { PullToRefreshLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

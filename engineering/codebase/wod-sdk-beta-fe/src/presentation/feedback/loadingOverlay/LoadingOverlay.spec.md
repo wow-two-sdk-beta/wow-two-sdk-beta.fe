@@ -4,7 +4,7 @@ Renders a scrim and centered spinner that block interaction with a region during
 
 Source: [LoadingOverlay.vue](LoadingOverlay.vue).
 
-Public import: `import { LoadingOverlay } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { LoadingOverlay } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

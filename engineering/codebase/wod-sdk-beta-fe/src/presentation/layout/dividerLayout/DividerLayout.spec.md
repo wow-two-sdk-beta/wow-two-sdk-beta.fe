@@ -4,7 +4,7 @@ Renders a thin rule between content — plain on a stated axis, or horizontal wi
 
 Source: [DividerLayout.vue](DividerLayout.vue).
 
-Public import: `import { DividerLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { DividerLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

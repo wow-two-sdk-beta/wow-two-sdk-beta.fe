@@ -4,7 +4,7 @@ Renders the control that opens the enclosing `Modal` and takes focus back on clo
 
 Source: [ModalTrigger.vue](ModalTrigger.vue).
 
-Public import: `import { ModalTrigger } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { ModalTrigger } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

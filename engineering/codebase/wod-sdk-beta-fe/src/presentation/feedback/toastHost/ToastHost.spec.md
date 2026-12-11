@@ -20,9 +20,9 @@ Source: [ToastHost.vue](ToastHost.vue) holds the enums, props, template and wiri
 | [ToastProgress.vue](ToastProgress.vue) · [ToastRing.vue](ToastRing.vue) · [ToastSeconds.vue](ToastSeconds.vue)         | countdown displays; [UseToastCountdown.ts](UseToastCountdown.ts) runs their animation |
 | [ToastHostStyles.ts](ToastHostStyles.ts)                                                                               | class tables the component-only stylesheet scans                                      |
 
-Public import: `import { ToastHost } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { ToastHost } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
-Component-only import: `@wod-beta/fe/presentation/feedback/toast-host` with `@wod-beta/fe/presentation/feedback/toast-host/styles.css`, which scans only the toast chunks (host, card, severity glyphs, the Report action's button) and supplies overridable stacking and slide-motion fallbacks. The consumer provides Tailwind and the semantic colour tokens.
+Component-only import: `@wod-sdk-beta/fe/presentation/feedback/toast-host` with `@wod-sdk-beta/fe/presentation/feedback/toast-host/styles.css`, which scans only the toast chunks (host, card, severity glyphs, the Report action's button) and supplies overridable stacking and slide-motion fallbacks. The consumer provides Tailwind and the semantic colour tokens.
 
 ## Contract
 

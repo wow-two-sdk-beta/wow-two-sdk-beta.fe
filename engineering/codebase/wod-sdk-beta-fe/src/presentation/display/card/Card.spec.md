@@ -4,7 +4,7 @@ Renders a raised surface that groups content, padded to frame its header, body, 
 
 Source: [Card.vue](Card.vue).
 
-Public import: `import { Card } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { Card } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

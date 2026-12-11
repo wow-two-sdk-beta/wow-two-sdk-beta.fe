@@ -4,7 +4,7 @@ Renders a native checkbox as an iOS-style track and thumb toggle, carrying no la
 
 Source: [SwitchInput.vue](SwitchInput.vue).
 
-Public import: `import { SwitchInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SwitchInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

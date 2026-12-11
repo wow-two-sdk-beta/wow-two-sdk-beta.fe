@@ -4,7 +4,7 @@ Renders one pane of a `<ResizablePanelsLayout>` group.
 
 Source: [ResizablePanel.vue](ResizablePanel.vue).
 
-Public import: `import { ResizablePanel } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { ResizablePanel } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

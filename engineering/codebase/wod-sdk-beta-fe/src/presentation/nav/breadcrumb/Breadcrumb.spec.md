@@ -4,7 +4,7 @@ Renders a linear trail of links and separators marking where the reader stands.
 
 Source: [Breadcrumb.vue](Breadcrumb.vue).
 
-Public import: `import { Breadcrumb } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { Breadcrumb } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

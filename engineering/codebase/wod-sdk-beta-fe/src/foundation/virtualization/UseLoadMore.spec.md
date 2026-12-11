@@ -4,8 +4,8 @@ Loads a long collection page by page: the first page, a `Show more` gate, then p
 scroll speed, with live inserts, failure episodes and view restore. Source: [UseLoadMore.ts](UseLoadMore.ts).
 
 Public import:
-`import { useLoadMore, cursorPaging, offsetPaging, fromTokenPage, fromOffsetPage, LoadMoreState } from '@wod-beta/fe/foundation/virtualization';`.
-The controls are `LoadMoreButton` and `NewItemsButton` from `@wod-beta/fe/presentation/actions`.
+`import { useLoadMore, cursorPaging, offsetPaging, fromTokenPage, fromOffsetPage, LoadMoreState } from '@wod-sdk-beta/fe/foundation/virtualization';`.
+The controls are `LoadMoreButton` and `NewItemsButton` from `@wod-sdk-beta/fe/presentation/actions`.
 
 ## Contract
 

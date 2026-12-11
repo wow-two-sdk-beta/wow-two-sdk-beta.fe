@@ -4,7 +4,7 @@ Renders an inline doc-style note — colored left rule, no fill, quieter than `A
 
 Source: [Callout.vue](Callout.vue).
 
-Public import: `import { Callout } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { Callout } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

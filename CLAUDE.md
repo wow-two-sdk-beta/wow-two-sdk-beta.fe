@@ -2,7 +2,7 @@
 
 ## What is this
 
-The fe sdk. It publishes one package, Vue `@wod-beta/fe` from `engineering/codebase/wod-sdk-beta-fe/`
+The fe sdk. It publishes one package, Vue `@wod-sdk-beta/fe` from `engineering/codebase/wod-sdk-beta-fe/`
 (npm name `ui-vue` through `0.0.17`). The React package `@wod-beta/ui` in
 `engineering/codebase/wod-front-beta-sdk/` is parked and unpublished.
 Both remain intentionally pre-1.0. The active sweep is Vue; the legacy React-specific sections below apply only to React.
@@ -11,7 +11,7 @@ Both remain intentionally pre-1.0. The active sweep is Vue; the legacy React-spe
 
 ## Vue sweep scope
 
-- The active conventions sweep targets `engineering/codebase/wod-sdk-beta-fe/` (`@wod-beta/fe`).
+- The active conventions sweep targets `engineering/codebase/wod-sdk-beta-fe/` (`@wod-sdk-beta/fe`).
 - React implementation and release are parked; the React-specific guidance below does not override the Vue sweep.
 - Vue source follows the workspace frontend conventions; instance API contracts live in adjacent `*.spec.md` files.
 - Vue tests and executable demos live under `tests/` and `apps/playground/`; do not add colocated React stories.

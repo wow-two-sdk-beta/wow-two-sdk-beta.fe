@@ -4,7 +4,7 @@ Renders the selections as removable pills inside the trigger, collapsing the tai
 
 Source: [MultiSelectPickerTags.vue](MultiSelectPickerTags.vue).
 
-Public import: `import { MultiSelectPickerTags } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MultiSelectPickerTags } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

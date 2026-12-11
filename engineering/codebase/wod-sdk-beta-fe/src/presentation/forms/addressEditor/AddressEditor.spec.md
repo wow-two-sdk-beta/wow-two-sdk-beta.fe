@@ -4,7 +4,7 @@ Renders a country-aware address block whose country select relabels the region a
 
 Source: [AddressEditor.vue](AddressEditor.vue).
 
-Public import: `import { AddressEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { AddressEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

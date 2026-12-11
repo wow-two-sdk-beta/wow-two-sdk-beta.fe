@@ -4,7 +4,7 @@ Renders the stepper root, owning the active step value for the strip and panels 
 
 Source: [StepperGroup.vue](StepperGroup.vue).
 
-Public import: `import { StepperGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { StepperGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

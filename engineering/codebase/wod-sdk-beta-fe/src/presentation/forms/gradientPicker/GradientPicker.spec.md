@@ -4,7 +4,7 @@ Renders a live gradient preview over editors for its kind, angle and colour stop
 
 Source: [GradientPicker.vue](GradientPicker.vue).
 
-Public import: `import { GradientPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { GradientPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

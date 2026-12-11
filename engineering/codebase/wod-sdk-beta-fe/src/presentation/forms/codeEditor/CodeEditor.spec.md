@@ -4,7 +4,7 @@ Renders a source-code textarea with a synced line-number gutter and Tab/Shift-Ta
 
 Source: [CodeEditor.vue](CodeEditor.vue).
 
-Public import: `import { CodeEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CodeEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

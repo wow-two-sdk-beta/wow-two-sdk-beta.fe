@@ -4,7 +4,7 @@ Renders the clipping frame and owns the arrow-key seam.
 
 Source: [CarouselViewport.vue](CarouselViewport.vue).
 
-Public import: `import { CarouselViewport } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselViewport } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

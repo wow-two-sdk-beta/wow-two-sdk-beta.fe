@@ -4,7 +4,7 @@ Renders a three-cell glyph with the given corner radius.
 
 Source: [CellsGlyph.vue](CellsGlyph.vue).
 
-Public import: `import { CellsGlyph } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CellsGlyph } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

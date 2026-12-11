@@ -4,7 +4,7 @@ Renders one selectable option row with its check, checkbox, radio or dot indicat
 
 Source: [ListboxPickerItem.vue](ListboxPickerItem.vue).
 
-Public import: `import { ListboxPickerItem } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ListboxPickerItem } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

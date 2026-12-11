@@ -4,7 +4,7 @@ Renders a trigger opening a panel with a saturation/value area, hue and alpha sl
 
 Source: [ColorPicker.vue](ColorPicker.vue).
 
-Public import: `import { ColorPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ColorPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

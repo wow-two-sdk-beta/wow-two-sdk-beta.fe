@@ -4,7 +4,7 @@ Renders a drag-drop zone that also opens the native picker on click, Enter or Sp
 
 Source: [FileUploadPicker.vue](FileUploadPicker.vue).
 
-Public import: `import { FileUploadPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { FileUploadPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

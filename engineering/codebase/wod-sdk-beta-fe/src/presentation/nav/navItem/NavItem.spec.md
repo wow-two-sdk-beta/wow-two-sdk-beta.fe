@@ -4,7 +4,7 @@ Renders a sidebar / nav row — icon, label, trailing slot, and an active state.
 
 Source: [NavItem.vue](NavItem.vue).
 
-Public import: `import { NavItem } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { NavItem } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

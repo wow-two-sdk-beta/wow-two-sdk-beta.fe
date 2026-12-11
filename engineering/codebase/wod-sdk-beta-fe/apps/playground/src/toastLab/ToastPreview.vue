@@ -34,12 +34,12 @@ import {
   type NoticeGroup,
   type NoticeProgress,
   type ToastPauseUntil,
-} from '@wod-beta/fe/feedback';
-import { Key } from '@wod-beta/fe/foundation/dom';
-import { Politeness } from '@wod-beta/fe/foundation/primitives';
-import { SurfaceBlur, SurfaceStyle } from '@wod-beta/fe/foundation/styles';
-import { getTheme, themeToCss } from '@wod-beta/fe/foundation/themes';
-import { Button } from '@wod-beta/fe/presentation/actions';
+} from '@wod-sdk-beta/fe/feedback';
+import { Key } from '@wod-sdk-beta/fe/foundation/dom';
+import { Politeness } from '@wod-sdk-beta/fe/foundation/primitives';
+import { SurfaceBlur, SurfaceStyle } from '@wod-sdk-beta/fe/foundation/styles';
+import { getTheme, themeToCss } from '@wod-sdk-beta/fe/foundation/themes';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import {
   InertPill,
   Card,
@@ -50,11 +50,11 @@ import {
   TabsGroupList,
   TabsGroupPanel,
   TabsGroupTab,
-} from '@wod-beta/fe/presentation/display';
-import { FeedbackToastHost, toastHost, type ToastHostProps } from '@wod-beta/fe/presentation/feedback';
-import { ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
-import { AppFrame } from '@wod-beta/fe/presentation/layout';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wod-beta/fe/presentation/nav';
+} from '@wod-sdk-beta/fe/presentation/display';
+import { FeedbackToastHost, toastHost, type ToastHostProps } from '@wod-sdk-beta/fe/presentation/feedback';
+import { ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { AppFrame } from '@wod-sdk-beta/fe/presentation/layout';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wod-sdk-beta/fe/presentation/nav';
 import {
   DefaultToastLabSettings,
   PriorityDurations,

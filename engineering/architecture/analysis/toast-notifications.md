@@ -226,15 +226,15 @@ the Normal duration while features adopt their own priorities.
 The app shell can declare the following options once.
 
 ```ts
-import { createFeedbackBus } from '@wod-beta/fe/feedback';
-import { OverlayPosition } from '@wod-beta/fe/foundation/styles';
+import { createFeedbackBus } from '@wod-sdk-beta/fe/feedback';
+import { OverlayPosition } from '@wod-sdk-beta/fe/foundation/styles';
 import {
   DefaultToastPriorityDurations,
   ToastMotion,
   ToastSurface,
   ToastTimer,
   type ToastHostProps,
-} from '@wod-beta/fe/presentation/feedback';
+} from '@wod-sdk-beta/fe/presentation/feedback';
 
 const feedback = createFeedbackBus({ maxRetained: 200 });
 const toastOptions = {

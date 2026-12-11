@@ -32,14 +32,14 @@ test("reads a never-published name as empty and fails on any other registry erro
     throw Object.assign(new Error("npm view failed"), { stdout });
   };
   const notFound = JSON.stringify({ error: { code: "E404" } });
-  assert.deepEqual(publishedVersions("@wod-beta/fe", failing(notFound)), []);
+  assert.deepEqual(publishedVersions("@wod-sdk-beta/fe", failing(notFound)), []);
   assert.throws(() =>
-    publishedVersions("@wod-beta/fe", failing(JSON.stringify({ error: { code: "E500" } }))),
+    publishedVersions("@wod-sdk-beta/fe", failing(JSON.stringify({ error: { code: "E500" } }))),
   );
-  assert.throws(() => publishedVersions("@wod-beta/fe", failing("")));
-  assert.deepEqual(publishedVersions("@wod-beta/fe", () => '"0.0.18"'), ["0.0.18"]);
+  assert.throws(() => publishedVersions("@wod-sdk-beta/fe", failing("")));
+  assert.deepEqual(publishedVersions("@wod-sdk-beta/fe", () => '"0.0.18"'), ["0.0.18"]);
   assert.deepEqual(
-    publishedVersions("@wod-beta/fe", () => '["0.0.18","0.0.19"]'),
+    publishedVersions("@wod-sdk-beta/fe", () => '["0.0.18","0.0.19"]'),
     ["0.0.18", "0.0.19"],
   );
 });

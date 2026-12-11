@@ -4,7 +4,7 @@ Renders a full-width banner with icon, title, description, and action slots.
 
 Source: [Banner.vue](Banner.vue).
 
-Public import: `import { Banner } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { Banner } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

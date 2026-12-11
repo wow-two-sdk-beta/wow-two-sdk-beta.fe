@@ -4,7 +4,7 @@ Renders a text input that reformats typing against a mask — `#` digit, `A` let
 
 Source: [MaskedInput.vue](MaskedInput.vue).
 
-Public import: `import { MaskedInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MaskedInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

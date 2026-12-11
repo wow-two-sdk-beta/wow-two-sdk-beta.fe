@@ -8,19 +8,19 @@ import {
   StepperGroupList,
   StepperGroupStep,
   StepperGroupPanel,
-} from '@wod-beta/fe/presentation/display';
+} from '@wod-sdk-beta/fe/presentation/display';
 import {
   FieldErrorCallout,
   CharacterCountCallout,
   PasswordStrengthCallout,
-} from '@wod-beta/fe/presentation/feedback';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { FieldsetLayout, InputAddonLayout, InputGroup } from '@wod-beta/fe/presentation/layout';
+} from '@wod-sdk-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { FieldsetLayout, InputAddonLayout, InputGroup } from '@wod-sdk-beta/fe/presentation/layout';
 import { computed, ref } from 'vue';
 import { Temporal } from 'temporal-polyfill';
 import { Building2, Castle, Landmark, MapPin, Mountain, Star } from 'lucide-vue-next';
-import * as forms from '@wod-beta/fe/presentation/forms';
-import { useAdaptiveList } from '@wod-beta/fe/foundation/virtualization';
+import * as forms from '@wod-sdk-beta/fe/presentation/forms';
+import { useAdaptiveList } from '@wod-sdk-beta/fe/foundation/virtualization';
 import Demo from '../gallery/Demo.vue';
 import Matrix from '../gallery/Matrix.vue';
 import AutoGroup from '../gallery/AutoGroup.vue';

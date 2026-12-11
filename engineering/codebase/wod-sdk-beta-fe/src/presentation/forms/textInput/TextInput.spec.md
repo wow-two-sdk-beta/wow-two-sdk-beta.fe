@@ -4,7 +4,7 @@ Renders a single-line text input; email, tel, url, number, password and search h
 
 Source: [TextInput.vue](TextInput.vue).
 
-Public import: `import { TextInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TextInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

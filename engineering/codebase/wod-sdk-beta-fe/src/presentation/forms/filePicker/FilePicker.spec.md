@@ -4,7 +4,7 @@ Renders a styled trigger button over a visually-hidden native `<input type="file
 
 Source: [FilePicker.vue](FilePicker.vue).
 
-Public import: `import { FilePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { FilePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

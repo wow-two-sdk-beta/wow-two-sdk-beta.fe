@@ -4,7 +4,7 @@ Renders a confirmation dialog — a `Modal` locked to `role="alertdialog"`, outs
 
 Source: [AlertModal.vue](AlertModal.vue).
 
-Public import: `import { AlertModal } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { AlertModal } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

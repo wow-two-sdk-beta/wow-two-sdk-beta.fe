@@ -4,7 +4,7 @@ Renders the scrolling region inside `AppShellMain` — header, sidebar and foote
 
 Source: [AppShellContent.vue](AppShellContent.vue).
 
-Public import: `import { AppShellContent } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AppShellContent } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

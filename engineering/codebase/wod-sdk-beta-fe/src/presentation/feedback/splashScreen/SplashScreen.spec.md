@@ -4,7 +4,7 @@ Renders an app's first-load screen: the product logo centred above a slim progre
 
 Source: [SplashScreen.vue](SplashScreen.vue).
 
-Public import: `import { SplashScreen } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { SplashScreen } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, shallowRef } from 'vue';
-import { Avatar, ChatBubbleCard, CountBadge, DescriptionGroup, Tag } from '@wod-beta/fe/presentation/display';
-import { ChatComposerInput, SearchInput } from '@wod-beta/fe/presentation/forms';
+import { Avatar, ChatBubbleCard, CountBadge, DescriptionGroup, Tag } from '@wod-sdk-beta/fe/presentation/display';
+import { ChatComposerInput, SearchInput } from '@wod-sdk-beta/fe/presentation/forms';
 
 /* Inbox archetype: the conversation list, the open thread with its composer, and the customer in context. Opening
    a conversation reads it; sending appends to the open thread. */

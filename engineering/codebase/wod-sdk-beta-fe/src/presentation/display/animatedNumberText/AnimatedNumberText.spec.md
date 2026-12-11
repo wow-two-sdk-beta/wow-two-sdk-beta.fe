@@ -4,7 +4,7 @@ Renders a number that tweens from its previous value to `value` on every change.
 
 Source: [AnimatedNumberText.vue](AnimatedNumberText.vue).
 
-Public import: `import { AnimatedNumberText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { AnimatedNumberText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

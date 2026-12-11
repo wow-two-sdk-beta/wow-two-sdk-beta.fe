@@ -4,7 +4,7 @@ Renders the lowest-level layout primitive — any element (default `div`) with c
 
 Source: [BoxLayout.vue](BoxLayout.vue).
 
-Public import: `import { BoxLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { BoxLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

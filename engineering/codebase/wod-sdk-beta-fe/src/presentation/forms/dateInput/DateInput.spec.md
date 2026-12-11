@@ -4,7 +4,7 @@ Renders a typed `YYYY-MM-DD` field with a design-system `CalendarPicker` popover
 
 Source: [DateInput.vue](DateInput.vue).
 
-Public import: `import { DateInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { DateInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

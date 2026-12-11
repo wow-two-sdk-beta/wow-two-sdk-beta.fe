@@ -4,7 +4,7 @@ Renders the discard button, shown only while editing, that drops the draft and l
 
 Source: [EditableInputCancel.vue](EditableInputCancel.vue).
 
-Public import: `import { EditableInputCancel } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EditableInputCancel } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

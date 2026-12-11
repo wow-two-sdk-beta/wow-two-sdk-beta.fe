@@ -4,7 +4,7 @@ Renders an indeterminate spinning circle plus a visually hidden label for screen
 
 Source: [Spinner.vue](Spinner.vue).
 
-Public import: `import { Spinner } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { Spinner } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

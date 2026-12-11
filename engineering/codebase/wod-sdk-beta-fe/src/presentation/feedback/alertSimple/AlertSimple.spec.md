@@ -4,7 +4,7 @@ Renders a severity-tinted alert container around free-form children.
 
 Source: [AlertSimple.vue](AlertSimple.vue).
 
-Public import: `import { AlertSimple } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { AlertSimple } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

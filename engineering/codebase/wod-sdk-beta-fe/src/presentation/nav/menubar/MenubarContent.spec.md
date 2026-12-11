@@ -4,7 +4,7 @@ Renders the menu surface for one bar entry.
 
 Source: [MenubarContent.vue](MenubarContent.vue).
 
-Public import: `import { MenubarContent } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenubarContent } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

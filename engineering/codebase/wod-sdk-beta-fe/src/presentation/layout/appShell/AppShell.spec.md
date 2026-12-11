@@ -4,7 +4,7 @@ Renders the top-level page frame.
 
 Source: [AppShell.vue](AppShell.vue).
 
-Public import: `import { AppShell } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { AppShell } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a searchable picker of countries that stores the ISO 3166-1 alpha-2 code
 
 Source: [CountryPicker.vue](CountryPicker.vue) · [CountryPickerOptions.vue](CountryPickerOptions.vue) (the rows, internal) · [CountryPickerExtensions.ts](CountryPickerExtensions.ts).
 
-Public import: `import { CountryPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CountryPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

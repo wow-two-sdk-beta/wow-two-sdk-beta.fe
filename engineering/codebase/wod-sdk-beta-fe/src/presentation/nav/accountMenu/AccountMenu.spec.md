@@ -5,7 +5,7 @@ switcher, account destinations, the colour mode, the interface language, each se
 
 Source: [AccountMenu.vue](AccountMenu.vue).
 
-Public import: `import { AccountMenu } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { AccountMenu } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a `StackLayout` locked to `direction="column"` (its default).
 
 Source: [VStackLayout.vue](VStackLayout.vue).
 
-Public import: `import { VStackLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { VStackLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

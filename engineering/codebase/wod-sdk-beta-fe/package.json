@@ -1,12 +1,15 @@
 {
-  "name": "@wod-beta/fe",
+  "name": "@wod-sdk-beta/fe",
   "version": "0.0.88",
   "description": "Beta-forever Vue 3 fe sdk for the WoD ecosystem — components, application adapters and browser capabilities.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wod-sdk-beta/wod-sdk-beta.fe.git",
+    "url": "https://github.com/wod-sdk-beta/wod-sdk-beta.fe",
     "directory": "engineering/codebase/wod-sdk-beta-fe"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "homepage": "https://github.com/wod-sdk-beta/wod-sdk-beta.fe#readme",
   "bugs": {

@@ -4,7 +4,7 @@ Renders a hex text field with a live swatch, committing on blur or Enter and rev
 
 Source: [ColorInput.vue](ColorInput.vue).
 
-Public import: `import { ColorInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ColorInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

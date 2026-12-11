@@ -4,7 +4,7 @@ Renders one pagination dot that jumps to its slide.
 
 Source: [CarouselDot.vue](CarouselDot.vue).
 
-Public import: `import { CarouselDot } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselDot } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

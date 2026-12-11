@@ -4,7 +4,7 @@ Renders a card's one link, stretched over the whole `Card`, so a click anywhere 
 
 Source: [CardLink.vue](CardLink.vue).
 
-Public import: `import { CardLink } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CardLink } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

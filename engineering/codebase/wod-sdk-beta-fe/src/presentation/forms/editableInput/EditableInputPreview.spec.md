@@ -4,7 +4,7 @@ Renders the read-mode surface; clicking it, or pressing Enter or Space, enters e
 
 Source: [EditableInputPreview.vue](EditableInputPreview.vue).
 
-Public import: `import { EditableInputPreview } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EditableInputPreview } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

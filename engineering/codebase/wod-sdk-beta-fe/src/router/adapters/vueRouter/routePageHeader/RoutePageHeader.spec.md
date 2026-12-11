@@ -4,7 +4,7 @@ Renders a `PageHeader` whose title and description follow the current route.
 
 Source: [RoutePageHeader.vue](RoutePageHeader.vue).
 
-Public import: `import { RoutePageHeader } from '@wod-beta/fe/router';`.
+Public import: `import { RoutePageHeader } from '@wod-sdk-beta/fe/router';`.
 
 ## Contract
 

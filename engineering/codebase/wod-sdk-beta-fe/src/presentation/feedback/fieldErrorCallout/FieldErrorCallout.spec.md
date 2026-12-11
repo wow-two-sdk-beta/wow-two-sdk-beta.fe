@@ -4,7 +4,7 @@ Renders an invalid control's error copy — every merged context error, or one h
 
 Source: [FieldErrorCallout.vue](FieldErrorCallout.vue).
 
-Public import: `import { FieldErrorCallout } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { FieldErrorCallout } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

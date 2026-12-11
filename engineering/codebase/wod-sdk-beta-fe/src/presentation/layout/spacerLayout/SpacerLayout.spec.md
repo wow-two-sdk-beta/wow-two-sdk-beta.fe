@@ -4,7 +4,7 @@ Renders a flexible empty box.
 
 Source: [SpacerLayout.vue](SpacerLayout.vue).
 
-Public import: `import { SpacerLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { SpacerLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the collapsible panel body of an `AccordionGroupItem`, mounted while its
 
 Source: [AccordionGroupContent.vue](AccordionGroupContent.vue).
 
-Public import: `import { AccordionGroupContent } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { AccordionGroupContent } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

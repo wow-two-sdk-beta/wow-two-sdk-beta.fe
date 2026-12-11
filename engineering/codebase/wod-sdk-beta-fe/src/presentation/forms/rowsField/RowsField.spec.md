@@ -4,7 +4,7 @@ Renders a list of records as rows of cells — headings, a remove control per ro
 
 Source: [RowsField.vue](RowsField.vue).
 
-Public import: `import { RowsField } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RowsField } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

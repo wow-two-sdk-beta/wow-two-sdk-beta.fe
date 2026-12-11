@@ -4,7 +4,7 @@ Renders a labelled `role="group"` band whose `MenuRadioItem` rows choose exactly
 
 Source: [MenuRadioGroup.vue](MenuRadioGroup.vue).
 
-Public import: `import { MenuRadioGroup } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuRadioGroup } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

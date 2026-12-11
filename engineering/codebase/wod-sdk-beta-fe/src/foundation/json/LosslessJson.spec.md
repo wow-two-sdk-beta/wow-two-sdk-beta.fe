@@ -1,6 +1,6 @@
 # LosslessJson
 
-JSON transport without passing numeric tokens through JavaScript Number. Public entry: `@wod-beta/fe/foundation/json`.
+JSON transport without passing numeric tokens through JavaScript Number. Public entry: `@wod-sdk-beta/fe/foundation/json`.
 
 ## API
 

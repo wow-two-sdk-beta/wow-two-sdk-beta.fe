@@ -5,7 +5,7 @@ expected text exactly before a dangerous action runs.
 
 Source: [TypedConfirmField.vue](TypedConfirmField.vue), [UseTypedConfirmation.ts](UseTypedConfirmation.ts).
 
-Public import: `import { TypedConfirmField, useTypedConfirmation } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TypedConfirmField, useTypedConfirmation } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

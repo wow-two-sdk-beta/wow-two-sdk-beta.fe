@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import * as overlays from '@wod-beta/fe/presentation/overlays';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import * as overlays from '@wod-sdk-beta/fe/presentation/overlays';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 import Demo from '../gallery/Demo.vue';
 import AutoGroup from '../gallery/AutoGroup.vue';
 import { overlaysExamples } from '../gallery/fixtures/OverlaysExamples';

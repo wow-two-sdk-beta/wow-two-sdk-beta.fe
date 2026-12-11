@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import { SwapTransition } from '@wod-beta/fe/foundation/primitives';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Field, PasswordInput, TextInput } from '@wod-beta/fe/presentation/forms';
+import { SwapTransition } from '@wod-sdk-beta/fe/foundation/primitives';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Field, PasswordInput, TextInput } from '@wod-sdk-beta/fe/presentation/forms';
 
 /* Three auth panes of different heights in one persistent card, as on a hosted sign-in page. */
 const Panes = ['sign-in', 'sign-up', 'forgot'] as const;

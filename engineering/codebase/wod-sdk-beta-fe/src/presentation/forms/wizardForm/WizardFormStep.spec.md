@@ -4,7 +4,7 @@ Renders one wizard panel while its step is active, registering the step's metada
 
 Source: [WizardFormStep.vue](WizardFormStep.vue).
 
-Public import: `import { WizardFormStep } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { WizardFormStep } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

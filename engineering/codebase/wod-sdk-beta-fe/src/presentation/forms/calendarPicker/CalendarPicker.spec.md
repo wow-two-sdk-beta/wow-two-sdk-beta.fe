@@ -4,7 +4,7 @@ Renders a month grid where one day is picked, navigated by keyboard and bounded 
 
 Source: [CalendarPicker.vue](CalendarPicker.vue).
 
-Public import: `import { CalendarPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CalendarPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

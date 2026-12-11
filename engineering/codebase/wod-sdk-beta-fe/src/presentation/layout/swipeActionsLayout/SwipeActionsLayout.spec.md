@@ -4,7 +4,7 @@ Renders a row that drags left or right to reveal its action slots.
 
 Source: [SwipeActionsLayout.vue](SwipeActionsLayout.vue).
 
-Public import: `import { SwipeActionsLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { SwipeActionsLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

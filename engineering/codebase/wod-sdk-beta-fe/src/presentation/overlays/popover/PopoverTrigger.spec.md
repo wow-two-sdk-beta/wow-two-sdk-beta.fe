@@ -4,7 +4,7 @@ Renders the control that toggles the enclosing `Popover` and anchors its panel.
 
 Source: [PopoverTrigger.vue](PopoverTrigger.vue).
 
-Public import: `import { PopoverTrigger } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { PopoverTrigger } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

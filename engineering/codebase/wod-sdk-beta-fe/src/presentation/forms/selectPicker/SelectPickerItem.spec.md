@@ -4,7 +4,7 @@ Renders one selectable option row, hidden while it misses the panel's search que
 
 Source: [SelectPickerItem.vue](SelectPickerItem.vue).
 
-Public import: `import { SelectPickerItem } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { SelectPickerItem } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

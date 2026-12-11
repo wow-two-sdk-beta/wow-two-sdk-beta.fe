@@ -4,7 +4,7 @@ Renders children as masonry — items of uneven height flow down balanced column
 
 Source: [MasonryLayout.vue](MasonryLayout.vue).
 
-Public import: `import { MasonryLayout } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { MasonryLayout } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

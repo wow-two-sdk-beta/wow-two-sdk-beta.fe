@@ -4,7 +4,7 @@ Renders a visual RRULE editor — frequency, interval, weekdays, month day, and 
 
 Source: [RecurrenceEditor.vue](RecurrenceEditor.vue).
 
-Public import: `import { RecurrenceEditor } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RecurrenceEditor } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

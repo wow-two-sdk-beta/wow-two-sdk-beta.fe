@@ -4,7 +4,7 @@ Renders the `thead` section of a `Table`, holding its header row.
 
 Source: [TableHead.vue](TableHead.vue).
 
-Public import: `import { TableHead } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TableHead } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

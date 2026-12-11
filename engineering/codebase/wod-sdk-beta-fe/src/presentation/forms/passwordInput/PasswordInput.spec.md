@@ -4,7 +4,7 @@ Renders a password field with an optional eye button that reveals the typed char
 
 Source: [PasswordInput.vue](PasswordInput.vue).
 
-Public import: `import { PasswordInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { PasswordInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

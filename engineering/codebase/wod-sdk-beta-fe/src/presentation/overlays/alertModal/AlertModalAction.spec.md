@@ -4,7 +4,7 @@ Renders the confirming button of an `AlertModal`; it fires `action`, then closes
 
 Source: [AlertModalAction.vue](AlertModalAction.vue).
 
-Public import: `import { AlertModalAction } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { AlertModalAction } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

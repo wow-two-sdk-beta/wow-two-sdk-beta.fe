@@ -4,7 +4,7 @@ Renders one rail node — marker and connector column, then the content column.
 
 Source: [TimelineItem.vue](TimelineItem.vue).
 
-Public import: `import { TimelineItem } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TimelineItem } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the commit button, shown only while editing, that saves the draft and le
 
 Source: [EditableInputSubmit.vue](EditableInputSubmit.vue).
 
-Public import: `import { EditableInputSubmit } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EditableInputSubmit } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

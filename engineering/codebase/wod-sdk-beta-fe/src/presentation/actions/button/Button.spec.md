@@ -4,7 +4,7 @@ Renders a button that runs one command, carrying tone and size variants plus loa
 
 Source: [Button.vue](Button.vue).
 
-Public import: `import { Button } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { Button } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

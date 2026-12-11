@@ -4,7 +4,7 @@ Renders a colored dot beside a bold label with a smaller helper line beneath it.
 
 Source: [StatusIndicator.vue](StatusIndicator.vue).
 
-Public import: `import { StatusIndicator } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { StatusIndicator } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

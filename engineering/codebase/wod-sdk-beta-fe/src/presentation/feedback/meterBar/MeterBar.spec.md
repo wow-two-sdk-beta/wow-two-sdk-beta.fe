@@ -4,7 +4,7 @@ Renders a horizontal gauge whose fill color crosses threshold zones — green / 
 
 Source: [MeterBar.vue](MeterBar.vue).
 
-Public import: `import { MeterBar } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { MeterBar } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

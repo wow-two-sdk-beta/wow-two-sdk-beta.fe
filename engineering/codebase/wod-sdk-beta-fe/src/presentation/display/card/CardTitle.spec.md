@@ -4,7 +4,7 @@ Renders the `h3` title line of a `Card`, at heading weight and tight leading.
 
 Source: [CardTitle.vue](CardTitle.vue).
 
-Public import: `import { CardTitle } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CardTitle } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

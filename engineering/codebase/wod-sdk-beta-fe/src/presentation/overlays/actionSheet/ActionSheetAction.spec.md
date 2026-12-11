@@ -4,7 +4,7 @@ Renders one action row of an `ActionSheet`; it fires `select`, then closes the s
 
 Source: [ActionSheetAction.vue](ActionSheetAction.vue).
 
-Public import: `import { ActionSheetAction } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { ActionSheetAction } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, h, shallowRef } from 'vue';
 import { Activity, Boxes, Gauge, Rocket, Settings } from 'lucide-vue-next';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { InertPill, CountBadge, DataTable, Sparkline, StatCard } from '@wod-beta/fe/presentation/display';
-import { Alert } from '@wod-beta/fe/presentation/feedback';
-import { ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wod-beta/fe/presentation/nav';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { InertPill, CountBadge, DataTable, Sparkline, StatCard } from '@wod-sdk-beta/fe/presentation/display';
+import { Alert } from '@wod-sdk-beta/fe/presentation/feedback';
+import { ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuSection } from '@wod-sdk-beta/fe/presentation/nav';
 
 /* Dashboard archetype: a sidebar shell, a KPI row, trend tiles and a table tile holding the records behind the
    numbers. The period switch re-slices every series, so the tiles stay one story. */

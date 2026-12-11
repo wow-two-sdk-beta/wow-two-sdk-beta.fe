@@ -4,7 +4,7 @@ Renders the step-back nav button.
 
 Source: [CarouselPrev.vue](CarouselPrev.vue).
 
-Public import: `import { CarouselPrev } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { CarouselPrev } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

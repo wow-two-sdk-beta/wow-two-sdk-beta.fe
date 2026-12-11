@@ -4,7 +4,7 @@ Renders a pill with an optional close button, shown only when the consumer binds
 
 Source: [Tag.vue](Tag.vue).
 
-Public import: `import { Tag } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { Tag } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

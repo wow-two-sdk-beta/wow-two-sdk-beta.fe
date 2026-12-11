@@ -4,7 +4,7 @@ Renders a heading above a subset of options and wires it as that group's accessi
 
 Source: [ComboboxPickerGroup.vue](ComboboxPickerGroup.vue).
 
-Public import: `import { ComboboxPickerGroup } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { ComboboxPickerGroup } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

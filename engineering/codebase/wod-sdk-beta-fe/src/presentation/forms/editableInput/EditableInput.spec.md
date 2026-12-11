@@ -4,7 +4,7 @@ Renders the inline-edit root, owning the committed value, the draft text and edi
 
 Source: [EditableInput.vue](EditableInput.vue).
 
-Public import: `import { EditableInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EditableInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

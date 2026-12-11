@@ -4,7 +4,7 @@ Renders the atomic toast card — a single tone-driven notification around free-
 
 Source: [ToastSimple.vue](ToastSimple.vue).
 
-Public import: `import { ToastSimple } from '@wod-beta/fe/presentation/feedback';`.
+Public import: `import { ToastSimple } from '@wod-sdk-beta/fe/presentation/feedback';`.
 
 ## Contract
 

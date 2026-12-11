@@ -4,7 +4,7 @@ Renders an outline of headings, taken from `items` (explicit) or `source` (auto-
 
 Source: [TableOfContents.vue](TableOfContents.vue).
 
-Public import: `import { TableOfContents } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { TableOfContents } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

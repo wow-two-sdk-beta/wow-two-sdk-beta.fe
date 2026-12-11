@@ -8,11 +8,11 @@ import {
   CommandPaletteModalItem,
   CommandPaletteModalEmpty,
   CommandPaletteModalSeparator,
-} from '@wod-beta/fe/presentation/overlays';
+} from '@wod-sdk-beta/fe/presentation/overlays';
 import { ref } from 'vue';
-import * as nav from '@wod-beta/fe/presentation/nav';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { CountBadge } from '@wod-beta/fe/presentation/display';
+import * as nav from '@wod-sdk-beta/fe/presentation/nav';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { CountBadge } from '@wod-sdk-beta/fe/presentation/display';
 import { FolderKanban, Home, Inbox, Settings } from 'lucide-vue-next';
 import Demo from '../gallery/Demo.vue';
 import AutoGroup from '../gallery/AutoGroup.vue';

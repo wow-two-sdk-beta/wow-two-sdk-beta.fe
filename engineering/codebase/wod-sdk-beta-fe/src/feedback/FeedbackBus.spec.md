@@ -2,7 +2,7 @@
 
 Headless notice delivery with explicit in-memory retained history.
 
-Public import: `@wod-beta/fe/feedback`.
+Public import: `@wod-sdk-beta/fe/feedback`.
 
 ## Notice payload
 

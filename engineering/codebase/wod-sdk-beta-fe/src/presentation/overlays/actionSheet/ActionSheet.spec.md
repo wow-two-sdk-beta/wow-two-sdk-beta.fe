@@ -4,7 +4,7 @@ Renders an iOS-style action sheet — a bottom `Drawer` of stacked button rows a
 
 Source: [ActionSheet.vue](ActionSheet.vue).
 
-Public import: `import { ActionSheet } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { ActionSheet } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

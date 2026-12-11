@@ -1,7 +1,7 @@
 # SwapTransition
 
 Source: [SwapTransition.ts](SwapTransition.ts). Public import:
-`import { SwapTransition } from '@wod-beta/fe/foundation/primitives';`.
+`import { SwapTransition } from '@wod-sdk-beta/fe/foundation/primitives';`.
 
 ## Renders
 

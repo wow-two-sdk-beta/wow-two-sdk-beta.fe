@@ -4,7 +4,7 @@ Renders a mobile bottom sheet with a drag handle and snap points.
 
 Source: [BottomSheet.vue](BottomSheet.vue).
 
-Public import: `import { BottomSheet } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { BottomSheet } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

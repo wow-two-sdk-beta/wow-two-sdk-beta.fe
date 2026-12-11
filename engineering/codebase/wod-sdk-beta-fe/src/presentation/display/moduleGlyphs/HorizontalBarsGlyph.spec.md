@@ -4,7 +4,7 @@ Renders a three-horizontal-bar glyph.
 
 Source: [HorizontalBarsGlyph.vue](HorizontalBarsGlyph.vue).
 
-Public import: `import { HorizontalBarsGlyph } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { HorizontalBarsGlyph } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders only its slot, owning the open state and a11y ids of the Drawer tree bel
 
 Source: [Drawer.vue](Drawer.vue).
 
-Public import: `import { Drawer } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { Drawer } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from 'vue';
 import { Plus } from 'lucide-vue-next';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Avatar, EmptyState, KanbanBoard, KanbanCard, KanbanColumn, Tag } from '@wod-beta/fe/presentation/display';
-import { SearchInput, ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Avatar, EmptyState, KanbanBoard, KanbanCard, KanbanColumn, Tag } from '@wod-sdk-beta/fe/presentation/display';
+import { SearchInput, ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
 
 /* Board archetype: filters shared with the list view above stage columns. Filtering hides cards without
    reordering them, so a move made in a filtered view lands relative to the visible neighbours. */

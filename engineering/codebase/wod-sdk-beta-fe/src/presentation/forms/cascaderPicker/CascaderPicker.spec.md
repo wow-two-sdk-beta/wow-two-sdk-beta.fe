@@ -4,7 +4,7 @@ Renders a trigger that opens side-by-side columns — each pick opens the next l
 
 Source: [CascaderPicker.vue](CascaderPicker.vue).
 
-Public import: `import { CascaderPicker, type CascaderOption } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { CascaderPicker, type CascaderOption } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

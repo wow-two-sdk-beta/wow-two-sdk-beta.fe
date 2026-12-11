@@ -4,7 +4,7 @@ Renders a trigger opening a popover that holds the full `EmojiPicker` — the ch
 
 Source: [EmojiPickerPopover.vue](EmojiPickerPopover.vue).
 
-Public import: `import { EmojiPickerPopover } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { EmojiPickerPopover } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

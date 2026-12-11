@@ -4,7 +4,7 @@ Renders an expandable branch of a `TreeViewer`.
 
 Source: [TreeViewerGroup.vue](TreeViewerGroup.vue).
 
-Public import: `import { TreeViewerGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TreeViewerGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

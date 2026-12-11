@@ -4,7 +4,7 @@ Renders the panel of one tab, mounted only while that tab is active.
 
 Source: [TabsGroupPanel.vue](TabsGroupPanel.vue).
 
-Public import: `import { TabsGroupPanel } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TabsGroupPanel } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

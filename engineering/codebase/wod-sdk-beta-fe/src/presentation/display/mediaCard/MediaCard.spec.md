@@ -5,7 +5,7 @@ The panel carries a blur that reaches full strength at the text's top edge and f
 
 Source: [MediaCard.vue](MediaCard.vue).
 
-Public import: `import { MediaCard } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { MediaCard } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

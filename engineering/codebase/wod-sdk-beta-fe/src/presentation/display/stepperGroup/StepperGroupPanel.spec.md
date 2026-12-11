@@ -4,7 +4,7 @@ Renders one step's panel, and only while that step is the active one — the res
 
 Source: [StepperGroupPanel.vue](StepperGroupPanel.vue).
 
-Public import: `import { StepperGroupPanel } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { StepperGroupPanel } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

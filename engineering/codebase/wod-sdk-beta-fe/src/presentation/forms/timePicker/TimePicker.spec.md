@@ -4,7 +4,7 @@ Renders a trigger button that opens popover hour and minute columns and shows th
 
 Source: [TimePicker.vue](TimePicker.vue).
 
-Public import: `import { TimePicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TimePicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

@@ -3,7 +3,7 @@
 Month and weekday names and the month-and-year title. Source: [DateNames.ts](DateNames.ts), Uzbek names in
 [LocaleTables.ts](LocaleTables.ts).
 
-Public import: `import { monthName, weekdayName, formatMonthYear } from '@wod-beta/fe/foundation/i18n';`.
+Public import: `import { monthName, weekdayName, formatMonthYear } from '@wod-sdk-beta/fe/foundation/i18n';`.
 The locale-bound facade offers them as `monthName(month, style?)`, `weekdayName(isoDay, style?)` and
 `monthYear(value)`.
 

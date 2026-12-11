@@ -3,7 +3,7 @@
 Renders the end of a long collection loaded by `useLoadMore`: the `Show more` gate, its hidden automatic twin and one
 status line. Source: [LoadMoreButton.vue](LoadMoreButton.vue).
 
-Public import: `import { LoadMoreButton } from '@wod-beta/fe/presentation/actions';`.
+Public import: `import { LoadMoreButton } from '@wod-sdk-beta/fe/presentation/actions';`.
 
 ## Contract
 

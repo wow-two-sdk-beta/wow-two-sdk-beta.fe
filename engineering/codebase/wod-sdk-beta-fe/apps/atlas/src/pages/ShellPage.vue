@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, shallowRef, watchEffect } from 'vue';
 import { Boxes, Gauge, Moon, Rocket, Settings, Sun, Users } from 'lucide-vue-next';
-import { getTheme, themeToCss } from '@wod-beta/fe/foundation/themes';
-import { Button } from '@wod-beta/fe/presentation/actions';
-import { Card, CardBody } from '@wod-beta/fe/presentation/display';
-import { SwitchInput, ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
-import { AppFrame, PageHeader, type AppFrameAccount } from '@wod-beta/fe/presentation/layout';
+import { getTheme, themeToCss } from '@wod-sdk-beta/fe/foundation/themes';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
+import { Card, CardBody } from '@wod-sdk-beta/fe/presentation/display';
+import { SwitchInput, ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
+import { AppFrame, PageHeader, type AppFrameAccount } from '@wod-sdk-beta/fe/presentation/layout';
 import {
   AppSwitcherKind,
   BottomNavMenu,
@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
   SidebarMenuSection,
   type AppSwitcherItem,
-} from '@wod-beta/fe/presentation/nav';
+} from '@wod-sdk-beta/fe/presentation/nav';
 import { replaceQuery, route } from '../router';
 
 /* The app frame, bare and full-viewport: the document a product's own chrome lives in. The page owns the root

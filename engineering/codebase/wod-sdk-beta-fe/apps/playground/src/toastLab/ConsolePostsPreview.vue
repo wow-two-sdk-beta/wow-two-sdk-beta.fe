@@ -29,8 +29,8 @@ interface ConsolePreviewPost {
 import { computed, ref } from 'vue';
 import { CalendarDays, Clock3, LayoutList, ListFilter } from 'lucide-vue-next';
 
-import { InertPill, Card, EmptyState } from '@wod-beta/fe/presentation/display';
-import { SearchInput, ToggleGroup, ToggleInput } from '@wod-beta/fe/presentation/forms';
+import { InertPill, Card, EmptyState } from '@wod-sdk-beta/fe/presentation/display';
+import { SearchInput, ToggleGroup, ToggleInput } from '@wod-sdk-beta/fe/presentation/forms';
 
 import organ from './assets/organ.webp';
 import piano from './assets/piano.webp';

@@ -4,7 +4,7 @@ Renders a labelled `role="group"` band of menu items.
 
 Source: [MenuGroup.vue](MenuGroup.vue).
 
-Public import: `import { MenuGroup } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuGroup } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

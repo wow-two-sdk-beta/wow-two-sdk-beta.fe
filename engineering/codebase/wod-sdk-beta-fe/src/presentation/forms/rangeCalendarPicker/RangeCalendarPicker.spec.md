@@ -4,7 +4,7 @@ Renders a month grid where two clicks set a range, previewing the span under the
 
 Source: [RangeCalendarPicker.vue](RangeCalendarPicker.vue).
 
-Public import: `import { RangeCalendarPicker } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { RangeCalendarPicker } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

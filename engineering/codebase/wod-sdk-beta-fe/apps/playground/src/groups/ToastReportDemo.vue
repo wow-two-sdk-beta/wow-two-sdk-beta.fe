@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, shallowRef } from 'vue';
-import { createApiClient } from '@wod-beta/fe/foundation/http';
-import { createFeedbackBus, feedbackQueryErrors } from '@wod-beta/fe/feedback';
-import { createReporter, memoryReportSink, type IncidentReport } from '@wod-beta/fe/reporting';
-import { FeedbackToastHost, ToastTimer, toastHost } from '@wod-beta/fe/presentation/feedback';
-import { Button } from '@wod-beta/fe/presentation/actions';
+import { createApiClient } from '@wod-sdk-beta/fe/foundation/http';
+import { createFeedbackBus, feedbackQueryErrors } from '@wod-sdk-beta/fe/feedback';
+import { createReporter, memoryReportSink, type IncidentReport } from '@wod-sdk-beta/fe/reporting';
+import { FeedbackToastHost, ToastTimer, toastHost } from '@wod-sdk-beta/fe/presentation/feedback';
+import { Button } from '@wod-sdk-beta/fe/presentation/actions';
 
 /* One host for the whole demo: direct `toastHost` toasts and bus notices render in the same viewport. */
 const bus = createFeedbackBus();

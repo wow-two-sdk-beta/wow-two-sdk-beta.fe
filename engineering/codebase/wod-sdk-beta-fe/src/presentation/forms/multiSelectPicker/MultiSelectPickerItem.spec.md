@@ -4,7 +4,7 @@ Renders one togglable row of the panel, and registers the pill text the trigger 
 
 Source: [MultiSelectPickerItem.vue](MultiSelectPickerItem.vue).
 
-Public import: `import { MultiSelectPickerItem } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { MultiSelectPickerItem } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 

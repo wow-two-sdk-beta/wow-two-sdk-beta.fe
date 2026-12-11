@@ -4,7 +4,7 @@ Renders the hairline rule between menu sections.
 
 Source: [MenuSeparator.vue](MenuSeparator.vue).
 
-Public import: `import { MenuSeparator } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuSeparator } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a color pill over a checkerboard backdrop — a `<button>` when given a 
 
 Source: [ColorSwatchPreview.vue](ColorSwatchPreview.vue).
 
-Public import: `import { ColorSwatchPreview } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { ColorSwatchPreview } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

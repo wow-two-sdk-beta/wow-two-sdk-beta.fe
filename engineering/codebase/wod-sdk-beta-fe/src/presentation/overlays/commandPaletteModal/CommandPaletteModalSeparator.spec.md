@@ -4,7 +4,7 @@ Renders the hairline rule between palette sections.
 
 Source: [CommandPaletteModalSeparator.vue](CommandPaletteModalSeparator.vue).
 
-Public import: `import { CommandPaletteModalSeparator } from '@wod-beta/fe/presentation/overlays';`.
+Public import: `import { CommandPaletteModalSeparator } from '@wod-sdk-beta/fe/presentation/overlays';`.
 
 ## Contract
 

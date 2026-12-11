@@ -4,7 +4,7 @@ Renders a menu row that toggles one boolean option and marks it with a check.
 
 Source: [MenuCheckboxItem.vue](MenuCheckboxItem.vue).
 
-Public import: `import { MenuCheckboxItem } from '@wod-beta/fe/presentation/nav';`.
+Public import: `import { MenuCheckboxItem } from '@wod-sdk-beta/fe/presentation/nav';`.
 
 ## Contract
 

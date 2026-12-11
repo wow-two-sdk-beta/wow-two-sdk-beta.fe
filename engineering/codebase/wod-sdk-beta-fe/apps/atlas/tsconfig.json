@@ -18,10 +18,10 @@
     // to source. Mirror that here so the editor resolves the same files the
     // bundler does — `dist/` may be stale or absent during a port.
     "paths": {
-      "@wod-beta/fe": ["../../src/index.ts"],
-      "@wod-beta/fe/foundation/*": ["../../src/foundation/*/index.ts"],
-      "@wod-beta/fe/domain/*": ["../../src/domain/*/index.ts"],
-      "@wod-beta/fe/presentation/*": ["../../src/presentation/*/index.ts"]
+      "@wod-sdk-beta/fe": ["../../src/index.ts"],
+      "@wod-sdk-beta/fe/foundation/*": ["../../src/foundation/*/index.ts"],
+      "@wod-sdk-beta/fe/domain/*": ["../../src/domain/*/index.ts"],
+      "@wod-sdk-beta/fe/presentation/*": ["../../src/presentation/*/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "../playground/src/gallery/**/*.ts", "../playground/src/gallery/**/*.vue"],

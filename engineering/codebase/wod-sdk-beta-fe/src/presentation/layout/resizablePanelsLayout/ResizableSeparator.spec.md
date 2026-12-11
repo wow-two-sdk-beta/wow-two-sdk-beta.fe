@@ -4,7 +4,7 @@ Renders the draggable rule between two `<ResizablePanel>`s — arrow keys nudge,
 
 Source: [ResizableSeparator.vue](ResizableSeparator.vue).
 
-Public import: `import { ResizableSeparator } from '@wod-beta/fe/presentation/layout';`.
+Public import: `import { ResizableSeparator } from '@wod-sdk-beta/fe/presentation/layout';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders a stack of overlapping `Avatar` children, with a "+N more" pill once the
 
 Source: [AvatarGroup.vue](AvatarGroup.vue).
 
-Public import: `import { AvatarGroup } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { AvatarGroup } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

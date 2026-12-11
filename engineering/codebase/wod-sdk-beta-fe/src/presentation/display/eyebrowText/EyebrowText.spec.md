@@ -4,7 +4,7 @@ Renders a tiny uppercase mini-heading above a section, at standard tracking.
 
 Source: [EyebrowText.vue](EyebrowText.vue).
 
-Public import: `import { EyebrowText } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { EyebrowText } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

@@ -4,7 +4,7 @@ Renders the supporting copy under a `TimelineTitle`, at muted body scale.
 
 Source: [TimelineDescription.vue](TimelineDescription.vue).
 
-Public import: `import { TimelineDescription } from '@wod-beta/fe/presentation/display';`.
+Public import: `import { TimelineDescription } from '@wod-sdk-beta/fe/presentation/display';`.
 
 ## Contract
 

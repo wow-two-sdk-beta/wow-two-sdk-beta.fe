@@ -4,7 +4,7 @@ Renders an `<input type="tel">` with `inputmode="tel"` and `autocomplete="tel"` 
 
 Source: [TelInput.vue](TelInput.vue).
 
-Public import: `import { TelInput } from '@wod-beta/fe/presentation/forms';`.
+Public import: `import { TelInput } from '@wod-sdk-beta/fe/presentation/forms';`.
 
 ## Contract
 
