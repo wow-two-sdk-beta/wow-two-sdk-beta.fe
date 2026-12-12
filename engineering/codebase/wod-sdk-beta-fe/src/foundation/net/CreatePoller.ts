@@ -25,10 +25,17 @@
 // exactly when it hurts. The chain makes `intervalMs` the gap BETWEEN runs, so a slow backend degrades to
 // polling less often instead of DDoSing itself.
 //
+// THE POLL GETS A SIGNAL, AND THE LOOP CAN END ITSELF. `stop()` and the caller's `pause()` abort the poll in
+// flight, so its answer cannot land after the owner is gone; a poll that ignores the signal is still waited for
+// and its result dropped. `until(result)` stops the loop on a final outcome, `deadlineMs` bounds the whole run
+// in wall time, and `backoff` stretches the gap after consecutive failed polls by the resilience policy.
+//
 // CONNECTIVITY IS READ THROUGH `Liveness.ts`, whose header explains why this slice has a non-Vue reader at
 // all instead of `foundation/device`'s `useOnlineStatus`.
 
 import { toError } from '../errors';
+
+import { computeRetryDelay, type RetryPolicy } from '../resilience';
 
 import { readOnlineStatus, subscribeOnline } from './Liveness';
 
@@ -61,8 +68,8 @@ export const PollerState = {
 
 export type PollerState = (typeof PollerState)[keyof typeof PollerState];
 
-/** The work a poller repeats. A returned promise is awaited, so the next tick is scheduled only after it settles. */
-export type PollFn = () => unknown;
+/** The work a poller repeats; `signal` aborts when the poller stops or is paused. A returned promise is awaited. */
+export type PollFn = (signal: AbortSignal) => unknown;
 
 /** Configures a {@link createPoller} call. Every member is optional. */
 export interface PollerOptions {
@@ -87,6 +94,18 @@ export interface PollerOptions {
    */
   readonly refreshOnResume?: boolean;
 
+  /** Stops the poller after a poll whose result satisfies this; the loop ends in `stopped`. */
+  readonly until?: (result: unknown) => boolean;
+
+  /** The wall-clock budget (ms) of one run from `start()`; the poller then stops and calls `onDeadline`. */
+  readonly deadlineMs?: number;
+
+  /** Fires once when `deadlineMs` ends the run. */
+  readonly onDeadline?: () => void;
+
+  /** Stretches the gap after consecutive failed polls by this policy, never below `intervalMs`. */
+  readonly backoff?: RetryPolicy;
+
   /**
    * Receives an error thrown or rejected by the poll. The chain continues regardless — a failed poll is not a
    * reason to stop polling.
@@ -107,6 +126,9 @@ export interface Poller {
 
   /** Suspends polling until `resume()`. Independent of the automatic hidden / offline suspensions. */
   pause(): void;
+
+  /** Replaces the gap (ms) between polls; a pending tick is re-armed, and a paused or stopped poller stays so. */
+  setInterval(ms: number): void;
 
   /** Clears the caller's suspension. Polling stays suspended while the tab is hidden or the browser offline. */
   resume(): void;
@@ -159,12 +181,16 @@ function subscribeVisibility(listener: (hidden: boolean) => void): () => void {
  */
 export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
   const {
-    intervalMs = DefaultIntervalMs,
+    intervalMs: initialIntervalMs = DefaultIntervalMs,
     autoStart = true,
     immediate = false,
     pauseWhenHidden = true,
     pauseWhenOffline = true,
     refreshOnResume = true,
+    until,
+    deadlineMs,
+    onDeadline,
+    backoff,
     onError,
     onStateChange,
   } = options;
@@ -172,7 +198,13 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
   const suspended = new Set<SuspendReason>();
 
   let state: PollerState = PollerState.Idle;
+  let intervalMs = initialIntervalMs;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
+  let controller: AbortController | undefined;
+  let failures = 0;
+  let nextDelayMs = 0;
+  let previousBackoffMs = 0;
   let running = false;
   let inFlight = false;
   let unsubscribeVisibility: (() => void) | undefined;
@@ -204,10 +236,29 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
   /** Arms the next tick. Refuses while stopped or suspended, which is what makes every suspend path a one-liner. */
   const scheduleNext = (): void => {
     if (!running || suspended.size > 0 || timer !== undefined) return;
+    const delay = Math.max(intervalMs, nextDelayMs);
     timer = setTimeout(() => {
       timer = undefined;
       void tick();
-    }, intervalMs);
+    }, delay);
+  };
+
+  /** Widens the next gap after a failed poll and restores it after a good one. */
+  const recordOutcome = (failed: boolean): void => {
+    if (!failed) {
+      failures = 0;
+      nextDelayMs = 0;
+      previousBackoffMs = 0;
+      return;
+    }
+    failures += 1;
+    if (backoff === undefined) return;
+    try {
+      nextDelayMs = computeRetryDelay(backoff, Math.min(failures, 30), previousBackoffMs);
+      previousBackoffMs = nextDelayMs;
+    } catch {
+      nextDelayMs = 0;
+    }
   };
 
   /** Runs one poll and re-arms — the chain that replaces `setInterval`. */
@@ -215,16 +266,45 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
     if (!running || suspended.size > 0 || inFlight) return;
 
     inFlight = true;
+    const own = new AbortController();
+    controller = own;
+    let result: unknown;
+    let failed = false;
     try {
-      await fn();
+      result = await fn(own.signal);
     } catch (error) {
-      try {
-        onError?.(toError(error));
-      } catch {
-        // Swallowed by contract: a throwing error handler must not break the loop it was told about.
+      // An answer that arrives after the owner aborted is dropped, its failure included.
+      if (!own.signal.aborted) {
+        failed = true;
+        try {
+          onError?.(toError(error));
+        } catch {
+          // Swallowed by contract: a throwing error handler must not break the loop it was told about.
+        }
       }
     } finally {
       inFlight = false;
+      if (controller === own) controller = undefined;
+    }
+
+    if (!own.signal.aborted) {
+      recordOutcome(failed);
+      if (!failed && until !== undefined) {
+        let done = false;
+        try {
+          done = until(result);
+        } catch (error) {
+          try {
+            onError?.(toError(error));
+          } catch {
+            // Same contract as above.
+          }
+        }
+        if (done) {
+          poller.stop();
+          return;
+        }
+      }
     }
 
     // Re-checked AFTER the await: the poll may have been stopped or suspended while it was in flight, and
@@ -237,6 +317,7 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
     if (suspended.has(reason)) return;
     suspended.add(reason);
     clearPending();
+    if (reason === SuspendReason.Manual) controller?.abort();
     if (running) setState(PollerState.Paused);
   };
 
@@ -288,6 +369,23 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
       // A restart begins from a clean slate — a stale `hidden` reason left over from the previous run would
       // otherwise park the poller forever, since the event that would clear it has already fired.
       suspended.clear();
+      failures = 0;
+      nextDelayMs = 0;
+      if (deadlineMs !== undefined) {
+        deadlineTimer = setTimeout(() => {
+          deadlineTimer = undefined;
+          poller.stop();
+          try {
+            onDeadline?.();
+          } catch (error) {
+            try {
+              onError?.(toError(error));
+            } catch {
+              // Same contract as above.
+            }
+          }
+        }, deadlineMs);
+      }
       attachEnvironment();
 
       if (suspended.size > 0) {
@@ -298,6 +396,14 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
       setState(PollerState.Running);
       if (immediate) void tick();
       else scheduleNext();
+    },
+
+    setInterval(ms: number): void {
+      if (!Number.isFinite(ms) || ms < 0) return;
+      intervalMs = ms;
+      if (timer === undefined) return;
+      clearPending();
+      scheduleNext();
     },
 
     pause(): void {
@@ -312,6 +418,11 @@ export function createPoller(fn: PollFn, options: PollerOptions = {}): Poller {
       if (!running && state === PollerState.Stopped) return;
       running = false;
       clearPending();
+      if (deadlineTimer !== undefined) clearTimeout(deadlineTimer);
+      deadlineTimer = undefined;
+      controller?.abort();
+      failures = 0;
+      nextDelayMs = 0;
       detachEnvironment();
       suspended.clear();
       setState(PollerState.Stopped);

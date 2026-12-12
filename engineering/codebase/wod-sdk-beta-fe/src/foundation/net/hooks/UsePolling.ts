@@ -31,8 +31,8 @@ export interface PollingHandle {
  * Runs `fn` on an interval for the lifetime of the scope, suspended automatically while the tab is hidden or
  * the browser is offline.
  *
- * The loop stops when the scope is disposed and is rebuilt whenever `intervalMs` changes. `fn` is read fresh
- * on each tick, so a ref whose target changes needs no rebuild.
+ * The loop stops when the scope is disposed. A changed `intervalMs` retunes the live poller, so a manual `pause()`
+ * or `stop()` survives it. `fn` is read fresh on each tick, so a ref whose target changes needs no rebuild.
  *
  * @param fn - The work to repeat; a returned promise is awaited before the next tick is scheduled.
  * @param options - Interval and suspension behaviour, read once when the loop is built; handler callbacks are
@@ -53,7 +53,7 @@ export function usePolling(fn: MaybeRef<PollFn>, options: MaybeRefOrGetter<Polle
     teardown();
 
     const current = toValue(options);
-    const next = createPoller(() => unref(fn)(), {
+    const next = createPoller((signal) => unref(fn)(signal), {
       ...current,
       intervalMs: current.intervalMs,
       onStateChange: (value) => {
@@ -68,9 +68,13 @@ export function usePolling(fn: MaybeRef<PollFn>, options: MaybeRefOrGetter<Polle
   }
 
   onMounted(build);
-  // Non-immediate on purpose: an immediate watcher runs on the server, where `document` and `window` are
-  // absent. `intervalMs` alone is the rebuild trigger — the platform cannot retune a live interval.
-  watch(() => toValue(options).intervalMs, build);
+  // Non-immediate on purpose: an immediate watcher runs on the server, where `document` and `window` are absent.
+  watch(
+    () => toValue(options).intervalMs,
+    (ms) => {
+      if (ms !== undefined) poller?.setInterval(ms);
+    },
+  );
   onScopeDispose(teardown);
 
   const pause = (): void => {
