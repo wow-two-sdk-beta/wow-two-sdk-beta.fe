@@ -41,6 +41,7 @@ import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, provide, ref, shallowRef } from 'vue';
 import { useFormControl } from '../../../foundation/primitives';
+import { useFieldWiring } from '../UseFieldWiring';
 import { useControlled } from '../../../foundation/state';
 import { useId } from '../../../foundation/identifiers';
 import {
@@ -80,6 +81,7 @@ const emit = defineEmits<{
 }>();
 
 const field = useFormControl();
+const wiring = useFieldWiring();
 const finalDisabled = computed(() => props.isDisabled ?? field?.isDisabled ?? false);
 const finalReadOnly = computed(() => props.isReadOnly ?? field?.isReadOnly ?? false);
 const inactive = computed(() => finalDisabled.value || finalReadOnly.value);
@@ -197,6 +199,15 @@ provide<ComboboxPickerContextValue>(comboboxContextKey, {
   },
   get isInvalid() {
     return props.isInvalid ?? field?.isInvalid;
+  },
+  get id() {
+    return wiring?.id;
+  },
+  get describedBy() {
+    return wiring?.describedBy;
+  },
+  get isRequired() {
+    return wiring?.isRequired;
   },
   selectItem,
 });

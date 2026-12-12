@@ -314,6 +314,7 @@ const locale = useLocale();
       :aria-label="labelledBy ? undefined : locale.t('IconPicker.icons', undefined, 'Icons')"
       :aria-labelledby="labelledBy"
       :aria-describedby="describedBy"
+      :data-invalid="field?.isInvalid || undefined"
       class="grid gap-1 overflow-y-auto"
       :style="gridStyle"
     >

@@ -118,7 +118,11 @@ const isInvalid = computed(() => ctx?.isInvalid || undefined);
 /* A radio's role has no `aria-readonly` (a `radiogroup` does), and a native radio has no `readonly`: the state is the
    input's accessible description. */
 const readOnlyHint = useReadOnlyHint(finalReadOnly);
-const describedBy = computed(() => readOnlyHint.describedBy(attrs[AriaAttribute.DescribedBy] as string | undefined));
+const describedBy = computed(() =>
+  readOnlyHint.describedBy(
+    [attrs[AriaAttribute.DescribedBy] as string | undefined, ctx?.describedBy].filter(Boolean).join(' ') || undefined,
+  ),
+);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'checked', AriaAttribute.DescribedBy]);
 const passthroughAttrs = computed(() =>

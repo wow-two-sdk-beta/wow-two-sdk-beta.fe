@@ -21,6 +21,7 @@ export interface ImageEditorProps {
 </script>
 
 <script setup lang="ts">
+import { useFieldWiring } from '../UseFieldWiring';
 import { computed, shallowRef, useAttrs, useTemplateRef, watch } from 'vue';
 import type { ClassValue } from 'clsx';
 import {
@@ -63,6 +64,7 @@ const emit = defineEmits<{
 const attrs = useAttrs();
 const locale = useLocale();
 const field = useFormControl();
+const wiring = useFieldWiring();
 const id = useId('image-editor');
 const label = (key: string, fallback: string) => locale.t(`ImageEditor.${key}`, undefined, fallback);
 const ctl = useControlled<ImageEditRecipe>({
@@ -246,6 +248,10 @@ const formats: ImageEditFormat[] = ['png', 'jpeg', 'webp'];
 
 <template>
   <section
+    :id="wiring?.id"
+    :aria-labelledby="wiring?.labelledBy"
+    :aria-describedby="wiring?.describedBy"
+    :data-invalid="wiring?.isInvalid || undefined"
     v-bind="rest"
     :class="
       cn(
@@ -254,7 +260,9 @@ const formats: ImageEditFormat[] = ['png', 'jpeg', 'webp'];
       )
     "
     :aria-busy="isBusy"
-    :aria-label="(attrs['aria-label'] as string | undefined) ?? label('label', 'Image editor')"
+    :aria-label="
+      (attrs['aria-label'] as string | undefined) ?? (wiring?.labelledBy ? undefined : label('label', 'Image editor'))
+    "
   >
     <input ref="hidden" type="hidden" :value="JSON.stringify(value)" />
     <div class="flex flex-wrap gap-2" role="group" :aria-label="label('history', 'Edit history')">

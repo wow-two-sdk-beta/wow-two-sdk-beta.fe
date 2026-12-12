@@ -63,6 +63,7 @@ export interface DateInputProps extends /* @vue-ignore */ NativeInputAttributes<
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useLocale } from '../../../foundation/i18n';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, ref, useAttrs, useTemplateRef, watch } from 'vue';
@@ -73,7 +74,7 @@ import { useControlled } from '../../../foundation/state';
 import { useFormControl } from '../../../foundation/primitives';
 import { Popover, PopoverContent, PopoverTrigger } from '../../overlays';
 import { inputBaseVariants, InputState as InputStateValue } from '../InputStyles';
-import { formatISODate, isDateDisabled, parseISODate, today } from '../DateExtensions';
+import { formatISODate, isDateDisabled, isSameTemporal, parseISODate, today } from '../DateExtensions';
 import CalendarPicker from '../calendarPicker/CalendarPicker.vue';
 
 /**
@@ -109,12 +110,16 @@ const usesNativeControl = computed(() => props.isNative ?? props.native ?? false
 const emit = defineEmits<{
   /** Fires when the reader types a date or picks one in the calendar — the `v-model` half. */
   'update:modelValue': [value: Temporal.PlainDate | null];
+  /** Fires on commit when the typed text is not a valid date or is out of range; the text stays in the field. */
+  invalid: [draft: string];
 }>();
 
 const attrs = useAttrs();
 
 /* `ctx` is a live-getter object — read fields off it, never destructure. */
 const ctx = useFormControl();
+/* The trigger or input carries the field's id; the panel it opens must not repeat it. */
+claimFieldWiring();
 
 const controlled = useControlled<Temporal.PlainDate | null>({
   controlled: () => props.modelValue,
@@ -134,30 +139,44 @@ const displayValue = computed(() => formatISODate(committed.value));
 /** The in-flight text — free-form while typing, reconciled with `committed` on commit. */
 const draft = ref<string>(displayValue.value);
 
+/** Whether the last commit found the draft not to be a date; the draft stays so the reader can correct it. */
+const isDraftInvalid = ref(false);
+
 /* Syncs the draft when the committed value changes from the outside (or from the popover). */
 watch(displayValue, (next) => {
   draft.value = next;
+  isDraftInvalid.value = false;
 });
 
-/** Commits the draft; an unparseable draft reverts to the committed value (ColorInput parity). */
+/** Commits the draft; an unparseable draft stays on screen, marked invalid, until the reader fixes it. */
 function commit(): void {
   if (finalDisabled.value || finalReadOnly.value) return;
-  if (!draft.value.trim()) {
+  const text = draft.value.trim();
+  /* The draft still shows what the model holds, so tabbing through the field changes nothing. */
+  if (text === displayValue.value) {
+    isDraftInvalid.value = false;
+    return;
+  }
+  if (!text) {
+    isDraftInvalid.value = false;
     controlled.setValue(null);
     draft.value = '';
     return;
   }
-  const next = parseISODate(draft.value.trim());
+  const next = parseISODate(text);
   if (next && !isDateDisabled(next, { min: props.min, max: props.max })) {
-    controlled.setValue(next);
+    isDraftInvalid.value = false;
+    if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
     draft.value = formatISODate(next);
   } else {
-    draft.value = displayValue.value;
+    isDraftInvalid.value = true;
+    emit('invalid', draft.value);
   }
 }
 
 function onDraftInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
+  isDraftInvalid.value = false;
   draft.value = (event.target as HTMLInputElement).value;
 }
 
@@ -179,11 +198,11 @@ function onKeydown(event: KeyboardEvent): void {
 function onNativeInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
   const input = event.target as HTMLInputElement;
-  if (!input.validity.valid) {
-    input.value = displayValue.value;
-    return;
-  }
-  controlled.setValue(parseISODate((event.target as HTMLInputElement).value));
+  /* `badInput` is a half-typed native value: leave it to the reader. `valueMissing` clears the model; custom, range
+     and step flags are validation's business, not a reason to rewrite what was typed. */
+  if (input.validity.badInput) return;
+  const next = parseISODate(input.value);
+  if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
 }
 
 /* A day is the whole value here, so the pick closes the panel — `DatePicker` parity, and
@@ -199,7 +218,12 @@ const calendarMonth = computed(() => committed.value ?? today());
 const minValue = computed(() => formatISODate(props.min));
 const maxValue = computed(() => formatISODate(props.max));
 
-const finalState = computed(() => props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default));
+/* A draft that is not a value is invalid, whatever the field says. */
+const finalState = computed(() =>
+  isDraftInvalid.value
+    ? InputStateValue.Invalid
+    : (props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default)),
+);
 
 const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled);
@@ -208,7 +232,7 @@ watch([finalDisabled, finalReadOnly], ([disabled, readOnly]) => {
   if (disabled || readOnly) open.value = false;
 });
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);

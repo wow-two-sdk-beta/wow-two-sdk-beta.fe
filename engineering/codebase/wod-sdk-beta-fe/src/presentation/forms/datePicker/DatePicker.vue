@@ -61,6 +61,7 @@ export interface DatePickerProps {
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useLocale, useLocaleDefaults } from '../../../foundation/i18n';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { useReadOnlyHint } from '../UseReadOnlyHint';
@@ -114,6 +115,8 @@ const attrs = useAttrs();
 /* Inherits id/disabled/invalid/labelledby/describedby from a surrounding <Field>;
    standalone props win when provided, context fills the gaps (SelectPicker parity). */
 const field = useFormControl();
+/* The trigger or input carries the field's id; the panel it opens must not repeat it. */
+claimFieldWiring();
 
 const finalDisabled = computed(() => disabledFlag.value ?? props.disabled ?? field?.isDisabled);
 const finalReadOnly = computed(() => props.isReadOnly ?? props.readonly ?? field?.isReadOnly ?? false);

@@ -69,6 +69,7 @@ export interface DateTimeInputProps extends /* @vue-ignore */ NativeInputAttribu
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useLocale } from '../../../foundation/i18n';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, ref, useAttrs, useTemplateRef, watch } from 'vue';
@@ -82,6 +83,7 @@ import { inputBaseVariants, InputState as InputStateValue } from '../InputStyles
 import {
   formatISODateTime,
   isDateTimeInBounds,
+  isSameTemporal,
   clampDateTime,
   clampDate,
   normalizeMinuteStep,
@@ -125,12 +127,16 @@ const usesNativeControl = computed(() => props.isNative ?? props.native ?? false
 const emit = defineEmits<{
   /** Fires when the reader types or picks a date and time — the `v-model` half. */
   'update:modelValue': [value: Temporal.PlainDateTime | null];
+  /** Fires on commit when the typed text is not a date and time in range; the text stays in the field. */
+  invalid: [draft: string];
 }>();
 
 const attrs = useAttrs();
 
 /* `ctx` is a live-getter object — read fields off it, never destructure. */
 const ctx = useFormControl();
+/* The trigger or input carries the field's id; the panel it opens must not repeat it. */
+claimFieldWiring();
 
 const controlled = useControlled<Temporal.PlainDateTime | null>({
   controlled: () => props.modelValue,
@@ -153,9 +159,13 @@ const displayText = computed(() => isoValue.value.replace('T', ' '));
 /** The in-flight text — free-form while typing, reconciled with `committed` on commit. */
 const draft = ref<string>(displayText.value);
 
+/** Whether the last commit found the draft not to be a date and time; the draft stays so the reader can correct it. */
+const isDraftInvalid = ref(false);
+
 /* Syncs the draft when the committed value changes from the outside (or from the popover). */
 watch(displayText, (next) => {
   draft.value = next;
+  isDraftInvalid.value = false;
 });
 
 /** Accepts `YYYY-MM-DD HH:MM`, its `T` spelling, and a bare `YYYY-MM-DD` (→ midnight). */
@@ -167,25 +177,35 @@ function parseDateTimeText(text: string): Temporal.PlainDateTime | null {
   return dateOnly ? dateOnly.toPlainDateTime() : null;
 }
 
-/** Commits the draft; an unparseable draft reverts to the committed value (ColorInput parity). */
+/** Commits the draft; an unparseable draft stays on screen, marked invalid, until the reader fixes it. */
 function commit(): void {
   if (finalDisabled.value || finalReadOnly.value) return;
-  if (!draft.value.trim()) {
+  const text = draft.value.trim();
+  /* The draft still shows what the model holds, so tabbing through the field changes nothing. */
+  if (text === displayText.value) {
+    isDraftInvalid.value = false;
+    return;
+  }
+  if (!text) {
+    isDraftInvalid.value = false;
     controlled.setValue(null);
     draft.value = '';
     return;
   }
-  const next = parseDateTimeText(draft.value);
+  const next = parseDateTimeText(text);
   if (next && isDateTimeInBounds(next, props.min, props.max)) {
-    controlled.setValue(next);
+    isDraftInvalid.value = false;
+    if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
     draft.value = formatISODateTime(next).replace('T', ' ');
   } else {
-    draft.value = displayText.value;
+    isDraftInvalid.value = true;
+    emit('invalid', draft.value);
   }
 }
 
 function onDraftInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
+  isDraftInvalid.value = false;
   draft.value = (event.target as HTMLInputElement).value;
 }
 
@@ -207,11 +227,11 @@ function onKeydown(event: KeyboardEvent): void {
 function onNativeInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
   const input = event.target as HTMLInputElement;
-  if (!input.validity.valid) {
-    input.value = isoValue.value;
-    return;
-  }
-  controlled.setValue(parseISODateTime((event.target as HTMLInputElement).value));
+  /* `badInput` is a half-typed native value: leave it to the reader. `valueMissing` clears the model; custom, range
+     and step flags are validation's business, not a reason to rewrite what was typed. */
+  if (input.validity.badInput) return;
+  const next = parseISODateTime(input.value);
+  if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
 }
 
 /* A date pick keeps the time that was already set; a time pick keeps the date. Neither
@@ -248,7 +268,12 @@ const maxDate = computed(() => props.max?.toPlainDate() ?? null);
 const minValue = computed(() => formatISODateTime(props.min));
 const maxValue = computed(() => formatISODateTime(props.max));
 
-const finalState = computed(() => props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default));
+/* A draft that is not a value is invalid, whatever the field says. */
+const finalState = computed(() =>
+  isDraftInvalid.value
+    ? InputStateValue.Invalid
+    : (props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default)),
+);
 
 const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled);
@@ -257,7 +282,7 @@ watch([finalDisabled, finalReadOnly], ([disabled, readOnly]) => {
   if (disabled || readOnly) open.value = false;
 });
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);

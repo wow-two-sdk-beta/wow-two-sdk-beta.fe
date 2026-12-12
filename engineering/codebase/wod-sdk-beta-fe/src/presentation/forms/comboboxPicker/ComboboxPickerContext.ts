@@ -49,6 +49,11 @@ export interface ComboboxPickerContextValue {
   /** Reports a read-only combobox that is not also disabled: its input stays focusable and shows the value. */
   readonly isReadOnly: boolean;
   readonly isInvalid?: boolean;
+  /** The surrounding field's control id, for the input; `undefined` outside a `Field`. */
+  readonly id?: string;
+  /** The surrounding field's `aria-describedby` target (helper and error chrome that is mounted). */
+  readonly describedBy?: string;
+  readonly isRequired?: boolean;
   selectItem: (entry: ComboboxPickerItemEntry, options?: { close?: boolean }) => void;
 }
 

@@ -1,11 +1,42 @@
 # @wod-sdk-beta/fe migration
 
-*Last updated: 2026-12-12*
+_Last updated: 2026-12-12_
 
 Consumer-facing changes per published version, newest first. The package was `ui-vue` through `0.0.17` and `fe` in
 the previous npm scope through `0.0.87`; `@wod-beta/fe` on npmjs held `0.0.88`; `@wod-sdk-beta/fe` on GitHub Packages
 continues the same `0.0.y` sequence from `0.0.89`. React is parked and has a different public API; importing the Vue
 package is not a symbol-for-symbol package swap.
+
+## Next release — audit fixes: form wiring, date and time inputs, live regions
+
+Measured against `0.0.91`. No import moves. Contracts: [Field.spec.md](src/presentation/forms/field/Field.spec.md),
+[UseFieldWiring.spec.md](src/presentation/forms/UseFieldWiring.spec.md),
+[DateInput.spec.md](src/presentation/forms/dateInput/DateInput.spec.md),
+[TimeInput.spec.md](src/presentation/forms/timeInput/TimeInput.spec.md),
+[DateTimeInput.spec.md](src/presentation/forms/dateTimeInput/DateTimeInput.spec.md).
+
+Breaks:
+
+| Was (`0.0.91`)                                                                                                                                                                                                                                                                | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FieldErrorCallout` (so every `Field` error) rendered `role="alert"`                                                                                                                                                                                                          | No live role: the control's `aria-describedby` reads the text. A page that relied on the assertive announcement announces once per submit itself, or moves focus to the first invalid control; pass `role` to `FieldErrorCallout` to keep one                                                                                                                                                                                                                                          |
+| `AlertSimple`, `Alert`, `BannerSimple` and `Banner` were `role="status"` at every severity                                                                                                                                                                                    | `severity="danger"` is `role="alert"`; the other severities stay `status`. A caller `role` still wins. A test that looks up `[role=status]` for a danger alert looks up `[role=alert]`                                                                                                                                                                                                                                                                                                 |
+| `DateInput`, `TimeInput` and `DateTimeInput` threw away a typed text that did not parse (or fell outside `min` / `max`) on blur and showed the model again                                                                                                                    | The text stays, the field is `aria-invalid="true"` and the control emits `invalid(draft)`; editing clears the mark. A form that relied on the revert clears the draft itself on `invalid`                                                                                                                                                                                                                                                                                              |
+| The same three inputs emitted `update:modelValue` with a new object on every blur, so a form turned dirty when the reader tabbed through                                                                                                                                      | A blur, or Enter, emits only when the typed text names a different value. A handler that counted on one emit per blur gets none                                                                                                                                                                                                                                                                                                                                                        |
+| `TimeInput` and `DateTimeInput` showed and wrote back minutes only, so a value of `10:00:30` became `10:00:00`                                                                                                                                                                | A value with seconds (or a fraction) shows and parses as `HH:MM:SS[.fff]`; a whole-minute value is unchanged. `formatISOTime`, `formatISODateTime`, `parseISOTime` and `parseISODateTime` in `DateExtensions` follow (internal, not in the barrel)                                                                                                                                                                                                                                     |
+| The native mode (`isNative`) rewrote the field to the old value on any validity flag: a cleared required field, a `setCustomValidity` error, a range or step miss                                                                                                             | Only a half-typed value (`badInput`) is left alone; a cleared field emits `null`; custom, range and step flags never rewrite the value. The field's own `setCustomValidity` or required rule now reports through the form                                                                                                                                                                                                                                                              |
+| A standalone `state="invalid"` on `TextInput`, `EmailInput`, `UrlInput`, `TelInput`, `SearchInput`, `PasswordInput`, `TextAreaInput`, `NumberInput`, `MaskedInput`, `ColorInput`, `DateInput`, `TimeInput` or `DateTimeInput` drew the red border but left `aria-invalid` off | `aria-invalid="true"` follows the drawn state. An explicit `state="default"` inside a `Field` that has an error now also reads valid                                                                                                                                                                                                                                                                                                                                                   |
+| `ComboboxPicker`, `ListboxPicker`, `ToggleInput`, `CalendarPicker`, `RangeCalendarPicker`, `EditableInput`, `TransferPicker` and `ImageEditor` ignored the `Field` id, description and invalid state; `SwitchInput` and `RadioInput` only lacked `aria-describedby` (they already took the id and the invalid state); `TimezonePicker` and `CountryPicker` held `isInvalid` at `false`, which shadowed the `Field` error | Inside a `Field` the label points at the control and the helper and error text are announced; the combobox input, the listbox and the switch also carry `aria-invalid` and required. The group-shaped composites (CalendarPicker, RangeCalendarPicker, EditableInput, TransferPicker, ImageEditor) and the grouped `RangeSliderInput`, `ColorSwatchPicker` and `IconPicker` mark the field's error with `data-invalid` (`aria-invalid` is not allowed on a `group`), and so does the toggle button of `ToggleInput`. CalendarPicker, RangeCalendarPicker and EditableInput now render `role="group"` inside a `Field` and TransferPicker and ImageEditor gain an `id`; a test that selects them by element, or a style that targets the bare root `div`, selects the `[role=group]` instead. `TimezonePicker` and `CountryPicker` default `isInvalid` to `undefined` and follow the `Field` error |
+| `NumberInput` steppers were tab stops, 28x24px                                                                                                                                                                                                                                | `tabindex="-1"` (the arrow keys step the input) and 44x44px on a coarse pointer through a pseudo-element hit area, with a wider gap between the two and the input's right padding widened to fit. Tests that tab to a stepper click it                                                                                                                                                                                                                                                                                                                   |
+| `Alert`'s close button was 24x24px on every pointer                                                                                                                                                                                                                           | The button keeps 24x24px and has a 44x44px hit area on a coarse pointer                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `MaskedInput` and `PinInput` left a rejected character on screen while the model stayed without it                                                                                                                                                                            | The field is rewritten to the model (masked text, caret after the typed characters; an emptied pin cell)                                                                                                                                                                                                                                                                                                                                                                               |
+| `MentionInput` took Enter, Tab and the arrows for its suggestion list while an IME was composing, and emitted half-composed text                                                                                                                                              | Those keys belong to the IME; the value is emitted on `compositionend`                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+New:
+
+| Area    | Additions                                                                                                                                                                                                                           |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `forms` | `invalid(draft)` event on `DateInput`, `TimeInput` and `DateTimeInput`; `isSameTemporal` and seconds-aware formatting in `forms/DateExtensions` (internal); `forms/UseFieldWiring` (`useFieldWiring`, `claimFieldWiring`, internal) |
 
 ## Next release — audit fixes: failure types, request bodies, device first render, poller signal
 
@@ -18,30 +49,30 @@ Measured against `0.0.90`. No import moves. Contracts:
 
 Breaks:
 
-| Was (`0.0.90`) | Now |
-|---|---|
-| `ApiFailure.type` was `unexpected` for HTTP 429 and every 5xx, and for a 400 or 422 that carried field errors | `unavailable` for 429 and 5xx; `validation` for a 400 or 422 whose problem body has a non-empty `errors` list or map. Switch on the new types; a check `failure.type === 'unexpected'` no longer matches these |
-| A hand-written "is this retryable" predicate over `failure.code` and `failure.status` | `ApiFailureExtensions.isTransient(failure, statuses = DefaultTransientStatuses)`: transport and timeout always, an HTTP status when it is in `statuses` |
-| `client.post(path, { body: someString, json: null })` sent the string as a JSON string literal (`"…"`) | `json: null` now sends the string unchanged. Wrap it in `JSON.stringify` when a JSON string is wanted; without `json: null` a string body is still encoded as before |
-| `FormData`, `Blob`, `ArrayBuffer`, typed arrays, `URLSearchParams` and `ReadableStream` bodies went through the JSON encoder | They pass through as they are, with no JSON `Content-Type`; drop any workaround that set the header or encoded them by hand |
-| A `Date` or an object in `query` was written by its default string form | A `Date` is its ISO instant (`toISOString()`); any other object throws a `TypeError` naming the key, so serialise it before the call |
-| `PollFn = () => unknown`: `stop()` and `pause()` could not cancel a poll in flight | `PollFn = (signal: AbortSignal) => unknown`; `stop()` and a manual `pause()` abort the signal and a late answer is dropped. A zero-argument function still compiles and runs; pass `signal` on to `fetch` to cancel the request |
-| `usePolling` rebuilt the poller when `intervalMs` changed, so a manual `pause()` or `stop()` was lost | It calls `poller.setInterval(ms)` and keeps the state |
-| `useMediaQuery(query)` and every hook built on it (`useBreakpointUp` / `useBreakpointBelow`, `useReducedMotion`, `usePointerType`, `useHoverCapability`, `useDisplayMode`) read the browser's answer when the hook ran, so the first client render already had it | `false` in the first client render (and on the server); the browser's answer is read on mount. Pass `{ initialValue }` where the first render needs a real answer. A test that asserts the value right after `mount` awaits one microtask |
-| `usePersistentState` followed another tab only when its broker was `localStorageStorageBroker` itself (an identity comparison), so a custom or wrapped broker over `localStorage` got no tab sync | Tab sync goes through the optional `StorageBroker.subscribe(key, onChange)`: a custom broker over `localStorage` implements it (`onChange` takes no arguments; the hook re-reads through the broker), and removal or `clear()` in another tab returns the hook to `initial` |
-| `useControlled`: a controlled value that later became `undefined` kept showing the value it started with; an owner that appeared after setup was ignored | Ownership follows the value: a defined value owns the state, `undefined` returns it to `default`, and a later owner takes over. A parent bound with `v-model` to a ref that starts `undefined` now sees the control update |
-| `DefaultRedactKeys` and `DefaultRedactUrlParams` held fewer names, each matched whole | One shared fragment list (`SensitiveNameFragments`: token, secret, password, authorization, apikey, cookie, credential, session, otp, signature, ticket): a name containing a fragment is masked after lowercasing and dropping `-` and `_`, so `X-Session-Id`, `accessToken` and `api_key` are masked. A custom `redactKeys` entry that is not a fragment still matches the whole name. A log or report field you read back by one of these names is now masked |
+| Was (`0.0.90`)                                                                                                                                                                                                                                                    | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ApiFailure.type` was `unexpected` for HTTP 429 and every 5xx, and for a 400 or 422 that carried field errors                                                                                                                                                     | `unavailable` for 429 and 5xx; `validation` for a 400 or 422 whose problem body has a non-empty `errors` list or map. Switch on the new types; a check `failure.type === 'unexpected'` no longer matches these                                                                                                                                                                                                                                                   |
+| A hand-written "is this retryable" predicate over `failure.code` and `failure.status`                                                                                                                                                                             | `ApiFailureExtensions.isTransient(failure, statuses = DefaultTransientStatuses)`: transport and timeout always, an HTTP status when it is in `statuses`                                                                                                                                                                                                                                                                                                          |
+| `client.post(path, { body: someString, json: null })` sent the string as a JSON string literal (`"…"`)                                                                                                                                                            | `json: null` now sends the string unchanged. Wrap it in `JSON.stringify` when a JSON string is wanted; without `json: null` a string body is still encoded as before                                                                                                                                                                                                                                                                                             |
+| `FormData`, `Blob`, `ArrayBuffer`, typed arrays, `URLSearchParams` and `ReadableStream` bodies went through the JSON encoder                                                                                                                                      | They pass through as they are, with no JSON `Content-Type`; drop any workaround that set the header or encoded them by hand                                                                                                                                                                                                                                                                                                                                      |
+| A `Date` or an object in `query` was written by its default string form                                                                                                                                                                                           | A `Date` is its ISO instant (`toISOString()`); any other object throws a `TypeError` naming the key, so serialise it before the call                                                                                                                                                                                                                                                                                                                             |
+| `PollFn = () => unknown`: `stop()` and `pause()` could not cancel a poll in flight                                                                                                                                                                                | `PollFn = (signal: AbortSignal) => unknown`; `stop()` and a manual `pause()` abort the signal and a late answer is dropped. A zero-argument function still compiles and runs; pass `signal` on to `fetch` to cancel the request                                                                                                                                                                                                                                  |
+| `usePolling` rebuilt the poller when `intervalMs` changed, so a manual `pause()` or `stop()` was lost                                                                                                                                                             | It calls `poller.setInterval(ms)` and keeps the state                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `useMediaQuery(query)` and every hook built on it (`useBreakpointUp` / `useBreakpointBelow`, `useReducedMotion`, `usePointerType`, `useHoverCapability`, `useDisplayMode`) read the browser's answer when the hook ran, so the first client render already had it | `false` in the first client render (and on the server); the browser's answer is read on mount. Pass `{ initialValue }` where the first render needs a real answer. A test that asserts the value right after `mount` awaits one microtask                                                                                                                                                                                                                        |
+| `usePersistentState` followed another tab only when its broker was `localStorageStorageBroker` itself (an identity comparison), so a custom or wrapped broker over `localStorage` got no tab sync                                                                 | Tab sync goes through the optional `StorageBroker.subscribe(key, onChange)`: a custom broker over `localStorage` implements it (`onChange` takes no arguments; the hook re-reads through the broker), and removal or `clear()` in another tab returns the hook to `initial`                                                                                                                                                                                      |
+| `useControlled`: a controlled value that later became `undefined` kept showing the value it started with; an owner that appeared after setup was ignored                                                                                                          | Ownership follows the value: a defined value owns the state, `undefined` returns it to `default`, and a later owner takes over. A parent bound with `v-model` to a ref that starts `undefined` now sees the control update                                                                                                                                                                                                                                       |
+| `DefaultRedactKeys` and `DefaultRedactUrlParams` held fewer names, each matched whole                                                                                                                                                                             | One shared fragment list (`SensitiveNameFragments`: token, secret, password, authorization, apikey, cookie, credential, session, otp, signature, ticket): a name containing a fragment is masked after lowercasing and dropping `-` and `_`, so `X-Session-Id`, `accessToken` and `api_key` are masked. A custom `redactKeys` entry that is not a fragment still matches the whole name. A log or report field you read back by one of these names is now masked |
 
 New:
 
-| Area | Additions |
-|---|---|
-| `foundation/http` | `response: 'optionalJson'` (an empty body is `null`, `decode` skipped); a per-request `envelope`; `optionalEnvelope` (unwraps `data` when present, else the value as it is); `ApiFailureExtensions.isTransient`; `ApiFailureFactory` maps 429, 5xx and field errors as above |
-| `foundation/net` | Poller options `until(result)`, `deadlineMs` with `onDeadline`, `backoff` (a `RetryPolicy`; the gap never drops below `intervalMs`), and `Poller.setInterval(ms)` |
-| `foundation/async` | `useAbortableResource(source, load(source, signal))` returns `{ value, failure, pending, reload }`: loads at once and on a source change, latest wins, aborts on scope disposal |
-| `foundation/storage`, `foundation/channels` | `StorageBroker.subscribe`; the `decode` option on `usePersistentState` and `useBroadcastState`; `decodeStored` (the shared core, also behind `createPersistentRef`) |
-| `foundation/device` | `{ initialValue }` on `useMediaQuery`, `useBreakpointUp`, `useBreakpointBelow` and `useReducedMotion` |
-| `foundation/virtualization` | `useLoadMore`: a cancelled first read is retried, and a throwing `source` becomes that read's failure (the thrown value goes to `onFailure`) instead of an unhandled rejection |
+| Area                                        | Additions                                                                                                                                                                                                                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `foundation/http`                           | `response: 'optionalJson'` (an empty body is `null`, `decode` skipped); a per-request `envelope`; `optionalEnvelope` (unwraps `data` when present, else the value as it is); `ApiFailureExtensions.isTransient`; `ApiFailureFactory` maps 429, 5xx and field errors as above |
+| `foundation/net`                            | Poller options `until(result)`, `deadlineMs` with `onDeadline`, `backoff` (a `RetryPolicy`; the gap never drops below `intervalMs`), and `Poller.setInterval(ms)`                                                                                                            |
+| `foundation/async`                          | `useAbortableResource(source, load(source, signal))` returns `{ value, failure, pending, reload }`: loads at once and on a source change, latest wins, aborts on scope disposal                                                                                              |
+| `foundation/storage`, `foundation/channels` | `StorageBroker.subscribe`; the `decode` option on `usePersistentState` and `useBroadcastState`; `decodeStored` (the shared core, also behind `createPersistentRef`)                                                                                                          |
+| `foundation/device`                         | `{ initialValue }` on `useMediaQuery`, `useBreakpointUp`, `useBreakpointBelow` and `useReducedMotion`                                                                                                                                                                        |
+| `foundation/virtualization`                 | `useLoadMore`: a cancelled first read is retried, and a throwing `source` becomes that read's failure (the thrown value goes to `onFailure`) instead of an unhandled rejection                                                                                               |
 
 ## 0.0.89 — GitHub Packages
 
@@ -56,21 +87,21 @@ scope). Replace `@wod-beta/fe` with `@wod-sdk-beta/fe` in `package.json`, every 
 Install `@wod-sdk-beta/fe`, remove `@wow-two-beta/fe` and replace the specifier prefix in every import, stylesheet and
 Tailwind `@source` path; every subpath stays the same. Values saved under the old storage keys are not read.
 
-| Was (`0.0.87`) | Now |
-|---|---|
-| Package `@wow-two-beta/fe` | `@wod-sdk-beta/fe` |
-| `wowTwoEnvelope` (`foundation/http`) | `wodEnvelope` |
+| Was (`0.0.87`)                                                                | Now                                                                         |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Package `@wow-two-beta/fe`                                                    | `@wod-sdk-beta/fe`                                                          |
+| `wowTwoEnvelope` (`foundation/http`)                                          | `wodEnvelope`                                                               |
 | `AppFrame` `collapseStorageKey` default `wow-two.app-frame.sidebar-collapsed` | `wod.app-frame.sidebar-collapsed`; pass the old key to keep the saved state |
-| `EmojiRecentsKey` value `wow-two-beta.emoji.recents` | `wod-beta.emoji.recents` |
-| BFF session sync channel default `wow-two.auth.bff` | `wod.auth.bff` |
-| Sync channel `storage` fallback key prefix default `wow-two.sync` | `wod.sync` |
-| IndexedDB probe database `__wow-two-idb-probe__` | `__wod-idb-probe__` |
-| `WorkerMessageChannel` value `@wow-two-beta/worker-rpc` | `@wod-beta/worker-rpc` |
-| `WorkerTransferMarker` description `@wow-two-beta/worker-transfer` | `@wod-beta/worker-transfer` |
-| Standard Schema vendor `wow-two-beta` (`ValidationVendor`, forms engine) | `wod-beta` |
-| Every `wow-two.*` injection-key description | `wod.*` |
-| Default theme id `wow`, name `WoW` and class `theme-wow` | `wod`, `WoD` and `theme-wod`; a saved `wow` theme id no longer resolves |
-| Color-mode storage key `wow-color-mode` (`ColorModeStorageKey`) | `wod-color-mode`; your own inline pre-paint script must use the new key |
+| `EmojiRecentsKey` value `wow-two-beta.emoji.recents`                          | `wod-beta.emoji.recents`                                                    |
+| BFF session sync channel default `wow-two.auth.bff`                           | `wod.auth.bff`                                                              |
+| Sync channel `storage` fallback key prefix default `wow-two.sync`             | `wod.sync`                                                                  |
+| IndexedDB probe database `__wow-two-idb-probe__`                              | `__wod-idb-probe__`                                                         |
+| `WorkerMessageChannel` value `@wow-two-beta/worker-rpc`                       | `@wod-beta/worker-rpc`                                                      |
+| `WorkerTransferMarker` description `@wow-two-beta/worker-transfer`            | `@wod-beta/worker-transfer`                                                 |
+| Standard Schema vendor `wow-two-beta` (`ValidationVendor`, forms engine)      | `wod-beta`                                                                  |
+| Every `wow-two.*` injection-key description                                   | `wod.*`                                                                     |
+| Default theme id `wow`, name `WoW` and class `theme-wow`                      | `wod`, `WoD` and `theme-wod`; a saved `wow` theme id no longer resolves     |
+| Color-mode storage key `wow-color-mode` (`ColorModeStorageKey`)               | `wod-color-mode`; your own inline pre-paint script must use the new key     |
 
 ## Next release — balanced pill icons, palette steps and styles
 
@@ -78,30 +109,30 @@ New in `foundation/formatters`: `StringExtensions.toLowerCase` (trimmed, lowerca
 
 Breaks:
 
-| Was (`0.0.81`) | Now |
-|---|---|
-| An `InertPill` with a leading icon took a tighter start padding (`ps-1` · `ps-1.5` · `ps-2`); a caller's `px-*` widened only the text side | Padding is symmetric per size and the icon pulls back 1.5 px to its glyph's ink; a caller's `px-*` widens both sides, so drop any `ps-*` workaround |
-| `inertPillVariants({ hasLeading })` | The `hasLeading` axis is removed from `inertPillVariants` and `InertPillVariants`; drop the option |
-| `Badge` · `BadgeProps` (`presentation/display/badge`) | `InertPill` · `InertPillProps` (`presentation/display/inertPill`) |
-| `badgeVariants` · `BadgeVariants` · `BadgeVariant` · `BadgeBorderStyle` | `inertPillVariants` · `InertPillVariants` · `InertPillVariant` · `InertPillBorderStyle` |
-| `data-badge-leading` · `data-badge-label` | `data-pill-leading` · `data-pill-label` |
-| `ChipSelect` · `ChipSelectProps` · `ChipSelectOption` · `ChipSelectOptionHint` (`presentation/forms/chipSelect`) | `PillSelect` · `PillSelectProps` · `PillSelectOption` · `PillSelectOptionHint` (`presentation/forms/pillSelect`) |
-| `ChipSelectChip` · `ChipSelectHint` (internal parts) | `PillSelectPill` · `PillSelectHint` |
-| `data-chip-select*` attributes (`data-chip-select-chip`, `-chips`, `-more`, `-hint*`, …) | `data-pill-select*` (`data-pill-select-pill`, `-pills`, `-more`, `-hint*`, …) |
-| Locale keys `ChipSelect.anyLabel` · `ChipSelect.selectedLabel` · `ChipSelect.moreLabel` · `ChipSelect.hintCountLabel` | `PillSelect.anyLabel` · `PillSelect.selectedLabel` · `PillSelect.moreLabel` · `PillSelect.hintCountLabel`; a `LocaleProvider` override under the old keys stops applying |
-| The `hint` slot's `surface` value `'chip'` | `'pill'` |
-| Arbitrary `bg-black/N` · `bg-white/N` tints over media, and the unreleased fixed steps (`--color-shade` and `--color-tint` at 20 · 40 · 60 · 80) | The palette steps in `@theme inline`: `--color-frost-{0,5,10,…,95,100}` (white) and `--color-shade-{0,5,10,…,95,100}` (black), 21 steps each, every 5 from 0 to 100, as `bg-frost-20`, `border-frost-40`, `from-shade-80`, `text-frost-80`. Each step is `color-mix(in srgb, <base> N%, transparent)`: `0` is fully transparent, `100` the opaque base. The base is a knob, `--frost-color` (default `#fff`) and `--shade-color` (default `#000`), any CSS colour; set on `:root` or on any subtree it re-tints every step below it (`:root { --frost-color: rgb(255 240 220); }`) |
-| `bg-tint-N` · `border-tint-N` · `text-tint-N` and every other `*-tint-N` utility (`from` · `via` · `to` · `ring` · `outline` · `divide` · `fill` · `stroke` · `shadow`), the `--color-tint` variables | `*-frost-N`, `--color-frost-N`: the palette word `tint` is gone, white is `frost`. `shade-N` keeps its name and, at the default base, its values |
-| A hand-built wash and edge over media, such as `bg-black/40 bg-white/20 border border-white/40 text-white` | The `@utility` styles `surface-frost` (a light fill and a 1px edge, white text) and `surface-tint` (a light wash and edge over a dark shade, white text) in `index.css`; neither blurs, each stands on its own, any element takes it, and `border-dashed` still applies. Apps tune them as any CSS colour on `:root` or a subtree, not by class overrides: `--frost-fill` (default `frost-20`) · `--frost-edge` (`frost-40`) · `--frost-text` (`#fff`) · `--tint-shade` (`shade-40`) · `--tint-wash` (`frost-20`) · `--tint-edge` (`frost-40`) · `--tint-text` (`#fff`). The defaults are palette steps, so `--frost-color` and `--shade-color` re-tint them too |
-| `InertPill` `glass`: `bg-black/60 text-white backdrop-blur-md`, a border only with `isOutlined` (`border-white/20`) | `variant="tint"` (`InertPillVariant.Tint`; the key `glass` is gone): `surface-tint`, a white 20% wash and a white 40% 1px border over a black 40% shade, white text, no blur, the border always drawn; a tint pill over an image now matches a frost pill on a dark panel. Drop `isOutlined` and any tint, border or blur class on it, and tune it with the `--tint-*` knobs (`:root { --tint-shade: rgb(0 0 0 / 60%); }`) |
-| `InertPill` `glassSuccess`: a border only with `isOutlined` | `border-success/50` always drawn; drop `isOutlined` |
-| An over-media pill built from `glass` plus a caller's white fill and border classes | `variant="frost"` (`InertPillVariant.Frost`): `surface-frost`, a white 20% fill and a white 40% 1px border, white text, no blur, for a pill on an already blurred dark panel; tune it with `--frost-fill` · `--frost-edge` · `--frost-text` instead of fill or border classes |
-| `--glass-{blur,saturate}`, the theme's blur custom properties (`Theme.glass.blur` / `.saturate` keep their field names) | `--blur` and `--blur-saturate`: set them in an app's `:root` or on a subtree under the new names; the other `--glass-*` knobs keep theirs |
-| `surface-glass` · `surface-glass-side` · `surface-glass-menu` as a blurred pane | The three no longer blur and no longer wait on `@supports`: always a translucent themed fill, the opaque card (popover for menus) only under `prefers-reduced-transparency`; they set no border colour, as before, so the edge stays `border` / `border-r` with `border-glass-edge`, and a state's own border (a severity toast's accent) still wins. Add `surface-blur` beside them (`surface-glass surface-blur`) for the old look. `surface-blur` blurs by `--blur` (12px) and `--blur-saturate` (100%); `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}` blur by Tailwind's `--blur-*` scale; all drop under `prefers-reduced-transparency` |
-| A hand-built backdrop blur on a glass surface, read from the theme's blur properties | `surface-blur`; the `glass`, `glass-outline`, `glass-side` and `glass-menu` surface variants, glass `Navbar` · `AppShellHeader` · `AppShellSidebar` · `AppFrame` · `BottomNavMenu`, and the glass `Toast` and `ToastHost` overflow button add it themselves, with the same computed blur as before |
-| A style or blur written as a class string (`'surface-frost'`, `'surface-blur-md'`) | New enums in `foundation/styles`: `SurfaceStyle` (`Frost` · `Tint` · `Glass` · `GlassSide` · `GlassMenu`) and `SurfaceBlur` (`Default` · `Xs` · `Sm` · `Md` · `Lg` · `Xl` · `Xxl` · `Xxxl`); read a style by member |
-| `SurfaceStyle` · `type SurfaceStyle` (`Soft` · `Crisp`) from `foundation/themes`, the finish of a `ThemeSeed` | `SurfaceFinish` (same members and values, `'soft'` · `'crisp'`): `SurfaceStyle` now names the surface styles in `foundation/styles`. `ThemeSeed.surface` keeps its name and values, and so does every serialized theme, `themes.json` included |
-| `SurfaceVariant` · `surfaceVariants({ variant })` without a style recipe | `SurfaceVariant.Tint` (`'tint'`) and `SurfaceVariant.Frost` (`'frost'`) map to `surface-tint` and `surface-frost`; a switch over every `SurfaceVariant` needs the two cases, and no `tone` repaints them |
+| Was (`0.0.81`)                                                                                                                                                                                        | Now                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An `InertPill` with a leading icon took a tighter start padding (`ps-1` · `ps-1.5` · `ps-2`); a caller's `px-*` widened only the text side                                                            | Padding is symmetric per size and the icon pulls back 1.5 px to its glyph's ink; a caller's `px-*` widens both sides, so drop any `ps-*` workaround                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `inertPillVariants({ hasLeading })`                                                                                                                                                                   | The `hasLeading` axis is removed from `inertPillVariants` and `InertPillVariants`; drop the option                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `Badge` · `BadgeProps` (`presentation/display/badge`)                                                                                                                                                 | `InertPill` · `InertPillProps` (`presentation/display/inertPill`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `badgeVariants` · `BadgeVariants` · `BadgeVariant` · `BadgeBorderStyle`                                                                                                                               | `inertPillVariants` · `InertPillVariants` · `InertPillVariant` · `InertPillBorderStyle`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `data-badge-leading` · `data-badge-label`                                                                                                                                                             | `data-pill-leading` · `data-pill-label`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `ChipSelect` · `ChipSelectProps` · `ChipSelectOption` · `ChipSelectOptionHint` (`presentation/forms/chipSelect`)                                                                                      | `PillSelect` · `PillSelectProps` · `PillSelectOption` · `PillSelectOptionHint` (`presentation/forms/pillSelect`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ChipSelectChip` · `ChipSelectHint` (internal parts)                                                                                                                                                  | `PillSelectPill` · `PillSelectHint`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `data-chip-select*` attributes (`data-chip-select-chip`, `-chips`, `-more`, `-hint*`, …)                                                                                                              | `data-pill-select*` (`data-pill-select-pill`, `-pills`, `-more`, `-hint*`, …)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Locale keys `ChipSelect.anyLabel` · `ChipSelect.selectedLabel` · `ChipSelect.moreLabel` · `ChipSelect.hintCountLabel`                                                                                 | `PillSelect.anyLabel` · `PillSelect.selectedLabel` · `PillSelect.moreLabel` · `PillSelect.hintCountLabel`; a `LocaleProvider` override under the old keys stops applying                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| The `hint` slot's `surface` value `'chip'`                                                                                                                                                            | `'pill'`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Arbitrary `bg-black/N` · `bg-white/N` tints over media, and the unreleased fixed steps (`--color-shade` and `--color-tint` at 20 · 40 · 60 · 80)                                                      | The palette steps in `@theme inline`: `--color-frost-{0,5,10,…,95,100}` (white) and `--color-shade-{0,5,10,…,95,100}` (black), 21 steps each, every 5 from 0 to 100, as `bg-frost-20`, `border-frost-40`, `from-shade-80`, `text-frost-80`. Each step is `color-mix(in srgb, <base> N%, transparent)`: `0` is fully transparent, `100` the opaque base. The base is a knob, `--frost-color` (default `#fff`) and `--shade-color` (default `#000`), any CSS colour; set on `:root` or on any subtree it re-tints every step below it (`:root { --frost-color: rgb(255 240 220); }`)                                                                               |
+| `bg-tint-N` · `border-tint-N` · `text-tint-N` and every other `*-tint-N` utility (`from` · `via` · `to` · `ring` · `outline` · `divide` · `fill` · `stroke` · `shadow`), the `--color-tint` variables | `*-frost-N`, `--color-frost-N`: the palette word `tint` is gone, white is `frost`. `shade-N` keeps its name and, at the default base, its values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| A hand-built wash and edge over media, such as `bg-black/40 bg-white/20 border border-white/40 text-white`                                                                                            | The `@utility` styles `surface-frost` (a light fill and a 1px edge, white text) and `surface-tint` (a light wash and edge over a dark shade, white text) in `index.css`; neither blurs, each stands on its own, any element takes it, and `border-dashed` still applies. Apps tune them as any CSS colour on `:root` or a subtree, not by class overrides: `--frost-fill` (default `frost-20`) · `--frost-edge` (`frost-40`) · `--frost-text` (`#fff`) · `--tint-shade` (`shade-40`) · `--tint-wash` (`frost-20`) · `--tint-edge` (`frost-40`) · `--tint-text` (`#fff`). The defaults are palette steps, so `--frost-color` and `--shade-color` re-tint them too |
+| `InertPill` `glass`: `bg-black/60 text-white backdrop-blur-md`, a border only with `isOutlined` (`border-white/20`)                                                                                   | `variant="tint"` (`InertPillVariant.Tint`; the key `glass` is gone): `surface-tint`, a white 20% wash and a white 40% 1px border over a black 40% shade, white text, no blur, the border always drawn; a tint pill over an image now matches a frost pill on a dark panel. Drop `isOutlined` and any tint, border or blur class on it, and tune it with the `--tint-*` knobs (`:root { --tint-shade: rgb(0 0 0 / 60%); }`)                                                                                                                                                                                                                                       |
+| `InertPill` `glassSuccess`: a border only with `isOutlined`                                                                                                                                           | `border-success/50` always drawn; drop `isOutlined`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| An over-media pill built from `glass` plus a caller's white fill and border classes                                                                                                                   | `variant="frost"` (`InertPillVariant.Frost`): `surface-frost`, a white 20% fill and a white 40% 1px border, white text, no blur, for a pill on an already blurred dark panel; tune it with `--frost-fill` · `--frost-edge` · `--frost-text` instead of fill or border classes                                                                                                                                                                                                                                                                                                                                                                                    |
+| `--glass-{blur,saturate}`, the theme's blur custom properties (`Theme.glass.blur` / `.saturate` keep their field names)                                                                               | `--blur` and `--blur-saturate`: set them in an app's `:root` or on a subtree under the new names; the other `--glass-*` knobs keep theirs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `surface-glass` · `surface-glass-side` · `surface-glass-menu` as a blurred pane                                                                                                                       | The three no longer blur and no longer wait on `@supports`: always a translucent themed fill, the opaque card (popover for menus) only under `prefers-reduced-transparency`; they set no border colour, as before, so the edge stays `border` / `border-r` with `border-glass-edge`, and a state's own border (a severity toast's accent) still wins. Add `surface-blur` beside them (`surface-glass surface-blur`) for the old look. `surface-blur` blurs by `--blur` (12px) and `--blur-saturate` (100%); `surface-blur-{xs,sm,md,lg,xl,2xl,3xl}` blur by Tailwind's `--blur-*` scale; all drop under `prefers-reduced-transparency`                           |
+| A hand-built backdrop blur on a glass surface, read from the theme's blur properties                                                                                                                  | `surface-blur`; the `glass`, `glass-outline`, `glass-side` and `glass-menu` surface variants, glass `Navbar` · `AppShellHeader` · `AppShellSidebar` · `AppFrame` · `BottomNavMenu`, and the glass `Toast` and `ToastHost` overflow button add it themselves, with the same computed blur as before                                                                                                                                                                                                                                                                                                                                                               |
+| A style or blur written as a class string (`'surface-frost'`, `'surface-blur-md'`)                                                                                                                    | New enums in `foundation/styles`: `SurfaceStyle` (`Frost` · `Tint` · `Glass` · `GlassSide` · `GlassMenu`) and `SurfaceBlur` (`Default` · `Xs` · `Sm` · `Md` · `Lg` · `Xl` · `Xxl` · `Xxxl`); read a style by member                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `SurfaceStyle` · `type SurfaceStyle` (`Soft` · `Crisp`) from `foundation/themes`, the finish of a `ThemeSeed`                                                                                         | `SurfaceFinish` (same members and values, `'soft'` · `'crisp'`): `SurfaceStyle` now names the surface styles in `foundation/styles`. `ThemeSeed.surface` keeps its name and values, and so does every serialized theme, `themes.json` included                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `SurfaceVariant` · `surfaceVariants({ variant })` without a style recipe                                                                                                                              | `SurfaceVariant.Tint` (`'tint'`) and `SurfaceVariant.Frost` (`'frost'`) map to `surface-tint` and `surface-frost`; a switch over every `SurfaceVariant` needs the two cases, and no `tone` repaints them                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ## `0.0.72` — load more
 
@@ -113,11 +144,11 @@ inserts, failure episodes, snapshot / restore), `cursorPaging`, `offsetPaging`, 
 
 Breaks:
 
-| Was (`0.0.71`) | Now |
-|---|---|
-| `useAdaptiveWindow(list, { enabled, … })` | `isWindowed` replaces `enabled`; it only switches DOM windowing — requests follow `canLoad` alone, so turn `canLoad` off to hold them |
-| `useAdaptiveWindow(…)` returned the range (`ComputedRef<{ start, end, paddingStart, paddingEnd }>`) | returns `{ range, columns, viewport, scroller, scrollListTo, anchor }`; read `.range.value` |
-| grid rows were `cardWidth / cardAspectRatio` + gap | rendered grid rows are measured (tallest card + gap); the ratio is the estimate for rows not rendered yet |
+| Was (`0.0.71`)                                                                                      | Now                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `useAdaptiveWindow(list, { enabled, … })`                                                           | `isWindowed` replaces `enabled`; it only switches DOM windowing — requests follow `canLoad` alone, so turn `canLoad` off to hold them |
+| `useAdaptiveWindow(…)` returned the range (`ComputedRef<{ start, end, paddingStart, paddingEnd }>`) | returns `{ range, columns, viewport, scroller, scrollListTo, anchor }`; read `.range.value`                                           |
+| grid rows were `cardWidth / cardAspectRatio` + gap                                                  | rendered grid rows are measured (tallest card + gap); the ratio is the estimate for rows not rendered yet                             |
 
 Deprecated, not removed: `useAdaptiveList` — move to `useLoadMore` + `LoadMoreButton`; it is removed after its last
 consumers (fe-events `EventsFeed.vue`, the playground) migrate.
@@ -142,57 +173,57 @@ What a re-pin changes on screen:
 
 Breaks:
 
-| Was (`0.0.49`) | Now |
-|---|---|
-| `ToastHost` `showProgress` | Removed: `timer: ToastTimer.Bar`. |
-| Toast option `progress: boolean` (deprecated) | `progress` is a running operation's progress (`NoticeProgress`); a countdown bar is `timer: ToastTimer.Bar`. |
-| `position` accepted but ignored (always top-right) | Honoured: a `bottom-right` stack moves to the bottom; lift it above a bottom bar with `--toast-bottom-offset`. |
-| Region named "Notifications" | Named "Notifications (F8)"; select it by `[role="region"][data-toast-position]` (`getByLabel('Notifications')` still matches as a substring). |
-| `PublishedNotice` without a time | `publishedAtMs` is required: a hand-built notice adds it, a `toEqual` adds `publishedAtMs: expect.any(Number)`. |
-| `NotificationItem` | `NotificationCenterGroupItem`; the old name stays a deprecated alias for one release. |
-| `close` / `delete` / `select` / `dismiss` emits on `Toast`, `NotificationCenterGroup` and its item | Function props `onClose` / `onDelete` / `onSelect` / `onDismiss`: `@close="…"` still binds and still shows the button; a test reading `wrapper.emitted('close')` reads the prop's calls instead. |
-| A hand-written `FeedbackBus` (a test fake passed as `:bus`) | The interface adds `dismiss`, `clearRetained`, `markRead`, `markNotificationsRead`, `notificationState`, `subscribeNotificationState`, `setToastPause`, `suppresses` and `track`, and `FeedbackToastHost` calls `suppresses` on every notice: build the fake with `createFeedbackBus()`, or add the members. |
-| Each `ToastHost` card a `role="status"` live region | Cards carry no role and `aria-live="off"`; the host's two announcers speak. Tests select a card by `[data-toast-id]`. |
+| Was (`0.0.49`)                                                                                     | Now                                                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ToastHost` `showProgress`                                                                         | Removed: `timer: ToastTimer.Bar`.                                                                                                                                                                                                                                                                            |
+| Toast option `progress: boolean` (deprecated)                                                      | `progress` is a running operation's progress (`NoticeProgress`); a countdown bar is `timer: ToastTimer.Bar`.                                                                                                                                                                                                 |
+| `position` accepted but ignored (always top-right)                                                 | Honoured: a `bottom-right` stack moves to the bottom; lift it above a bottom bar with `--toast-bottom-offset`.                                                                                                                                                                                               |
+| Region named "Notifications"                                                                       | Named "Notifications (F8)"; select it by `[role="region"][data-toast-position]` (`getByLabel('Notifications')` still matches as a substring).                                                                                                                                                                |
+| `PublishedNotice` without a time                                                                   | `publishedAtMs` is required: a hand-built notice adds it, a `toEqual` adds `publishedAtMs: expect.any(Number)`.                                                                                                                                                                                              |
+| `NotificationItem`                                                                                 | `NotificationCenterGroupItem`; the old name stays a deprecated alias for one release.                                                                                                                                                                                                                        |
+| `close` / `delete` / `select` / `dismiss` emits on `Toast`, `NotificationCenterGroup` and its item | Function props `onClose` / `onDelete` / `onSelect` / `onDismiss`: `@close="…"` still binds and still shows the button; a test reading `wrapper.emitted('close')` reads the prop's calls instead.                                                                                                             |
+| A hand-written `FeedbackBus` (a test fake passed as `:bus`)                                        | The interface adds `dismiss`, `clearRetained`, `markRead`, `markNotificationsRead`, `notificationState`, `subscribeNotificationState`, `setToastPause`, `suppresses` and `track`, and `FeedbackToastHost` calls `suppresses` on every notice: build the fake with `createFeedbackBus()`, or add the members. |
+| Each `ToastHost` card a `role="status"` live region                                                | Cards carry no role and `aria-live="off"`; the host's two announcers speak. Tests select a card by `[data-toast-id]`.                                                                                                                                                                                        |
 
 New:
 
-| Area | Additions |
-|---|---|
-| `feedback` | `NoticePriority` with `NoticePriorityRank`; notice `priority`, `group`, `compact`, `details`, `historyAction`, `expiresAtMs`, `canPin`, `reminderKey`, `progress`, `publishedAtMs`. Bus `dismiss`, `clearRetained`, `markRead`, `markNotificationsRead`, `notificationState`, `subscribeNotificationState`, `setToastPause`, `suppresses`, `track`, and the optional `remindLater` (set when `reminders` is given). Options `maxRetained` (default 200), `pauseBypass`, `reminders`; `initialRetained` takes `RetainedSeed`. [Spec](src/feedback/FeedbackBus.spec.md) |
-| `ToastHost` | `motion` (`ToastMotion`), `groupMotion` (`ToastGroupMotion`), `moveDuration`, `priorityDurations`, `canPin` (default `true`), `surface` (`ToastSurface`), `hotkey` (default `'F8'`, `false` turns it off), `ToastTimer.CloseRing`; the overflow control, swipe to dismiss on touch, polite and urgent announcements; `--toast-width` (default 20 rem), `--toast-top-offset`, `--toast-bottom-offset`, `--toast-gutter`. [Spec](src/presentation/feedback/toastHost/ToastHost.spec.md) |
-| `Toast` | `surface`, `progress`, `isPinned`, `detailsOpen` (`v-model:details-open`), `isCompact`, and the `details` slot. [Spec](src/presentation/feedback/toast/Toast.spec.md) |
-| `NotificationCenterGroup` | Rows show their arrival time and unread mark; the header adds Mark all read, Clear all (`canClear`) and the pop-up pause (`canPause`). [Spec](src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md) |
-| `NotificationCenterButton` | The bell: unread badge, hidden while open; marks entries read when the panel closes; shows the pause cue. |
+| Area                       | Additions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `feedback`                 | `NoticePriority` with `NoticePriorityRank`; notice `priority`, `group`, `compact`, `details`, `historyAction`, `expiresAtMs`, `canPin`, `reminderKey`, `progress`, `publishedAtMs`. Bus `dismiss`, `clearRetained`, `markRead`, `markNotificationsRead`, `notificationState`, `subscribeNotificationState`, `setToastPause`, `suppresses`, `track`, and the optional `remindLater` (set when `reminders` is given). Options `maxRetained` (default 200), `pauseBypass`, `reminders`; `initialRetained` takes `RetainedSeed`. [Spec](src/feedback/FeedbackBus.spec.md) |
+| `ToastHost`                | `motion` (`ToastMotion`), `groupMotion` (`ToastGroupMotion`), `moveDuration`, `priorityDurations`, `canPin` (default `true`), `surface` (`ToastSurface`), `hotkey` (default `'F8'`, `false` turns it off), `ToastTimer.CloseRing`; the overflow control, swipe to dismiss on touch, polite and urgent announcements; `--toast-width` (default 20 rem), `--toast-top-offset`, `--toast-bottom-offset`, `--toast-gutter`. [Spec](src/presentation/feedback/toastHost/ToastHost.spec.md)                                                                                 |
+| `Toast`                    | `surface`, `progress`, `isPinned`, `detailsOpen` (`v-model:details-open`), `isCompact`, and the `details` slot. [Spec](src/presentation/feedback/toast/Toast.spec.md)                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `NotificationCenterGroup`  | Rows show their arrival time and unread mark; the header adds Mark all read, Clear all (`canClear`) and the pop-up pause (`canPause`). [Spec](src/presentation/display/notificationCenterGroup/NotificationCenterGroup.spec.md)                                                                                                                                                                                                                                                                                                                                       |
+| `NotificationCenterButton` | The bell: unread badge, hidden while open; marks entries read when the panel closes; shows the pause cue.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
-| App copy | SDK |
-|---|---|
-| A sticky loading toast republished by hand | `bus.track(work, { running, success, failure })` |
-| A shell CSS override for glass toasts | `<FeedbackToastHost :surface="ToastSurface.Glass" />` |
-| A class pile offsetting the stack under a top bar | `--toast-top-offset` on the host |
+| App copy                                          | SDK                                                   |
+| ------------------------------------------------- | ----------------------------------------------------- |
+| A sticky loading toast republished by hand        | `bus.track(work, { running, success, failure })`      |
+| A shell CSS override for glass toasts             | `<FeedbackToastHost :surface="ToastSurface.Glass" />` |
+| A class pile offsetting the stack under a top bar | `--toast-top-offset` on the host                      |
 
 ## 0.0.42 — session picture, tab-scoped storage
 
 No import moves and no renamed props. `BffPerson` gains a required `picture`, so code that builds one by hand (test
 fixtures) adds `picture: null`; `AccountMenu`'s `avatarSrc` widens to `string | null`.
 
-| Area | Change |
-|---|---|
-| `auth` | `BffPerson.picture`: the BFF session's `person.picture` link, or `null`; blank or non-text reads as `null`. `useBffAuth().person?.picture` reads it. [Spec](src/auth/BffStrategy.spec.md) |
-| `AccountMenu` | `avatarSrc` takes `null` as no picture, and shows a picture without a `name` too; a failed picture falls back to the initials, else the person glyph. [Spec](src/presentation/nav/accountMenu/AccountMenu.spec.md) |
-| `foundation/storage` | `sessionStorageStorageBroker`: the `localStorageStorageBroker` contract over the tab's `sessionStorage` — JSON, SSR-safe, every failure a miss, nothing synced across tabs. |
+| Area                 | Change                                                                                                                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `auth`               | `BffPerson.picture`: the BFF session's `person.picture` link, or `null`; blank or non-text reads as `null`. `useBffAuth().person?.picture` reads it. [Spec](src/auth/BffStrategy.spec.md)                          |
+| `AccountMenu`        | `avatarSrc` takes `null` as no picture, and shows a picture without a `name` too; a failed picture falls back to the initials, else the person glyph. [Spec](src/presentation/nav/accountMenu/AccountMenu.spec.md) |
+| `foundation/storage` | `sessionStorageStorageBroker`: the `localStorageStorageBroker` contract over the tab's `sessionStorage` — JSON, SSR-safe, every failure a miss, nothing synced across tabs.                                        |
 
-| App copy | SDK |
-|---|---|
-| `...(picture ? { avatarSrc: picture } : {})` over an app-read session picture | `:avatar-src="bff.person?.picture"` |
-| An app `sessionStorageBroker` mirroring `localStorageStorageBroker` | `sessionStorageStorageBroker` from `@wow-two-beta/fe/foundation/storage` |
+| App copy                                                                      | SDK                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `...(picture ? { avatarSrc: picture } : {})` over an app-read session picture | `:avatar-src="bff.person?.picture"`                                      |
+| An app `sessionStorageBroker` mirroring `localStorageStorageBroker`           | `sessionStorageStorageBroker` from `@wow-two-beta/fe/foundation/storage` |
 
 ## 0.0.36 — one file per module
 
 No import moves, no renamed props and no API change: every entry exports the same names, and the package and
 component stylesheets compile to the same CSS.
 
-| Area | Change |
-|---|---|
+| Area    | Change                                                                                                                                                                                                                                                                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `dist/` | One JavaScript file per source module, mirroring `src/`, replaces the shared `dist/chunks/`. A light component no longer imports `temporal-polyfill` or `bignumber.js` because a sibling in its chunk used them; an app's bundler keeps each dependency with the modules that use it. |
 
 Wheelhouse's entry chunk dropped `temporal-polyfill` and fell from 521 kB to 365 kB, below Vite's 500 kB warning, with
@@ -203,12 +234,12 @@ field-error parsing through the validator messages.
 
 No import moves and no renamed props.
 
-| Area | Change |
-|---|---|
+| Area                 | Change                                                                                                                                                                                                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `foundation/storage` | `createPersistentRef(key, initial, { decode?, broker?, syncTabs? })`: one module-scope ref over the broker, shared by every reader; `decode` rejects a stored shape to `initial`; a changed assignment writes through; tab sync over `localStorage`. [Spec](src/foundation/storage/PersistentRef.spec.md) |
 
-| App copy | SDK |
-|---|---|
+| App copy                                                                                                              | SDK                                             |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | A module `ref(read(localStorage.getItem(key)))` plus `watch(value, (next) => localStorage.setItem(key, write(next)))` | `createPersistentRef(key, initial, { decode })` |
 
 The broker stores JSON: a raw string written by hand-rolled code (`setItem(key, 'rows')`) reads as `initial`.
@@ -219,56 +250,56 @@ Re-encode such keys once, before the refs are created.
 No import moves and no renamed props. `Sparkline`'s `data` turns optional; `TypedConfirmModal`'s `expected` turns
 optional. Everything else is new; apps delete their copies when they adopt it.
 
-| Area | Change |
-|---|---|
-| `Badge` | A `leading` icon slot, `detail` (prop and slot) after the label, `isOutlined` (the tint's border), `borderStyle` (`solid` · `dashed` · `dotted`), `isSpinning` (the icon turns, still under reduced motion), and the `surface` and `quiet` variants. A plain label renders as before. [Spec](src/presentation/display/inertPill/InertPill.spec.md) |
-| `RefreshButton` | `presentation/actions`: a neutral `Button` preset with the refresh icon; `isRefreshing` (from `useRefresh`) swaps the icon for the spinner and swallows clicks; `isIconOnly` squares it and names it by `label`. [Spec](src/presentation/actions/refreshButton/RefreshButton.spec.md) |
-| `RowsField` | `presentation/forms`: a list of records as rows of cells — headings, a remove control per row, the list's refusals, an add control; stacked blocks below `sm`. Engine-free: a `cell` slot, `rows` from `useFieldArray`, `@add` / `@remove`. [Spec](src/presentation/forms/rowsField/RowsField.spec.md) |
-| `CardLink` | `presentation/display`: the card's one link stretched over its `Card`; `asChild` merges onto a `RouterLink`. The `Card` turns `relative` and draws the focus ring. [Spec](src/presentation/display/card/CardLink.spec.md) |
-| `ListGroupItem` | `description` (a second line), `isSelected` (`aria-current` and the soft brand fill) and `onSelect` / `@select`, which makes the row a full-width button. [Spec](src/presentation/display/listGroup/ListGroupItem.spec.md) |
-| `Sparkline` | `points` (`{ at, value }` placed by time inside `since` / `until`), `thresholds` (`{ value, tone? }` dashed lines) and non-scaling strokes, so `class="w-full"` keeps hairlines. [Spec](src/presentation/display/sparkline/Sparkline.spec.md) |
-| `TypedConfirmModal` | `expected` is optional — without it the dialog is a plain, awaited confirm; `canConfirm` gates Confirm (a required reason); a `confirm-icon` slot. [Spec](src/presentation/overlays/typedConfirmModal/TypedConfirmModal.spec.md) |
-| `router` | `useListDetailRoute(keys)`: a list-detail selection in query keys — `isDetailOpen`, `read`, `select` (push on open, replace on switch, `null` removes) and `back` (steps back when the list is the previous entry). [ListDetailLayout spec](src/presentation/layout/listDetailLayout/ListDetailLayout.spec.md) |
-| `foundation/device` | `useBreakpointUp(scale, key)` and `useBreakpointBelow(scale, key)`: one media query for "at least" or "narrower than" a breakpoint; below is `true` until mounted. |
+| Area                | Change                                                                                                                                                                                                                                                                                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Badge`             | A `leading` icon slot, `detail` (prop and slot) after the label, `isOutlined` (the tint's border), `borderStyle` (`solid` · `dashed` · `dotted`), `isSpinning` (the icon turns, still under reduced motion), and the `surface` and `quiet` variants. A plain label renders as before. [Spec](src/presentation/display/inertPill/InertPill.spec.md) |
+| `RefreshButton`     | `presentation/actions`: a neutral `Button` preset with the refresh icon; `isRefreshing` (from `useRefresh`) swaps the icon for the spinner and swallows clicks; `isIconOnly` squares it and names it by `label`. [Spec](src/presentation/actions/refreshButton/RefreshButton.spec.md)                                                              |
+| `RowsField`         | `presentation/forms`: a list of records as rows of cells — headings, a remove control per row, the list's refusals, an add control; stacked blocks below `sm`. Engine-free: a `cell` slot, `rows` from `useFieldArray`, `@add` / `@remove`. [Spec](src/presentation/forms/rowsField/RowsField.spec.md)                                             |
+| `CardLink`          | `presentation/display`: the card's one link stretched over its `Card`; `asChild` merges onto a `RouterLink`. The `Card` turns `relative` and draws the focus ring. [Spec](src/presentation/display/card/CardLink.spec.md)                                                                                                                          |
+| `ListGroupItem`     | `description` (a second line), `isSelected` (`aria-current` and the soft brand fill) and `onSelect` / `@select`, which makes the row a full-width button. [Spec](src/presentation/display/listGroup/ListGroupItem.spec.md)                                                                                                                         |
+| `Sparkline`         | `points` (`{ at, value }` placed by time inside `since` / `until`), `thresholds` (`{ value, tone? }` dashed lines) and non-scaling strokes, so `class="w-full"` keeps hairlines. [Spec](src/presentation/display/sparkline/Sparkline.spec.md)                                                                                                      |
+| `TypedConfirmModal` | `expected` is optional — without it the dialog is a plain, awaited confirm; `canConfirm` gates Confirm (a required reason); a `confirm-icon` slot. [Spec](src/presentation/overlays/typedConfirmModal/TypedConfirmModal.spec.md)                                                                                                                   |
+| `router`            | `useListDetailRoute(keys)`: a list-detail selection in query keys — `isDetailOpen`, `read`, `select` (push on open, replace on switch, `null` removes) and `back` (steps back when the list is the previous entry). [ListDetailLayout spec](src/presentation/layout/listDetailLayout/ListDetailLayout.spec.md)                                     |
+| `foundation/device` | `useBreakpointUp(scale, key)` and `useBreakpointBelow(scale, key)`: one media query for "at least" or "narrower than" a breakpoint; below is `true` until mounted.                                                                                                                                                                                 |
 
 New message keys: `RefreshButton.label` (`Refresh`), `RowsField.addLabel` (`Add row`) and `RowsField.removeLabel`
 (`Remove row {row}`).
 
-| App copy | SDK |
-|---|---|
-| Wheelhouse `StatusPill` markup (icon, label, `[data-detail]`, tone classes) | `<Badge :variant is-outlined :detail :is-spinning><template #leading>…</template>{{ label }}</Badge>` |
-| Wheelhouse `RefreshButton` (`refreshing`, `iconOnly`, `@refresh`) | `RefreshButton` (`isRefreshing`, `isIconOnly`, `@click`) |
-| Wheelhouse `RowsField` | `RowsField` with a `cell` slot over `useFieldArray` |
-| Wheelhouse `useListDetailRoute` | `useListDetailRoute` from `@wow-two-beta/fe/router` |
-| `after:absolute after:inset-0` link + `has-[a[data-card-link]:focus-visible]:outline-*` on the card | `<Card><CardLink as-child><RouterLink …></CardLink></Card>` |
-| A `button` row with `aria-current` and a second `Text` line | `<ListGroupItem :is-selected :description @select>` |
-| A hand-drawn SVG polyline over a time window with dashed levels | `<Sparkline :points :since :until :thresholds class="w-full">` |
-| A `Modal` with Cancel and a busy action beside a `TypedConfirmModal` | One `TypedConfirmModal`, `expected` only where the target needs it |
-| `computed(() => breakpoint.value === null \|\| breakpoint.value === 'sm')` | `useBreakpointBelow(TailwindBreakpoints, 'md')` |
+| App copy                                                                                            | SDK                                                                                                   |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Wheelhouse `StatusPill` markup (icon, label, `[data-detail]`, tone classes)                         | `<Badge :variant is-outlined :detail :is-spinning><template #leading>…</template>{{ label }}</Badge>` |
+| Wheelhouse `RefreshButton` (`refreshing`, `iconOnly`, `@refresh`)                                   | `RefreshButton` (`isRefreshing`, `isIconOnly`, `@click`)                                              |
+| Wheelhouse `RowsField`                                                                              | `RowsField` with a `cell` slot over `useFieldArray`                                                   |
+| Wheelhouse `useListDetailRoute`                                                                     | `useListDetailRoute` from `@wow-two-beta/fe/router`                                                   |
+| `after:absolute after:inset-0` link + `has-[a[data-card-link]:focus-visible]:outline-*` on the card | `<Card><CardLink as-child><RouterLink …></CardLink></Card>`                                           |
+| A `button` row with `aria-current` and a second `Text` line                                         | `<ListGroupItem :is-selected :description @select>`                                                   |
+| A hand-drawn SVG polyline over a time window with dashed levels                                     | `<Sparkline :points :since :until :thresholds class="w-full">`                                        |
+| A `Modal` with Cancel and a busy action beside a `TypedConfirmModal`                                | One `TypedConfirmModal`, `expected` only where the target needs it                                    |
+| `computed(() => breakpoint.value === null \|\| breakpoint.value === 'sm')`                          | `useBreakpointBelow(TailwindBreakpoints, 'md')`                                                       |
 
 ## 0.0.33 — schema decoders, failure reasons, typed confirmation
 
 No import moves and no renamed props. Everything here is new; apps delete their copies when they adopt it.
 
-| Area | Change |
-|---|---|
-| `foundation/http` | `ApiDecoderExtensions.fromSchema(schema, { onIssues? })`: any Standard Schema (the SDK validators, zod, valibot) as an `ApiDecoder`; a rejected payload is a `protocol` failure, its issues reach `onIssues` only. An asynchronous schema throws. [Spec](src/foundation/http/ApiDecoderExtensions.spec.md) |
-| `foundation/http` | `ProblemDetailsExtensions.of(failure)` and `.text(problem, options)`: the first field message (`errors` array or map), else `detail`, else `title`, without control or bidi characters, trimmed, at most `maxLength` (300); `labels`, `strip` and `fields: false` tune it. `ApiFailureExtensions.reason(failure, { fallback })` adds the fallback and the failure's own message. [Spec](src/foundation/http/ProblemDetailsExtensions.spec.md) |
-| `presentation/forms` | `TypedConfirmField`: a required field whose label shows the expected ID as code; `v-model` is the typed text for the API's `confirm`; exact match only; the mismatch error waits for blur; no autocorrect or autocapitalize. `useTypedConfirmation(expected, { isNeeded })` holds `typed`, `isConfirmed` and `confirm`, and clears on a new target. [Spec](src/presentation/forms/typedConfirmField/TypedConfirmField.spec.md) |
-| `presentation/overlays` | `TypedConfirmModal`: an `AlertModal` (a sheet on phones) around `TypedConfirmField`; Confirm and Enter wait for the exact ID; `onConfirm(typed)` is awaited, a throw, rejection or failed `Result` keeps it open and emits `error`; `error` shows the refusal. [Spec](src/presentation/overlays/typedConfirmModal/TypedConfirmModal.spec.md) |
+| Area                    | Change                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `foundation/http`       | `ApiDecoderExtensions.fromSchema(schema, { onIssues? })`: any Standard Schema (the SDK validators, zod, valibot) as an `ApiDecoder`; a rejected payload is a `protocol` failure, its issues reach `onIssues` only. An asynchronous schema throws. [Spec](src/foundation/http/ApiDecoderExtensions.spec.md)                                                                                                                                    |
+| `foundation/http`       | `ProblemDetailsExtensions.of(failure)` and `.text(problem, options)`: the first field message (`errors` array or map), else `detail`, else `title`, without control or bidi characters, trimmed, at most `maxLength` (300); `labels`, `strip` and `fields: false` tune it. `ApiFailureExtensions.reason(failure, { fallback })` adds the fallback and the failure's own message. [Spec](src/foundation/http/ProblemDetailsExtensions.spec.md) |
+| `presentation/forms`    | `TypedConfirmField`: a required field whose label shows the expected ID as code; `v-model` is the typed text for the API's `confirm`; exact match only; the mismatch error waits for blur; no autocorrect or autocapitalize. `useTypedConfirmation(expected, { isNeeded })` holds `typed`, `isConfirmed` and `confirm`, and clears on a new target. [Spec](src/presentation/forms/typedConfirmField/TypedConfirmField.spec.md)                |
+| `presentation/overlays` | `TypedConfirmModal`: an `AlertModal` (a sheet on phones) around `TypedConfirmField`; Confirm and Enter wait for the exact ID; `onConfirm(typed)` is awaited, a throw, rejection or failed `Result` keeps it open and emits `error`; `error` shows the refusal. [Spec](src/presentation/overlays/typedConfirmModal/TypedConfirmModal.spec.md)                                                                                                  |
 
 New message keys: `TypedConfirmField.label` (`Type {expected} to confirm`), `TypedConfirmField.mismatchError`
 (`Type {expected} exactly as shown.`), `TypedConfirmField.matchedLabel` (`The text matches.`),
 `TypedConfirmModal.confirmLabel` (`Confirm`) and `TypedConfirmModal.cancelLabel` (`Cancel`).
 
-| App copy | SDK |
-|---|---|
-| `DecoderExtensions.from(schema)`, Wheelhouse `decoder(schema)` in `integration/common/client.ts` | `ApiDecoderExtensions.fromSchema(schema)` |
-| `FailureMessages.describe(failure, fallback)`, `problemText`, `fieldText`, `messageOf` | `ApiFailureExtensions.reason(failure, { fallback })` |
-| `FailureMessages.describe(failure, fallback, labels)` | `ApiFailureExtensions.reason(failure, { fallback, labels })` |
-| Wheelhouse `failureReason(error)` | `ApiFailureExtensions.reason(error, { strip: /^Deployment (?:rejected\|step failed): / })` |
+| App copy                                                                                                     | SDK                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `DecoderExtensions.from(schema)`, Wheelhouse `decoder(schema)` in `integration/common/client.ts`             | `ApiDecoderExtensions.fromSchema(schema)`                                                           |
+| `FailureMessages.describe(failure, fallback)`, `problemText`, `fieldText`, `messageOf`                       | `ApiFailureExtensions.reason(failure, { fallback })`                                                |
+| `FailureMessages.describe(failure, fallback, labels)`                                                        | `ApiFailureExtensions.reason(failure, { fallback, labels })`                                        |
+| Wheelhouse `failureReason(error)`                                                                            | `ApiFailureExtensions.reason(error, { strip: /^Deployment (?:rejected\|step failed): / })`          |
 | `typed` ref, `typed === target` and `<Field label="Type X to confirm"><TextInput v-model="typed" /></Field>` | `useTypedConfirmation(() => target)` and `<TypedConfirmField v-model="typed" :expected="target" />` |
-| An `AlertModal` holding only that field, Cancel and the action | `<TypedConfirmModal :expected="target" @confirm="(confirm) => run({ target, confirm })" />` |
+| An `AlertModal` holding only that field, Cancel and the action                                               | `<TypedConfirmModal :expected="target" @confirm="(confirm) => run({ target, confirm })" />`         |
 
 Keep product copy in the app: a connection hint for `unavailable` or `timeout`, sign-in wording per status, and
 ListingShelf's per-status catalog wording sit around `reason`, not inside it.
@@ -277,44 +308,44 @@ ListingShelf's per-status catalog wording sit around `reason`, not inside it.
 
 No import moves and no renamed props. `BottomNavMenu` keeps its look by default.
 
-| Area | Change |
-|---|---|
-| `BottomNavMenu` | Takes `variant` (`solid` · `glass` · `transparent`), the `NavbarVariant` scale of the other frame surfaces. `solid` (default) is the page background under a `--color-border` top border, as before. `glass` paints `surface-glass` at the theme's `--glass-fill`, its top border in `--glass-edge` and `shadow-(--glass-bottom-shadow)`; it is the solid card where blur is unsupported and under `prefers-reduced-transparency`. Every variant keeps the safe-area padding. A `surface-glass` class beside the solid default loses its fill to `bg-background`, so set `variant`. [Spec](src/presentation/nav/bottomNavMenu/BottomNavMenu.spec.md) |
-| `foundation/themes` | `ThemeGlassTokens.bottomShadow`, emitted as `--glass-bottom-shadow` and ending in the highlight like the other shadows: the bottom bar's shadow, cast upward (a negative y offset) because the page sits above it. Unset, none. `ocharo` sets its chrome shadow mirrored upward, `0 -10px 30px` light and `0 -12px 32px` dark. [THEMES.md](../../../THEMES.md#glass-strength) |
-| `styles.css` | Registers `--glass-bottom-shadow` (initial: no shadow), for `shadow-(--glass-bottom-shadow)` on an app's own bar. |
+| Area                | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BottomNavMenu`     | Takes `variant` (`solid` · `glass` · `transparent`), the `NavbarVariant` scale of the other frame surfaces. `solid` (default) is the page background under a `--color-border` top border, as before. `glass` paints `surface-glass` at the theme's `--glass-fill`, its top border in `--glass-edge` and `shadow-(--glass-bottom-shadow)`; it is the solid card where blur is unsupported and under `prefers-reduced-transparency`. Every variant keeps the safe-area padding. A `surface-glass` class beside the solid default loses its fill to `bg-background`, so set `variant`. [Spec](src/presentation/nav/bottomNavMenu/BottomNavMenu.spec.md) |
+| `foundation/themes` | `ThemeGlassTokens.bottomShadow`, emitted as `--glass-bottom-shadow` and ending in the highlight like the other shadows: the bottom bar's shadow, cast upward (a negative y offset) because the page sits above it. Unset, none. `ocharo` sets its chrome shadow mirrored upward, `0 -10px 30px` light and `0 -12px 32px` dark. [THEMES.md](../../../THEMES.md#glass-strength)                                                                                                                                                                                                                                                                        |
+| `styles.css`        | Registers `--glass-bottom-shadow` (initial: no shadow), for `shadow-(--glass-bottom-shadow)` on an app's own bar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 Move an app's phone bar onto the variant. Drop `surface-glass!` or `surface-glass`, `border-t`, `border-glass-edge` and
 `pb-[env(safe-area-inset-bottom)]`: the bar carries them. Keep the app's placement classes.
 
-| App copy | SDK |
-|---|---|
+| App copy                                                                                                                | SDK                                                          |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `<BottomNavMenu class="surface-glass! z-sticky border-t border-glass-edge pb-[env(safe-area-inset-bottom)] md:hidden">` | `<BottomNavMenu variant="glass" class="z-sticky md:hidden">` |
 
 ## 0.0.31 — glass strength, menu link rows, account menu width
 
 No import moves and no renamed props. Default themes look unchanged; the `ocharo` theme gains its frame glass.
 
-| Area | Change |
-|---|---|
-| `foundation/themes` | `Theme.glass` (`ThemeGlass`, `ThemeGlassTokens`): a theme's glass strength per mode — `fill`, `sideFill`, `menuFill`, `blur`, `saturate`, `edge`, `highlight`, `shadow`, `menuShadow` — emitted into its blocks as `--glass-fill`, `--glass-side-fill`, `--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, `--glass-edge`, `--glass-highlight`, `--glass-shadow` and `--glass-menu-shadow`; both shadows end in the highlight. `ocharo` sets the approved frame values. |
-| `styles.css` | The materials `surface-glass` (top bar, bottom bar, cards), `surface-glass-side` and `surface-glass-menu`: solid card (popover for menus), then the translucent fill and backdrop blur where the browser blurs, solid again under `prefers-reduced-transparency`. `border-glass-edge`, `shadow-(--glass-shadow)` and `shadow-(--glass-menu-shadow)` take the edge and shadows. Unset, every property keeps the SDK glass. [THEMES.md](../../../THEMES.md#glass-strength) |
-| `foundation/styles` | `SurfaceVariant` adds `glass-side` and `glass-menu` (the menu material with the edge and menu shadow). `glass` and `glass-outline` read `--glass-fill` (unset, the popover at 70%), `--glass-blur` and `--glass-saturate`. A switch over every `SurfaceVariant` needs the two new cases. |
-| `presentation/layout` | `AppShellSidebar` takes `variant` (`solid` · `glass` · `transparent`); a glass sidebar's phone drawer takes `glass-menu`. The `glass` variant of `Navbar` and `AppShellHeader` paints `surface-glass` with `border-glass-edge` and `shadow-(--glass-shadow)`. [Sidebar spec](src/presentation/layout/appShell/AppShellSidebar.spec.md) |
-| `presentation/nav` | `MenuItem` takes `href`, `target`, `rel`, `asChild` and `newTabLabel`: `href` renders an `<a role="menuitem">`, `rel` defaults to `noopener noreferrer` for an absolute URL or `_blank`, a `_blank` link adds a hidden new-tab label, and `asChild` makes a router `AppLink` the row. Enter and Space click a link row once; it emits `select` and closes the menu, a router-prevented click included. Its exposed `el` is now `HTMLElement`. [Spec](src/presentation/nav/menu/MenuItem.spec.md) |
-| `AccountMenu` | The panel no longer scrolls sideways: it spans the surface's inline padding, so a separator's bleed stays inside it. The menu keeps its width. Drop an app's `overflow-x-hidden` on `panelClass`. `variant="glass-menu"` paints the surface; `panelClass` reaches only the scrolling panel inside it. |
+| Area                  | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `foundation/themes`   | `Theme.glass` (`ThemeGlass`, `ThemeGlassTokens`): a theme's glass strength per mode — `fill`, `sideFill`, `menuFill`, `blur`, `saturate`, `edge`, `highlight`, `shadow`, `menuShadow` — emitted into its blocks as `--glass-fill`, `--glass-side-fill`, `--glass-menu-fill`, `--glass-blur`, `--glass-saturate`, `--glass-edge`, `--glass-highlight`, `--glass-shadow` and `--glass-menu-shadow`; both shadows end in the highlight. `ocharo` sets the approved frame values.                    |
+| `styles.css`          | The materials `surface-glass` (top bar, bottom bar, cards), `surface-glass-side` and `surface-glass-menu`: solid card (popover for menus), then the translucent fill and backdrop blur where the browser blurs, solid again under `prefers-reduced-transparency`. `border-glass-edge`, `shadow-(--glass-shadow)` and `shadow-(--glass-menu-shadow)` take the edge and shadows. Unset, every property keeps the SDK glass. [THEMES.md](../../../THEMES.md#glass-strength)                         |
+| `foundation/styles`   | `SurfaceVariant` adds `glass-side` and `glass-menu` (the menu material with the edge and menu shadow). `glass` and `glass-outline` read `--glass-fill` (unset, the popover at 70%), `--glass-blur` and `--glass-saturate`. A switch over every `SurfaceVariant` needs the two new cases.                                                                                                                                                                                                         |
+| `presentation/layout` | `AppShellSidebar` takes `variant` (`solid` · `glass` · `transparent`); a glass sidebar's phone drawer takes `glass-menu`. The `glass` variant of `Navbar` and `AppShellHeader` paints `surface-glass` with `border-glass-edge` and `shadow-(--glass-shadow)`. [Sidebar spec](src/presentation/layout/appShell/AppShellSidebar.spec.md)                                                                                                                                                           |
+| `presentation/nav`    | `MenuItem` takes `href`, `target`, `rel`, `asChild` and `newTabLabel`: `href` renders an `<a role="menuitem">`, `rel` defaults to `noopener noreferrer` for an absolute URL or `_blank`, a `_blank` link adds a hidden new-tab label, and `asChild` makes a router `AppLink` the row. Enter and Space click a link row once; it emits `select` and closes the menu, a router-prevented click included. Its exposed `el` is now `HTMLElement`. [Spec](src/presentation/nav/menu/MenuItem.spec.md) |
+| `AccountMenu`         | The panel no longer scrolls sideways: it spans the surface's inline padding, so a separator's bleed stays inside it. The menu keeps its width. Drop an app's `overflow-x-hidden` on `panelClass`. `variant="glass-menu"` paints the surface; `panelClass` reaches only the scrolling panel inside it.                                                                                                                                                                                            |
 
 New message key: `MenuItem.newTabLabel` (`(opens in a new tab)`).
 
 Replace an app's copied frame glass: delete the `--oc-glass*` and `--oc-menu-shadow` properties and the `oc-glass`,
 `oc-glass-side` and `oc-glass-menu` utilities, apply `theme-ocharo`, and move each use:
 
-| App copy | SDK |
-|---|---|
-| `AppShellHeader class="oc-glass border-b border-(--oc-glass-edge) shadow-(--oc-glass-shadow)"` | `AppShellHeader variant="glass"` |
-| `AppShellSidebar class="oc-glass-side border-e border-(--oc-glass-edge)"` | `AppShellSidebar variant="glass"` |
-| `panel-class="oc-glass-menu border-(--oc-glass-edge) shadow-(--oc-menu-shadow)"` | `variant="glass-menu"` |
-| `oc-glass` · `oc-glass-side` · `oc-glass-menu` on app markup | `surface-glass` · `surface-glass-side` · `surface-glass-menu` |
-| `border-(--oc-glass-edge)` · `shadow-(--oc-glass-shadow)` · `shadow-(--oc-menu-shadow)` | `border-glass-edge` · `shadow-(--glass-shadow)` · `shadow-(--glass-menu-shadow)` |
+| App copy                                                                                       | SDK                                                                              |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `AppShellHeader class="oc-glass border-b border-(--oc-glass-edge) shadow-(--oc-glass-shadow)"` | `AppShellHeader variant="glass"`                                                 |
+| `AppShellSidebar class="oc-glass-side border-e border-(--oc-glass-edge)"`                      | `AppShellSidebar variant="glass"`                                                |
+| `panel-class="oc-glass-menu border-(--oc-glass-edge) shadow-(--oc-menu-shadow)"`               | `variant="glass-menu"`                                                           |
+| `oc-glass` · `oc-glass-side` · `oc-glass-menu` on app markup                                   | `surface-glass` · `surface-glass-side` · `surface-glass-menu`                    |
+| `border-(--oc-glass-edge)` · `shadow-(--oc-glass-shadow)` · `shadow-(--oc-menu-shadow)`        | `border-glass-edge` · `shadow-(--glass-shadow)` · `shadow-(--glass-menu-shadow)` |
 
 ```vue
 <AccountMenu variant="glass-menu" :name="user.displayName" @sign-out="logout">
@@ -329,10 +360,10 @@ Replace an app's copied frame glass: delete the `--oc-glass*` and `--oc-menu-sha
 
 No import moves and no renamed props. The `foundation/config` row changes a signature; wire it as shown below.
 
-| Area | Change |
-|---|---|
-| `foundation/config` | `importMetaEnvSource(env)` takes the app's `import.meta.env`: a bundler inlines it only in the app's own modules, so the old no-argument call returned `{}` in every consumer build and in vitest. `defineConfig` options take `env`; `defaultSources(env?)` reads `window.__APP_CONFIG__` alone without it. Values copy as strings into a frozen snapshot. New type `ConfigEnv`. |
-| `presentation/nav` | `AccountMenu` + `AccountMenuLocale` · `AccountMenuOrganization` · `AccountMenuVersion`: the avatar menu that ends the top bar — identity, organization switcher, an `items` slot, `System` / `Light` / `Dark` on the nearest `ColorModeProvider`, language, read-only service versions, and sign out last when `@sign-out` is bound. [Spec](src/presentation/nav/accountMenu/AccountMenu.spec.md) |
+| Area                | Change                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `foundation/config` | `importMetaEnvSource(env)` takes the app's `import.meta.env`: a bundler inlines it only in the app's own modules, so the old no-argument call returned `{}` in every consumer build and in vitest. `defineConfig` options take `env`; `defaultSources(env?)` reads `window.__APP_CONFIG__` alone without it. Values copy as strings into a frozen snapshot. New type `ConfigEnv`.                 |
+| `presentation/nav`  | `AccountMenu` + `AccountMenuLocale` · `AccountMenuOrganization` · `AccountMenuVersion`: the avatar menu that ends the top bar — identity, organization switcher, an `items` slot, `System` / `Light` / `Dark` on the nearest `ColorModeProvider`, language, read-only service versions, and sign out last when `@sign-out` is bound. [Spec](src/presentation/nav/accountMenu/AccountMenu.spec.md) |
 
 ```ts
 const config = defineConfig({ API_URL: url() }, { prefix: 'VITE_', env: import.meta.env });
@@ -355,7 +386,10 @@ handlers, and pass names, organizations, languages and versions already translat
   v-model:organization="organizationId"
   :locales="languages"
   v-model:locale="uiLocale"
-  :versions="[{ label: 'Desk', version: appVersion }, { label: 'API', version: api.version, commit: api.commit }]"
+  :versions="[
+    { label: 'Desk', version: appVersion },
+    { label: 'API', version: api.version, commit: api.commit },
+  ]"
   :is-busy="session.isBusy"
   @sign-out="logout"
 >
@@ -367,51 +401,51 @@ handlers, and pass names, organizations, languages and versions already translat
 
 No import moves and no renamed props.
 
-| Area | Change |
-|---|---|
-| `styles.css` | The themed scrollbar draws on every device, touch included, and stays visible; a styled bar takes its own track width beside the content. Fading the thumb while idle is opt-in: `class="scrollbar-auto-hide"` shows it again on hover and while the element carries `data-scrolling`. |
-| `presentation/layout` | `AppShellMain`, `ScrollArea` and `VirtualScrollArea` take `hasAutoHideScrollbar` and set `data-scrolling` while their content scrolls; `AppShellMain` reserves the bar with `scrollbar-gutter: stable`. |
-| `foundation/primitives` | `ScrollViewport` takes `hasAutoHideScrollbar` and reserves the bar with `scrollbar-gutter: stable`. |
-| `foundation/dom` | `useScrollActivity(target)` sets `data-scrolling` on a plain element while it scrolls, so its auto-hidden thumb returns on touch. |
+| Area                    | Change                                                                                                                                                                                                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles.css`            | The themed scrollbar draws on every device, touch included, and stays visible; a styled bar takes its own track width beside the content. Fading the thumb while idle is opt-in: `class="scrollbar-auto-hide"` shows it again on hover and while the element carries `data-scrolling`. |
+| `presentation/layout`   | `AppShellMain`, `ScrollArea` and `VirtualScrollArea` take `hasAutoHideScrollbar` and set `data-scrolling` while their content scrolls; `AppShellMain` reserves the bar with `scrollbar-gutter: stable`.                                                                                |
+| `foundation/primitives` | `ScrollViewport` takes `hasAutoHideScrollbar` and reserves the bar with `scrollbar-gutter: stable`.                                                                                                                                                                                    |
+| `foundation/dom`        | `useScrollActivity(target)` sets `data-scrolling` on a plain element while it scrolls, so its auto-hidden thumb returns on touch.                                                                                                                                                      |
 
 ## 0.0.26 — themed scrollbars
 
 No import moves and no renamed props.
 
-| Area | Change |
-|---|---|
+| Area         | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `styles.css` | Every scroll container draws a slim themed scrollbar with a rounded, inset thumb (`--color-border-strong`, hover `--color-muted-foreground`), on fine pointers only in this release. Firefox draws a thin bar in the same colours. Opt one element out with `class="scrollbar-native"`; tune a subtree with `--scrollbar-size`, `--scrollbar-inset`, `--scrollbar-track`, `--scrollbar-thumb` and `--scrollbar-thumb-hover`. The rules sit in `@layer base`, so an app's own scrollbar CSS wins. |
 
 ## 0.0.25 — copy fallback and failure state
 
 No import moves and no renamed props.
 
-| Area | Change |
-|---|---|
-| `CopyButton` | A copy the Clipboard API cannot complete retries through `document.execCommand('copy')`. A failure sets `data-error="true"`, shows the X icon, emits `error` and announces `failedAriaLabel`, then resets after `resetAfter`. |
+| Area                   | Change                                                                                                                                                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CopyButton`           | A copy the Clipboard API cannot complete retries through `document.execCommand('copy')`. A failure sets `data-error="true"`, shows the X icon, emits `error` and announces `failedAriaLabel`, then resets after `resetAfter`.                                       |
 | `foundation/clipboard` | `useClipboard({ legacyFallback })` (default `true`) retries through the legacy path; `copy(text, anchor?)` keeps that path inside the anchor's dialog; `error` resets after `resetAfter` like `copied`. `ClipboardCopyOptions.anchor` does the same for `copyText`. |
 
 ## 0.0.24 — tooltip layer
 
 No import moves and no renamed props.
 
-| Area | Change |
-|---|---|
+| Area      | Change                                                                                                                                                                             |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Tooltip` | The `z-tooltip` layer (100) moved onto the positioned floating root, so a tooltip shows above sticky bars, menus, popovers and modals; the body inside sets no z-index of its own. |
 
 ## 0.0.23 — app switcher, toast landmark, password labels, session expiry
 
 No import moves and no renamed props. The session-expiry rows change behavior; wire them as shown below.
 
-| Area | Change |
-|---|---|
-| `auth` | Session expiry: a signed-in session's first current 401, or `bridge.expire(reason)`, expires it once — anonymous, `scope` invalidated, then `bridge.subscribeExpired(({ returnUrl, error }) => …)`. Later 401s while signed out are swallowed. A bare bridge (no `AuthProvider`) now settles itself anonymous on that 401. `createAuthBridge({ getReturnUrl })` overrides the browser location. |
-| `foundation/http` | The 401 whose `onUnauthorized` ended its session resolves `cancelled`, like every other request of that session. |
-| `feedback` | `feedbackQueryErrors` never toasts a 401. `feedbackSessionExpiry(bus?, notice?)` publishes one neutral `SessionExpiredNotice` (`Signed out — sign in again`, id `session-expired`). |
-| `router` | `signInRedirect(router, loginPath = '/login')` replaces the route with `{loginPath}?returnTo=…` from the router's own location; restore with `useReturnTo()`. |
-| `presentation/nav` | `AppSwitcherMenu` + `AppSwitcherKind` + `AppSwitcherItem`: one trigger naming the current app; a popover from `md`, a full-screen dialog below it; app tiles, new-tab sites, HTTPS-only hrefs. [Spec](src/presentation/nav/appSwitcherMenu/AppSwitcherMenu.spec.md) |
-| `ToastHost` | The stack is a `role="region"` landmark named `ToastHost.notifications`. Drop any local patch that added the role. |
-| `PasswordInput` | `revealLabel` / `concealLabel` name the visibility toggle; omitted, they resolve `PasswordInput.revealLabel` (`Show password`) and `PasswordInput.concealLabel` (`Hide password`) through `LocaleProvider`. |
+| Area               | Change                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth`             | Session expiry: a signed-in session's first current 401, or `bridge.expire(reason)`, expires it once — anonymous, `scope` invalidated, then `bridge.subscribeExpired(({ returnUrl, error }) => …)`. Later 401s while signed out are swallowed. A bare bridge (no `AuthProvider`) now settles itself anonymous on that 401. `createAuthBridge({ getReturnUrl })` overrides the browser location. |
+| `foundation/http`  | The 401 whose `onUnauthorized` ended its session resolves `cancelled`, like every other request of that session.                                                                                                                                                                                                                                                                                |
+| `feedback`         | `feedbackQueryErrors` never toasts a 401. `feedbackSessionExpiry(bus?, notice?)` publishes one neutral `SessionExpiredNotice` (`Signed out — sign in again`, id `session-expired`).                                                                                                                                                                                                             |
+| `router`           | `signInRedirect(router, loginPath = '/login')` replaces the route with `{loginPath}?returnTo=…` from the router's own location; restore with `useReturnTo()`.                                                                                                                                                                                                                                   |
+| `presentation/nav` | `AppSwitcherMenu` + `AppSwitcherKind` + `AppSwitcherItem`: one trigger naming the current app; a popover from `md`, a full-screen dialog below it; app tiles, new-tab sites, HTTPS-only hrefs. [Spec](src/presentation/nav/appSwitcherMenu/AppSwitcherMenu.spec.md)                                                                                                                             |
+| `ToastHost`        | The stack is a `role="region"` landmark named `ToastHost.notifications`. Drop any local patch that added the role.                                                                                                                                                                                                                                                                              |
+| `PasswordInput`    | `revealLabel` / `concealLabel` name the visibility toggle; omitted, they resolve `PasswordInput.revealLabel` (`Show password`) and `PasswordInput.concealLabel` (`Hide password`) through `LocaleProvider`.                                                                                                                                                                                     |
 
 New message keys: `AppSwitcherMenu.title` (`Apps`), `.sitesLabel` (`Sites`), `.closeLabel` (`Close`),
 `.newTabLabel` (`(opens in a new tab)`), `.triggerLabel` (`{app} — switch app`) and the two `PasswordInput` keys.
@@ -442,70 +476,70 @@ bridge.subscribeExpired(signInRedirect(router));
 
 Each release is additive unless its row says otherwise; the gap-close batch below details `0.0.8` – `0.0.11`.
 
-| Version | Consumer-facing change |
-|---|---|
-| `0.0.22` | Closed `SelectPicker` triggers carry their label before the first open. |
-| `0.0.21` | The `ocharo` theme takes the approved palette and backdrop. |
-| `0.0.20` | `BottomSheet` and `Drawer` close on outside taps and drags. |
-| `0.0.19` | First CI release as `@wow-two-beta/fe`; no API change. |
-| `0.0.17` | List-detail refocuses the last activated item; `Navbar` renders as a plain row inside `AppShellHeader`; the shell content column floors at zero; tooltip trigger refs keep their owner. |
-| `0.0.16` | The shared `platform` theme. |
-| `0.0.15` | `DataRegion` draws component-shaped skeletons on load; failures settle into neutral copy with opt-in retry. |
-| `0.0.14` | `ModalContent` `phoneLayout` (`fullscreen` default · `sheet` · `card`); `ListDetailLayout`; `DataTable` stacks rows into labelled cards on phones by default. |
+| Version  | Consumer-facing change                                                                                                                                                                                                                                                                                                                                |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0.0.22` | Closed `SelectPicker` triggers carry their label before the first open.                                                                                                                                                                                                                                                                               |
+| `0.0.21` | The `ocharo` theme takes the approved palette and backdrop.                                                                                                                                                                                                                                                                                           |
+| `0.0.20` | `BottomSheet` and `Drawer` close on outside taps and drags.                                                                                                                                                                                                                                                                                           |
+| `0.0.19` | First CI release as `@wow-two-beta/fe`; no API change.                                                                                                                                                                                                                                                                                                |
+| `0.0.17` | List-detail refocuses the last activated item; `Navbar` renders as a plain row inside `AppShellHeader`; the shell content column floors at zero; tooltip trigger refs keep their owner.                                                                                                                                                               |
+| `0.0.16` | The shared `platform` theme.                                                                                                                                                                                                                                                                                                                          |
+| `0.0.15` | `DataRegion` draws component-shaped skeletons on load; failures settle into neutral copy with opt-in retry.                                                                                                                                                                                                                                           |
+| `0.0.14` | `ModalContent` `phoneLayout` (`fullscreen` default · `sheet` · `card`); `ListDetailLayout`; `DataTable` stacks rows into labelled cards on phones by default.                                                                                                                                                                                         |
 | `0.0.13` | `ModalContent` `size`; retained notifications with toasts anchored top-right; `PageHeader`, `RelativeTime`, `useFormDialogSession`; `useAppQuery` first-load, refreshing and keep-previous states; `AppShell` header heights, glass and gutters; raised menus and popovers; `SelectPicker` `width` / `isFullWidth`; the pre-paint colour-mode script. |
-| `0.0.12` | Reusable image-editing and text controls (`domain/imageEditing`). |
-| `0.0.11` | Boolean props renamed to `is` / `has` / `can` / `show` (table below). |
-| `0.0.10` | Drydock references renamed to Wheelhouse; no API change. |
-| `0.0.9` | `SplashScreen` for first loads. |
-| `0.0.8` | The gap-close components, toast timers, shell scrolling, density, skeletons and the glass themes below. |
+| `0.0.12` | Reusable image-editing and text controls (`domain/imageEditing`).                                                                                                                                                                                                                                                                                     |
+| `0.0.11` | Boolean props renamed to `is` / `has` / `can` / `show` (table below).                                                                                                                                                                                                                                                                                 |
+| `0.0.10` | Drydock references renamed to Wheelhouse; no API change.                                                                                                                                                                                                                                                                                              |
+| `0.0.9`  | `SplashScreen` for first loads.                                                                                                                                                                                                                                                                                                                       |
+| `0.0.8`  | The gap-close components, toast timers, shell scrolling, density, skeletons and the glass themes below.                                                                                                                                                                                                                                               |
 
 ## 0.0.8 – 0.0.11 gap-close batch
 
 Additive components from the [gap analysis](../../architecture/analysis/vue-sdk-gap-analysis.md); no import moves.
 
-| Area | Added |
-|---|---|
-| Menus (`presentation/nav`) | `MenuCheckboxItem`, `MenuRadioGroup` + `MenuRadioItem`, `MenuSub` + `MenuSubTrigger` + `MenuSubContent` — usable in `DropdownMenuContent`, `ContextMenuContent` and `MenubarContent` |
-| App navigation | `BottomNavMenu` + `BottomNavMenuItem` (mobile bottom bar, `asChild` router links, badges); `SidebarMenu` + `SidebarMenuItem` / `SidebarMenuGroup` / `SidebarMenuSection` (icon rail via `isCollapsed`) |
-| Forms | `RatingPicker` (whole/half steps, clearable), `RangeSliderInput` (two thumbs, `commit` event), `TimezonePicker` (IANA ids, offset-labelled), `MonthPicker` (`Temporal.PlainYearMonth`), `YearPicker`, `DurationInput` (`Temporal.Duration`, unit segments), `SignatureInput` (pointer-drawn, SVG or PNG data URL), `TransferPicker` (dual list), `TreeSelectPicker` (leaf pick from a tree), `CascaderPicker` (path pick across columns), `ImageCropEditor` (natural-pixel crop, `toDataURL()`), `MentionInput` (`@` suggestions at the caret) |
-| Overlays | `ConfirmPopover` — inline confirm that awaits a promise from `@confirm`; `LightboxModal` — full-screen image viewer (buttons, arrows, swipe) |
-| Display / feedback | `TruncatedText`, `CountdownText`, `ErrorBoundary`, `OverflowGroup` (first N items + counted marker), `KanbanBoard` + `KanbanColumn` / `KanbanCard` (drag or Alt+arrows; caller applies `move`) |
-| Layout | `StickyLayout` (pinned state), `VirtualScrollArea` (windowed list, `end-reached`), `MasonryLayout` |
-| Themes | `glass-harbor`, `frost`, `bento-deck`, `harbor-frost` (the Wheelhouse directions); `Theme.ambient` → `--theme-ambient`, painted by the `surface-ambient` class; `readableForeground(color)` picks text for a consumer-colored surface |
-| Density | `data-density="compact \| comfortable \| spacious"` on any element rescales every spacing utility and the `Button` scale inside it (87.5% / 100% / 112.5%); values in `Density` (`foundation/styles`) |
-| `DataTable` | `selectionMode` + `v-model:selection`, `expanded` slot + `v-model:expanded`, `hasStickyHeader`, `isLoading` |
-| Loading | `SkeletonStateSlot`, `SkeletonStateGroup`, `SkeletonStateText`, the `animation` prop (`pulse` · `shimmer` · `none`) and `useRefresh` (`query`) — values turn into placeholders while labels and layout stay |
-| Navigation | `Navbar` `orientation` (`horizontal` top bar · `vertical` rail) and `variant` (`solid` · `glass` · `transparent`); `AppShell` `scroll` and `navigation` |
-| Canvas | `CanvasArea` (`presentation/layout`) — the shared pan-and-zoom plane |
-| Toasts | `ToastHost` `timer` + toast `timer` (`ToastTimer`: `none` · `bar` · `ring` · `seconds`); `durations` per severity (`DefaultToastDurations`); severity glyphs (`showSeverityIcon`, `SeverityIcons` in `foundation/icons`); toast `report` → `ReportAction`; `Toast` `trailing` slot |
-| Reporting | `/reporting` — `createReporter` (trail, `wrapFetch`, `trackRouter`, `trackNotices`, `captureClicks`, `captureErrors`, `capture(error).send`), `IncidentReport` schema 1, `httpReportSink` · `memoryReportSink` · `consoleReportSink`; `feedbackQueryErrors(bus, { reporter })`; `FeedbackNotice.report`; `ApiFailure.request`; `redactUrl` (`foundation/logger`) |
+| Area                       | Added                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Menus (`presentation/nav`) | `MenuCheckboxItem`, `MenuRadioGroup` + `MenuRadioItem`, `MenuSub` + `MenuSubTrigger` + `MenuSubContent` — usable in `DropdownMenuContent`, `ContextMenuContent` and `MenubarContent`                                                                                                                                                                                                                                                                                                                                                           |
+| App navigation             | `BottomNavMenu` + `BottomNavMenuItem` (mobile bottom bar, `asChild` router links, badges); `SidebarMenu` + `SidebarMenuItem` / `SidebarMenuGroup` / `SidebarMenuSection` (icon rail via `isCollapsed`)                                                                                                                                                                                                                                                                                                                                         |
+| Forms                      | `RatingPicker` (whole/half steps, clearable), `RangeSliderInput` (two thumbs, `commit` event), `TimezonePicker` (IANA ids, offset-labelled), `MonthPicker` (`Temporal.PlainYearMonth`), `YearPicker`, `DurationInput` (`Temporal.Duration`, unit segments), `SignatureInput` (pointer-drawn, SVG or PNG data URL), `TransferPicker` (dual list), `TreeSelectPicker` (leaf pick from a tree), `CascaderPicker` (path pick across columns), `ImageCropEditor` (natural-pixel crop, `toDataURL()`), `MentionInput` (`@` suggestions at the caret) |
+| Overlays                   | `ConfirmPopover` — inline confirm that awaits a promise from `@confirm`; `LightboxModal` — full-screen image viewer (buttons, arrows, swipe)                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Display / feedback         | `TruncatedText`, `CountdownText`, `ErrorBoundary`, `OverflowGroup` (first N items + counted marker), `KanbanBoard` + `KanbanColumn` / `KanbanCard` (drag or Alt+arrows; caller applies `move`)                                                                                                                                                                                                                                                                                                                                                 |
+| Layout                     | `StickyLayout` (pinned state), `VirtualScrollArea` (windowed list, `end-reached`), `MasonryLayout`                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Themes                     | `glass-harbor`, `frost`, `bento-deck`, `harbor-frost` (the Wheelhouse directions); `Theme.ambient` → `--theme-ambient`, painted by the `surface-ambient` class; `readableForeground(color)` picks text for a consumer-colored surface                                                                                                                                                                                                                                                                                                          |
+| Density                    | `data-density="compact \| comfortable \| spacious"` on any element rescales every spacing utility and the `Button` scale inside it (87.5% / 100% / 112.5%); values in `Density` (`foundation/styles`)                                                                                                                                                                                                                                                                                                                                          |
+| `DataTable`                | `selectionMode` + `v-model:selection`, `expanded` slot + `v-model:expanded`, `hasStickyHeader`, `isLoading`                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Loading                    | `SkeletonStateSlot`, `SkeletonStateGroup`, `SkeletonStateText`, the `animation` prop (`pulse` · `shimmer` · `none`) and `useRefresh` (`query`) — values turn into placeholders while labels and layout stay                                                                                                                                                                                                                                                                                                                                    |
+| Navigation                 | `Navbar` `orientation` (`horizontal` top bar · `vertical` rail) and `variant` (`solid` · `glass` · `transparent`); `AppShell` `scroll` and `navigation`                                                                                                                                                                                                                                                                                                                                                                                        |
+| Canvas                     | `CanvasArea` (`presentation/layout`) — the shared pan-and-zoom plane                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Toasts                     | `ToastHost` `timer` + toast `timer` (`ToastTimer`: `none` · `bar` · `ring` · `seconds`); `durations` per severity (`DefaultToastDurations`); severity glyphs (`showSeverityIcon`, `SeverityIcons` in `foundation/icons`); toast `report` → `ReportAction`; `Toast` `trailing` slot                                                                                                                                                                                                                                                             |
+| Reporting                  | `/reporting` — `createReporter` (trail, `wrapFetch`, `trackRouter`, `trackNotices`, `captureClicks`, `captureErrors`, `capture(error).send`), `IncidentReport` schema 1, `httpReportSink` · `memoryReportSink` · `consoleReportSink`; `feedbackQueryErrors(bus, { reporter })`; `FeedbackNotice.report`; `ApiFailure.request`; `redactUrl` (`foundation/logger`)                                                                                                                                                                               |
 
 Boolean props renamed to the `is` / `has` / `can` / `show` vocabulary in `0.0.11`. The old names remain deprecated
 aliases, still accepted in `0.0.23`; the new name wins when both are set.
 
-| Component | Old → new |
-|---|---|
-| `Modal`, `Drawer`, `Popover`, `BottomSheet` | `dismissOnEscape` → `canDismissOnEscape`, `dismissOnOutsideClick` → `canDismissOnOutsideClick` |
-| `BottomSheet` | `dragToDismiss` → `canDragToDismiss` |
-| `ModalContent`, `DrawerContent` | `hideBackdrop` → `showBackdrop` (inverted, default `true`) |
-| `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`, `CommandPaletteModalItem` | `closeOnSelect` → `canCloseOnSelect` |
-| `ComboboxPicker` | `fillInputOnSelect` → `canFillInputOnSelect` |
-| `TagsInput` | `allowsDuplicates` → `canAddDuplicates` |
-| `SelectPickerContent` | `matchWidth` → `hasTriggerWidth` |
-| `ControlGroupField` | `divided` → `hasDivider` |
-| `OptionTileGroupField`, `InlineLayout` | `wrap` → `canWrap` |
-| `DateInput`, `TimeInput`, `DateTimeInput` | `native` → `isNative` |
-| `Section` | `bleed` → `isFullBleed` |
-| `Navbar` | `sticky` → `isSticky`, `bordered` → `hasBorder` |
-| `PricingCard` | `featured` → `isFeatured` |
-| `Pagination` | `hideFirstLast` → `showFirstLast` (inverted, default `true`) |
-| `FocusScope` | `loop` → `canLoop`, `trapped` → `isTrapped`, `modal` → `isModal` |
-| `ScrollViewport` | `animate` → `isAnimated` |
-| `AnimatedLayout` | `enabled` → `isEnabled` |
-| `AppLink`, `AppNavLink` | `end` → `isExact` |
-| `AppErrorBoundary` | `resetOnNavigate` → `canResetOnNavigate` |
-| `AuthProvider` | `resolveOnMount` → `canResolveOnMount` |
-| `RouteAnnouncer` | `skipInitial` → `canAnnounceInitial` (inverted, default `false`) |
+| Component                                                                  | Old → new                                                                                      |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Modal`, `Drawer`, `Popover`, `BottomSheet`                                | `dismissOnEscape` → `canDismissOnEscape`, `dismissOnOutsideClick` → `canDismissOnOutsideClick` |
+| `BottomSheet`                                                              | `dragToDismiss` → `canDragToDismiss`                                                           |
+| `ModalContent`, `DrawerContent`                                            | `hideBackdrop` → `showBackdrop` (inverted, default `true`)                                     |
+| `MenuItem`, `MenuCheckboxItem`, `MenuRadioItem`, `CommandPaletteModalItem` | `closeOnSelect` → `canCloseOnSelect`                                                           |
+| `ComboboxPicker`                                                           | `fillInputOnSelect` → `canFillInputOnSelect`                                                   |
+| `TagsInput`                                                                | `allowsDuplicates` → `canAddDuplicates`                                                        |
+| `SelectPickerContent`                                                      | `matchWidth` → `hasTriggerWidth`                                                               |
+| `ControlGroupField`                                                        | `divided` → `hasDivider`                                                                       |
+| `OptionTileGroupField`, `InlineLayout`                                     | `wrap` → `canWrap`                                                                             |
+| `DateInput`, `TimeInput`, `DateTimeInput`                                  | `native` → `isNative`                                                                          |
+| `Section`                                                                  | `bleed` → `isFullBleed`                                                                        |
+| `Navbar`                                                                   | `sticky` → `isSticky`, `bordered` → `hasBorder`                                                |
+| `PricingCard`                                                              | `featured` → `isFeatured`                                                                      |
+| `Pagination`                                                               | `hideFirstLast` → `showFirstLast` (inverted, default `true`)                                   |
+| `FocusScope`                                                               | `loop` → `canLoop`, `trapped` → `isTrapped`, `modal` → `isModal`                               |
+| `ScrollViewport`                                                           | `animate` → `isAnimated`                                                                       |
+| `AnimatedLayout`                                                           | `enabled` → `isEnabled`                                                                        |
+| `AppLink`, `AppNavLink`                                                    | `end` → `isExact`                                                                              |
+| `AppErrorBoundary`                                                         | `resetOnNavigate` → `canResetOnNavigate`                                                       |
+| `AuthProvider`                                                             | `resolveOnMount` → `canResolveOnMount`                                                         |
+| `RouteAnnouncer`                                                           | `skipInitial` → `canAnnounceInitial` (inverted, default `false`)                               |
 
 Kept, as carve-outs of the props convention: controlled roots (`open`, `modelValue`, `editing`, `sidebarOpen`),
 native attributes the media and file inputs forward (`autoPlay`, `loop`, `muted`, `multiple`), and the
@@ -561,20 +595,20 @@ Behavioral changes to existing parts:
 Published as `0.0.7`. Consumer changes are intentional: the Vue SDK is owned internally,
 and no production consumer requires compatibility shims. React is outside this pass.
 
-| Capability | Consumer change |
-|---|---|
-| Google Identity | Call `provideGoogleIdentity(options)` once in an ancestor; descendants call argument-free `useGoogleIdentity()` or render `GoogleSignInButton`. The button no longer owns credentials/client configuration. |
-| Auth + requests | Share an explicitly owned `RequestScope` through the auth bridge, API client and query adapters. Session invalidation cancels old work and rejects stale side effects. |
-| HTTP metadata | Use `client.detailed.get/post/...` for `{ value, status, headers }`; existing body-only methods retain their shape. |
-| Exact editing | `ExactNumberInput` models `ExactNumber | null`; draft text commits on Enter/blur, Escape restores, invalid drafts preserve the last committed model. |
-| Exact formatting | `formatExactNumber` supports currency/percent with exact arithmetic. Rounding is explicit; currency names are unsupported. |
-| Config JSON | Replace unchecked `json<T>()` with `json(decoder)` returning a typed Result; bare `json()` returns unknown and parses losslessly. |
-| Defaults | Mutable validator/config defaults use `defaultFactory`, never one shared mutable value. |
-| Object flags | `getObject/evaluateObject(key, fallback, decoder, context?)` require a Result decoder. Use `useObjectFlag` for object values; `useFlag` accepts scalars. |
-| Hashing/downloads | `stableStringify`, `hashObject` and `downloadJson` use strict lossless JSON. Encode custom instances explicitly; represent fractions/unsafe integers as ExactNumber. |
-| Tables | Column `compare(left,right)` supports domain ordering without coercion; the built-in path preserves ExactNumber/bigint ordering. |
-| Native forms | Composite controls carry name/disabled/external form ownership into hidden native fields; read-only controls suppress mutations. |
-| Field arrays | Shared canonical row keys preserve field/touched/error identity across multiple views and nested moves; stale validation cannot overwrite new edits. |
+| Capability        | Consumer change                                                                                                                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Google Identity   | Call `provideGoogleIdentity(options)` once in an ancestor; descendants call argument-free `useGoogleIdentity()` or render `GoogleSignInButton`. The button no longer owns credentials/client configuration. |
+| Auth + requests   | Share an explicitly owned `RequestScope` through the auth bridge, API client and query adapters. Session invalidation cancels old work and rejects stale side effects.                                      |
+| HTTP metadata     | Use `client.detailed.get/post/...` for `{ value, status, headers }`; existing body-only methods retain their shape.                                                                                         |
+| Exact editing     | `ExactNumberInput` models `ExactNumber                                                                                                                                                                      | null`; draft text commits on Enter/blur, Escape restores, invalid drafts preserve the last committed model. |
+| Exact formatting  | `formatExactNumber` supports currency/percent with exact arithmetic. Rounding is explicit; currency names are unsupported.                                                                                  |
+| Config JSON       | Replace unchecked `json<T>()` with `json(decoder)` returning a typed Result; bare `json()` returns unknown and parses losslessly.                                                                           |
+| Defaults          | Mutable validator/config defaults use `defaultFactory`, never one shared mutable value.                                                                                                                     |
+| Object flags      | `getObject/evaluateObject(key, fallback, decoder, context?)` require a Result decoder. Use `useObjectFlag` for object values; `useFlag` accepts scalars.                                                    |
+| Hashing/downloads | `stableStringify`, `hashObject` and `downloadJson` use strict lossless JSON. Encode custom instances explicitly; represent fractions/unsafe integers as ExactNumber.                                        |
+| Tables            | Column `compare(left,right)` supports domain ordering without coercion; the built-in path preserves ExactNumber/bigint ordering.                                                                            |
+| Native forms      | Composite controls carry name/disabled/external form ownership into hidden native fields; read-only controls suppress mutations.                                                                            |
+| Field arrays      | Shared canonical row keys preserve field/touched/error identity across multiple views and nested moves; stale validation cannot overwrite new edits.                                                        |
 
 `LosslessJson.stringify(value, { space, sortKeys })` adds optional pretty/canonical serialization.
 Hashing preserves numeric spelling, including scale and exponent; normalize ExactNumber first if a
@@ -588,10 +622,13 @@ Keys follow `ComponentName.messageName`, and omitted values retain English fallb
 locale/messages updates mounted controls. Complete messages use named variables, allowing word reordering:
 
 ```vue
-<LocaleProvider locale="fr-FR" :messages="{
-  'DataTable.emptyContent': 'Aucun résultat.',
-  'PdfViewer.pageNumber': 'Page {page}',
-}">
+<LocaleProvider
+  locale="fr-FR"
+  :messages="{
+    'DataTable.emptyContent': 'Aucun résultat.',
+    'PdfViewer.pageNumber': 'Page {page}',
+  }"
+>
   <App />
 </LocaleProvider>
 ```
@@ -615,16 +652,17 @@ when `.dark` is the theme host or an ancestor.
 
 ## Entry points
 
-| Retired entry | Replacement |
-|---|---|
-| `foundation/format` | `foundation/formatters` |
-| `foundation/sync` | `foundation/channels` |
-| `foundation/undo` | `foundation/history` |
-| `foundation/validation` | `foundation/validators` |
-| `foundation/utils` | Capability-specific entries below |
-| `foundation/hooks` | Capability-specific composables below |
+| Retired entry           | Replacement                           |
+| ----------------------- | ------------------------------------- |
+| `foundation/format`     | `foundation/formatters`               |
+| `foundation/sync`       | `foundation/channels`                 |
+| `foundation/undo`       | `foundation/history`                  |
+| `foundation/validation` | `foundation/validators`               |
+| `foundation/utils`      | Capability-specific entries below     |
+| `foundation/hooks`      | Capability-specific composables below |
 
 Utility ownership:
+
 - `foundation/styles`: class merging, variants, styles and visual tokens.
 - `foundation/dom`: element/ARIA/event vocabulary, DOM and keyboard operations, polymorphic helpers.
 - `foundation/animation`: transition operations.
@@ -641,18 +679,18 @@ use dedicated subpaths for the other capabilities. Vue Query requires `^5.102.8`
 
 The generic hooks entry is retired. Import each composable from its owning capability:
 
-| Capability | Former generic composables |
-|---|---|
-| `foundation/state` | controlled state, disclosure |
-| `foundation/dom` | event listeners, outside clicks, focus trapping, scroll locking |
-| `foundation/shortcuts` | Escape key |
-| `foundation/identifiers` | identifiers |
-| `foundation/device` | media queries, reduced motion |
-| `foundation/observers` | resize observers |
-| `foundation/async` | debounced handlers |
-| `foundation/storage` | autosave, persistence, recent items |
-| `foundation/selection` | typeahead |
-| `foundation/clipboard` | clipboard controls |
+| Capability               | Former generic composables                                      |
+| ------------------------ | --------------------------------------------------------------- |
+| `foundation/state`       | controlled state, disclosure                                    |
+| `foundation/dom`         | event listeners, outside clicks, focus trapping, scroll locking |
+| `foundation/shortcuts`   | Escape key                                                      |
+| `foundation/identifiers` | identifiers                                                     |
+| `foundation/device`      | media queries, reduced motion                                   |
+| `foundation/observers`   | resize observers                                                |
+| `foundation/async`       | debounced handlers                                              |
+| `foundation/storage`     | autosave, persistence, recent items                             |
+| `foundation/selection`   | typeahead                                                       |
+| `foundation/clipboard`   | clipboard controls                                              |
 
 Source role grouping does not rename other public capability entries. Forms source uses
 `formsEngine/adapters/{house,tanstack}`; its public entries remain `forms-engine/house` and
@@ -680,15 +718,15 @@ validated contracts.
 The canonical model sweep updates 95 component surfaces. Use these model names on the renamed
 components in the family table below; old aliases and duplicate change notifications are removed.
 
-| Previous binding | Current binding |
-|---|---|
-| Primary `value` / `update:value` or `value-change` | `modelValue` / `update:modelValue` |
-| Checkbox, radio and switch `checked` / `defaultChecked` | `modelValue` / `defaultValue` |
-| Toggle `isPressed` / `defaultPressed` | `modelValue` / `defaultValue` |
-| Tree `selection` | `modelValue` / `defaultValue` |
-| Emoji size picker `sizeRatio` | `modelValue` |
-| Disclosure `isOpen` and alternate open notifications | `open` / `defaultOpen` / `update:open` |
-| Independently writable secondary state | Named `v-model`, such as `v-model:page` or `v-model:zoom` |
+| Previous binding                                        | Current binding                                           |
+| ------------------------------------------------------- | --------------------------------------------------------- |
+| Primary `value` / `update:value` or `value-change`      | `modelValue` / `update:modelValue`                        |
+| Checkbox, radio and switch `checked` / `defaultChecked` | `modelValue` / `defaultValue`                             |
+| Toggle `isPressed` / `defaultPressed`                   | `modelValue` / `defaultValue`                             |
+| Tree `selection`                                        | `modelValue` / `defaultValue`                             |
+| Emoji size picker `sizeRatio`                           | `modelValue`                                              |
+| Disclosure `isOpen` and alternate open notifications    | `open` / `defaultOpen` / `update:open`                    |
+| Independently writable secondary state                  | Named `v-model`, such as `v-model:page` or `v-model:zoom` |
 
 An absent controlled Boolean stays absent so its uncontrolled seed can apply. `defaultValue` and
 `defaultOpen` seed uncontrolled state; use the matching model prop/event pair for controlled state.
@@ -777,28 +815,28 @@ before rendering its narrowed `Field`; the guard is re-evaluated against the cur
 
 ## Renamed public types
 
-| Previous type | Current type |
-|---|---|
-| `UseWorkerResult` | `UseWorkerControls` |
-| `UseUploadQueueResult` | `UseUploadQueueControls` |
-| `AppQueryResult` | `AppQueryControls` |
-| `MountWithQueryResult` | `MountWithQueryControls` |
-| `RunWithQueryResult` | `RunWithQueryControls` |
-| Credential exchange result | `BearerCredentials` |
-| Router guard result | `GuardDecision` |
-| `PositionResult` | `PositionReadResult` |
-| `MediaStreamResult` | `MediaStreamRequestResult` |
-| `NotifyResult` | `NotificationShowResult` |
-| `ShareResult` | `ShareSendResult` |
-| `ShareOrCopyResult` | `ShareSendOrCopyResult` |
-| `SpeakResult` | `SpeechSpeakResult` |
-| Native `ValidationResult` | `ValidatorParseResult` |
-| `RunInWorkerResult` | `WorkerRunResult` |
+| Previous type                          | Current type                    |
+| -------------------------------------- | ------------------------------- |
+| `UseWorkerResult`                      | `UseWorkerControls`             |
+| `UseUploadQueueResult`                 | `UseUploadQueueControls`        |
+| `AppQueryResult`                       | `AppQueryControls`              |
+| `MountWithQueryResult`                 | `MountWithQueryControls`        |
+| `RunWithQueryResult`                   | `RunWithQueryControls`          |
+| Credential exchange result             | `BearerCredentials`             |
+| Router guard result                    | `GuardDecision`                 |
+| `PositionResult`                       | `PositionReadResult`            |
+| `MediaStreamResult`                    | `MediaStreamRequestResult`      |
+| `NotifyResult`                         | `NotificationShowResult`        |
+| `ShareResult`                          | `ShareSendResult`               |
+| `ShareOrCopyResult`                    | `ShareSendOrCopyResult`         |
+| `SpeakResult`                          | `SpeechSpeakResult`             |
+| Native `ValidationResult`              | `ValidatorParseResult`          |
+| `RunInWorkerResult`                    | `WorkerRunResult`               |
 | `ScreenResult`, `ScreenValueResult<T>` | `ScreenRequestResult<T = void>` |
-| `CommandRunOutcome` | `CommandRunResult` |
-| `NotifyFailure` | `NotificationFailure` |
-| `SpeakFailure` | `SpeechFailure` |
-| `RunInWorkerFailure` | `WorkerRunFailure` |
+| `CommandRunOutcome`                    | `CommandRunResult`              |
+| `NotifyFailure`                        | `NotificationFailure`           |
+| `SpeakFailure`                         | `SpeechFailure`                 |
+| `RunInWorkerFailure`                   | `WorkerRunFailure`              |
 
 ## Theme contrast
 
@@ -816,138 +854,138 @@ their own rendered checks.
 Both the public name and group may change. Named compound subparts follow their renamed root;
 native HTML tags, ARIA strings and independent domain enums keep their platform/domain spelling.
 
-| Previous group/name | Current group/name |
-|---|---|
-| `forms/InputAddon` | `layout/InputAddonLayout` |
-| `forms/AddressForm` | `forms/AddressEditor` |
-| `forms/FileUpload` | `forms/FileUploadPicker` |
-| `forms/Legend` | `display/LegendText` |
-| `forms/Calendar` | `forms/CalendarPicker` |
-| `forms/Radio` | `forms/RadioInput` |
-| `forms/ChatComposer` | `forms/ChatComposerInput` |
-| `forms/LabeledInput` | `forms/LabeledField` |
-| `forms/FormErrorMessage` | `feedback/FieldErrorCallout` |
-| `forms/Wizard` | `forms/WizardForm` |
-| `forms/Listbox` | `forms/ListboxPicker` |
-| `forms/Checkbox` | `forms/CheckboxInput` |
-| `forms/Label` | `display/LabelText` |
-| `forms/Slider` | `forms/SliderInput` |
-| `forms/Stepper` | `display/StepperGroup` |
-| `forms/Combobox` | `forms/ComboboxPicker` |
-| `forms/RangeCalendar` | `forms/RangeCalendarPicker` |
-| `forms/ColorWheel` | `forms/ColorWheelInput` |
-| `forms/Editable` | `forms/EditableInput` |
-| `forms/ColorSwatch` | `display/ColorSwatchPreview` |
-| `forms/FormHelperText` | `display/FieldHelperText` |
-| `forms/PasswordStrength` | `feedback/PasswordStrengthCallout` |
-| `forms/Fieldset` | `layout/FieldsetLayout` |
-| `forms/Switch` | `forms/SwitchInput` |
-| `forms/Knob` | `forms/KnobInput` |
-| `forms/Select` | `forms/SelectPicker` |
-| `forms/CharacterCount` | `feedback/CharacterCountCallout` |
-| `forms/MultiSelect` | `forms/MultiSelectPicker` |
-| `forms/ColorSlider` | `forms/ColorSliderInput` |
-| `forms/EmojiSizeControl` | `forms/EmojiSizePicker` |
-| `forms/InputGroup` | `layout/InputGroup` |
-| `overlays/Backdrop` | `overlays/BackdropOverlay` |
-| `layout/Cluster` | `layout/ClusterLayout` |
-| `layout/Box` | `layout/BoxLayout` |
-| `layout/TwoColumn` | `layout/TwoColumnLayout` |
-| `layout/Center` | `layout/CenterLayout` |
-| `layout/AspectRatio` | `layout/AspectRatioLayout` |
-| `layout/ControlGroup` | `forms/ControlGroupField` |
-| `layout/Surface` | `layout/SurfaceLayout` |
-| `layout/Frame` | `layout/FrameLayout` |
-| `layout/Spacer` | `layout/SpacerLayout` |
-| `layout/HStack` | `layout/HStackLayout` |
-| `layout/Inline` | `layout/InlineLayout` |
-| `layout/Container` | `layout/ContainerLayout` |
-| `layout/ResizablePanels` | `layout/ResizablePanelsLayout` |
-| `layout/Divider` | `layout/DividerLayout` |
-| `layout/Stack` | `layout/StackLayout` |
-| `layout/Overlay` | `layout/AnchorLayout` |
-| `layout/Flex` | `layout/FlexLayout` |
-| `layout/PullToRefresh` | `layout/PullToRefreshLayout` |
-| `layout/VStack` | `layout/VStackLayout` |
-| `feedback/Skeleton` | `feedback/SkeletonState` |
-| `feedback/NotificationCenter` | `display/NotificationCenterGroup` |
-| `feedback/Tour` | `overlays/TourPopover` |
-| `feedback/OnboardingChecklist` | `display/OnboardingChecklistCard` |
-| `feedback/ProgressSteps` | `feedback/ProgressStepsIndicator` |
-| `feedback/LiveCursor` | `feedback/LiveCursorIndicator` |
-| `feedback/ProgressCircle` | `feedback/ProgressCircleIndicator` |
-| `actions/ToggleButtonGroup` | `forms/ToggleGroup` |
-| `actions/OptionTileGroup` | `forms/OptionTileGroupField` |
-| `actions/Fab` | `actions/FabButton` |
-| `actions/ToggleButton` | `forms/ToggleInput` |
-| `actions/OptionTile` | `forms/OptionTilePicker` |
-| `actions/SpeedDial` | `actions/SpeedDialGroup` |
-| `actions/Link` | `nav/LinkItem` |
-| `actions/SegmentedControl` | `forms/SegmentedPicker` |
-| `display/DataGrid` | `forms/DataGridEditor` |
-| `display/ScrollReveal` | `display/ScrollRevealGroup` |
-| `display/Tabs` | `display/TabsGroup` |
-| `display/KeyboardShortcut` | `display/KeyboardShortcutText` |
-| `display/Kbd` | `display/KbdText` |
-| `display/Tree` | `display/TreeViewer` |
-| `display/NotificationDot` | `display/NotificationIndicator` |
-| `display/MessageList` | `display/MessageGroup` |
-| `display/Tooltip` | `overlays/Tooltip` |
-| `display/ChatBubble` | `display/ChatBubbleCard` |
-| `display/SectionHeader` | `display/SectionHeading` |
-| `display/Highlight` | `display/HighlightText` |
-| `display/Quote` | `display/QuoteText` |
-| `display/MetricChip` | `display/MetricBadge` |
-| `display/Accordion` | `display/AccordionGroup` |
-| `display/AnnotationMarker` | `display/AnnotationBadge` |
-| `display/Separator` | `layout/SeparatorLayout` |
-| `display/ActivityFeed` | `display/ActivityTimeline` |
-| `display/DescriptionList` | `display/DescriptionGroup` |
-| `display/Mark` | `display/MarkText` |
-| `display/Code` | `display/CodeText` |
-| `display/Snippet` | `display/SnippetText` |
-| `display/NodeEditor` | `forms/NodeEditor` |
-| `display/Marquee` | `display/MarqueeGroup` |
-| `display/Image` | `display/ImagePreview` |
-| `display/Gantt` | `display/GanttTimeline` |
-| `display/CountUp` | `display/CountUpText` |
-| `display/Stat` | `display/StatCard` |
-| `display/AnimatedNumber` | `display/AnimatedNumberText` |
-| `display/Confetti` | `display/ConfettiOverlay` |
-| `display/Collapsible` | `display/CollapsibleGroup` |
-| `display/List` | `display/ListGroup` |
-| `display/CommentThread` | `display/CommentThreadGroup` |
-| `display/MetaInline` | `display/MetaInlineText` |
-| `display/Eyebrow` | `display/EyebrowText` |
-| `display/Typewriter` | `display/TypewriterText` |
-| `display/AudioWaveform` | `display/AudioWaveformPreview` |
-| `display/HeatmapCalendar` | `display/HeatmapCalendarGrid` |
-| `display/Tilt` | `layout/TiltLayout` |
-| `display/SwipeActions` | `layout/SwipeActionsLayout` |
-| `display/EventCalendar` | `display/EventCalendarViewer` |
-| `display/Sortable` | `forms/SortableGroup` |
-| `nav/CommandPalette` | `overlays/CommandPaletteModal` |
+| Previous group/name            | Current group/name                 |
+| ------------------------------ | ---------------------------------- |
+| `forms/InputAddon`             | `layout/InputAddonLayout`          |
+| `forms/AddressForm`            | `forms/AddressEditor`              |
+| `forms/FileUpload`             | `forms/FileUploadPicker`           |
+| `forms/Legend`                 | `display/LegendText`               |
+| `forms/Calendar`               | `forms/CalendarPicker`             |
+| `forms/Radio`                  | `forms/RadioInput`                 |
+| `forms/ChatComposer`           | `forms/ChatComposerInput`          |
+| `forms/LabeledInput`           | `forms/LabeledField`               |
+| `forms/FormErrorMessage`       | `feedback/FieldErrorCallout`       |
+| `forms/Wizard`                 | `forms/WizardForm`                 |
+| `forms/Listbox`                | `forms/ListboxPicker`              |
+| `forms/Checkbox`               | `forms/CheckboxInput`              |
+| `forms/Label`                  | `display/LabelText`                |
+| `forms/Slider`                 | `forms/SliderInput`                |
+| `forms/Stepper`                | `display/StepperGroup`             |
+| `forms/Combobox`               | `forms/ComboboxPicker`             |
+| `forms/RangeCalendar`          | `forms/RangeCalendarPicker`        |
+| `forms/ColorWheel`             | `forms/ColorWheelInput`            |
+| `forms/Editable`               | `forms/EditableInput`              |
+| `forms/ColorSwatch`            | `display/ColorSwatchPreview`       |
+| `forms/FormHelperText`         | `display/FieldHelperText`          |
+| `forms/PasswordStrength`       | `feedback/PasswordStrengthCallout` |
+| `forms/Fieldset`               | `layout/FieldsetLayout`            |
+| `forms/Switch`                 | `forms/SwitchInput`                |
+| `forms/Knob`                   | `forms/KnobInput`                  |
+| `forms/Select`                 | `forms/SelectPicker`               |
+| `forms/CharacterCount`         | `feedback/CharacterCountCallout`   |
+| `forms/MultiSelect`            | `forms/MultiSelectPicker`          |
+| `forms/ColorSlider`            | `forms/ColorSliderInput`           |
+| `forms/EmojiSizeControl`       | `forms/EmojiSizePicker`            |
+| `forms/InputGroup`             | `layout/InputGroup`                |
+| `overlays/Backdrop`            | `overlays/BackdropOverlay`         |
+| `layout/Cluster`               | `layout/ClusterLayout`             |
+| `layout/Box`                   | `layout/BoxLayout`                 |
+| `layout/TwoColumn`             | `layout/TwoColumnLayout`           |
+| `layout/Center`                | `layout/CenterLayout`              |
+| `layout/AspectRatio`           | `layout/AspectRatioLayout`         |
+| `layout/ControlGroup`          | `forms/ControlGroupField`          |
+| `layout/Surface`               | `layout/SurfaceLayout`             |
+| `layout/Frame`                 | `layout/FrameLayout`               |
+| `layout/Spacer`                | `layout/SpacerLayout`              |
+| `layout/HStack`                | `layout/HStackLayout`              |
+| `layout/Inline`                | `layout/InlineLayout`              |
+| `layout/Container`             | `layout/ContainerLayout`           |
+| `layout/ResizablePanels`       | `layout/ResizablePanelsLayout`     |
+| `layout/Divider`               | `layout/DividerLayout`             |
+| `layout/Stack`                 | `layout/StackLayout`               |
+| `layout/Overlay`               | `layout/AnchorLayout`              |
+| `layout/Flex`                  | `layout/FlexLayout`                |
+| `layout/PullToRefresh`         | `layout/PullToRefreshLayout`       |
+| `layout/VStack`                | `layout/VStackLayout`              |
+| `feedback/Skeleton`            | `feedback/SkeletonState`           |
+| `feedback/NotificationCenter`  | `display/NotificationCenterGroup`  |
+| `feedback/Tour`                | `overlays/TourPopover`             |
+| `feedback/OnboardingChecklist` | `display/OnboardingChecklistCard`  |
+| `feedback/ProgressSteps`       | `feedback/ProgressStepsIndicator`  |
+| `feedback/LiveCursor`          | `feedback/LiveCursorIndicator`     |
+| `feedback/ProgressCircle`      | `feedback/ProgressCircleIndicator` |
+| `actions/ToggleButtonGroup`    | `forms/ToggleGroup`                |
+| `actions/OptionTileGroup`      | `forms/OptionTileGroupField`       |
+| `actions/Fab`                  | `actions/FabButton`                |
+| `actions/ToggleButton`         | `forms/ToggleInput`                |
+| `actions/OptionTile`           | `forms/OptionTilePicker`           |
+| `actions/SpeedDial`            | `actions/SpeedDialGroup`           |
+| `actions/Link`                 | `nav/LinkItem`                     |
+| `actions/SegmentedControl`     | `forms/SegmentedPicker`            |
+| `display/DataGrid`             | `forms/DataGridEditor`             |
+| `display/ScrollReveal`         | `display/ScrollRevealGroup`        |
+| `display/Tabs`                 | `display/TabsGroup`                |
+| `display/KeyboardShortcut`     | `display/KeyboardShortcutText`     |
+| `display/Kbd`                  | `display/KbdText`                  |
+| `display/Tree`                 | `display/TreeViewer`               |
+| `display/NotificationDot`      | `display/NotificationIndicator`    |
+| `display/MessageList`          | `display/MessageGroup`             |
+| `display/Tooltip`              | `overlays/Tooltip`                 |
+| `display/ChatBubble`           | `display/ChatBubbleCard`           |
+| `display/SectionHeader`        | `display/SectionHeading`           |
+| `display/Highlight`            | `display/HighlightText`            |
+| `display/Quote`                | `display/QuoteText`                |
+| `display/MetricChip`           | `display/MetricBadge`              |
+| `display/Accordion`            | `display/AccordionGroup`           |
+| `display/AnnotationMarker`     | `display/AnnotationBadge`          |
+| `display/Separator`            | `layout/SeparatorLayout`           |
+| `display/ActivityFeed`         | `display/ActivityTimeline`         |
+| `display/DescriptionList`      | `display/DescriptionGroup`         |
+| `display/Mark`                 | `display/MarkText`                 |
+| `display/Code`                 | `display/CodeText`                 |
+| `display/Snippet`              | `display/SnippetText`              |
+| `display/NodeEditor`           | `forms/NodeEditor`                 |
+| `display/Marquee`              | `display/MarqueeGroup`             |
+| `display/Image`                | `display/ImagePreview`             |
+| `display/Gantt`                | `display/GanttTimeline`            |
+| `display/CountUp`              | `display/CountUpText`              |
+| `display/Stat`                 | `display/StatCard`                 |
+| `display/AnimatedNumber`       | `display/AnimatedNumberText`       |
+| `display/Confetti`             | `display/ConfettiOverlay`          |
+| `display/Collapsible`          | `display/CollapsibleGroup`         |
+| `display/List`                 | `display/ListGroup`                |
+| `display/CommentThread`        | `display/CommentThreadGroup`       |
+| `display/MetaInline`           | `display/MetaInlineText`           |
+| `display/Eyebrow`              | `display/EyebrowText`              |
+| `display/Typewriter`           | `display/TypewriterText`           |
+| `display/AudioWaveform`        | `display/AudioWaveformPreview`     |
+| `display/HeatmapCalendar`      | `display/HeatmapCalendarGrid`      |
+| `display/Tilt`                 | `layout/TiltLayout`                |
+| `display/SwipeActions`         | `layout/SwipeActionsLayout`        |
+| `display/EventCalendar`        | `display/EventCalendarViewer`      |
+| `display/Sortable`             | `forms/SortableGroup`              |
+| `nav/CommandPalette`           | `overlays/CommandPaletteModal`     |
 
 ## Core optimization corrections
 
 This batch corrects beta APIs without compatibility aliases. There are no production consumers.
 
-| API | Current contract |
-| --- | --- |
-| `ExactNumber` instance methods | Methods use their receiver. Use `values.map(value => value.toString())`, not a detached method reference. Values remain frozen and comparisons/arithmetic remain exact. |
-| `ExactNumber` transport | Native `structuredClone`, worker messages and IndexedDB structured cloning reject exact values. Use `LosslessJson` text to retain numeric tokens; ordinary JSON stringifies exact values as strings. |
-| Generic value equality | Direct exact numeric values compare numerically. Shallow comparison of containing objects still compares their property values by identity. |
-| `buildTree` | Each input produces one node. Duplicate IDs resolve children to the first matching owner; cycles are exposed as roots instead of recursing forever. |
-| `mapTree` | Cyclic node graphs throw `TypeError`; arbitrarily deep acyclic trees use iterative traversal. |
-| `maskString` visibility | Only nonnegative integer counts are valid. Invalid counts mask the whole string instead of exposing it. |
-| `slugify` separator | A literal string, including empty strings and replacement/regex metacharacters. |
-| `provideLocale` messages | A function is a translator value. Use a ref/computed for a changing translator; a getter returning another translator is not interpreted implicitly. |
-| `QueryProvider.client` | Captured for the provider subtree lifetime. Remount the provider to switch clients. |
-| `usePolling` | Accepts a direct callback or a ref holding one. Reactive indirection can use `usePolling(() => currentCallback.value())`. |
-| `MaxBreakpoints` | Removed. Every entry in the supplied scale receives a listener. |
-| Upload queue removal/clear | Abort requests immediately, but occupied slots remain until transports settle. Custom transports must honor their `AbortSignal`. |
-| Form dirty state | Files/Blobs compare by identity; matching metadata does not establish matching bytes. |
-| Theme enumeration | `ThemeCatalog` exposes lightweight declared metadata; `getTheme` generates only the requested candidate. Iterating `THEMES` still materializes all entries. |
+| API                            | Current contract                                                                                                                                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ExactNumber` instance methods | Methods use their receiver. Use `values.map(value => value.toString())`, not a detached method reference. Values remain frozen and comparisons/arithmetic remain exact.                              |
+| `ExactNumber` transport        | Native `structuredClone`, worker messages and IndexedDB structured cloning reject exact values. Use `LosslessJson` text to retain numeric tokens; ordinary JSON stringifies exact values as strings. |
+| Generic value equality         | Direct exact numeric values compare numerically. Shallow comparison of containing objects still compares their property values by identity.                                                          |
+| `buildTree`                    | Each input produces one node. Duplicate IDs resolve children to the first matching owner; cycles are exposed as roots instead of recursing forever.                                                  |
+| `mapTree`                      | Cyclic node graphs throw `TypeError`; arbitrarily deep acyclic trees use iterative traversal.                                                                                                        |
+| `maskString` visibility        | Only nonnegative integer counts are valid. Invalid counts mask the whole string instead of exposing it.                                                                                              |
+| `slugify` separator            | A literal string, including empty strings and replacement/regex metacharacters.                                                                                                                      |
+| `provideLocale` messages       | A function is a translator value. Use a ref/computed for a changing translator; a getter returning another translator is not interpreted implicitly.                                                 |
+| `QueryProvider.client`         | Captured for the provider subtree lifetime. Remount the provider to switch clients.                                                                                                                  |
+| `usePolling`                   | Accepts a direct callback or a ref holding one. Reactive indirection can use `usePolling(() => currentCallback.value())`.                                                                            |
+| `MaxBreakpoints`               | Removed. Every entry in the supplied scale receives a listener.                                                                                                                                      |
+| Upload queue removal/clear     | Abort requests immediately, but occupied slots remain until transports settle. Custom transports must honor their `AbortSignal`.                                                                     |
+| Form dirty state               | Files/Blobs compare by identity; matching metadata does not establish matching bytes.                                                                                                                |
+| Theme enumeration              | `ThemeCatalog` exposes lightweight declared metadata; `getTheme` generates only the requested candidate. Iterating `THEMES` still materializes all entries.                                          |
 
 The three legacy React apps received app-only corrections. The React library API is unchanged by this optimization batch.
 

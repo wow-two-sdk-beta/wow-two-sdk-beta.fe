@@ -67,6 +67,7 @@ export interface ListboxPickerProps {
 </script>
 
 <script setup lang="ts">
+import { useFieldWiring } from '../UseFieldWiring';
 import { DomOrderExtensions } from '../../../foundation/dom';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, onBeforeUnmount, onMounted, provide, ref, useAttrs, useTemplateRef, watch } from 'vue';
@@ -112,6 +113,7 @@ defineSlots<{
 
 const attrs = useAttrs();
 const field = useFormControl();
+const wiring = useFieldWiring();
 const finalDisabled = computed(() => props.isDisabled ?? field?.isDisabled ?? false);
 const finalReadOnly = computed(() => props.isReadOnly ?? field?.isReadOnly ?? false);
 const inactive = computed(() => finalDisabled.value || finalReadOnly.value);
@@ -365,6 +367,11 @@ const formResetRevision = useNativeFormReset(formResetAnchor, () => {
     :key="formResetRevision"
     ref="root"
     role="listbox"
+    :id="wiring?.id"
+    :aria-labelledby="attrs['aria-label'] ? undefined : wiring?.labelledBy"
+    :aria-describedby="wiring?.describedBy"
+    :aria-invalid="wiring?.isInvalid || undefined"
+    :aria-required="wiring?.isRequired || undefined"
     :tabindex="listTabIndex"
     :aria-multiselectable="isMultiple || undefined"
     :aria-activedescendant="activeId ?? undefined"

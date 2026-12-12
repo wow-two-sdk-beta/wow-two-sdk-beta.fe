@@ -43,6 +43,7 @@ export interface RangeCalendarPickerProps {
 </script>
 
 <script setup lang="ts">
+import { useFieldWiring } from '../UseFieldWiring';
 import { useFormControl } from '../../../foundation/primitives';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, ref, useAttrs, useTemplateRef } from 'vue';
@@ -82,6 +83,7 @@ const emit = defineEmits<{
 
 const attrs = useAttrs();
 const field = useFormControl();
+const wiring = useFieldWiring();
 const inactive = computed(
   () =>
     (disabledFlag.value ?? props.disabled ?? field?.isDisabled ?? false) ||
@@ -214,7 +216,17 @@ const formResetRevision = useNativeFormReset(formResetAnchor, () => {
 </script>
 
 <template>
-  <div :key="formResetRevision" ref="root" :class="rootClass" v-bind="passthroughAttrs">
+  <div
+    :key="formResetRevision"
+    ref="root"
+    :role="wiring ? 'group' : undefined"
+    :id="wiring?.id"
+    :aria-labelledby="wiring?.labelledBy"
+    :aria-describedby="wiring?.describedBy"
+    :data-invalid="wiring?.isInvalid || undefined"
+    :class="rootClass"
+    v-bind="passthroughAttrs"
+  >
     <MonthGrid
       :view-month="viewMonth"
       @update:viewMonth="setViewMonth"

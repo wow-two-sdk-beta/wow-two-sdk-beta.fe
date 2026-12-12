@@ -59,3 +59,7 @@ None declared.
 `readonly` inherits Field context and blocks typing, native changes and picker actions. Disabled native mirrors are omitted from submission; read-only values remain included. `form` reaches the named mirror. Calendar/display labels follow LocaleProvider unless explicitly overridden; canonical typed and wire formats remain stable.
 
 Native input attributes and event listeners (including `name`, `form`, `autocomplete`, `onBlur`, `onInput` and keyboard/composition/clipboard events) are represented in the public props type. They remain fallthrough attrs at runtime. Canonical model value, visual size, fixed native type and declared Temporal bounds retain component ownership. Autocomplete accepts its native extensible token string.
+
+## Behavior
+
+- A blur or Enter commits the typed text: unchanged text, or text equal to the model, emits nothing. Text that is not a valid date, or is outside `min` and `max`, stays in the field, sets `aria-invalid` and emits `invalid(draft)`; editing clears the mark. Typed text is ISO (`YYYY-MM-DD`); locale spellings are not parsed. `isNative`: a half-typed value (`badInput`) is left to the reader, a cleared required field emits `null`, and custom, range and step validity never rewrite the value.

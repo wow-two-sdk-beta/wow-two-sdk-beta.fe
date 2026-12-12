@@ -57,6 +57,7 @@ export interface ToggleInputProps
 </script>
 
 <script setup lang="ts">
+import { useFieldWiring } from '../UseFieldWiring';
 import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, inject, useAttrs } from 'vue';
@@ -129,6 +130,8 @@ const inactive = computed(
 
 /* Present only inside a `ToggleGroup`; standalone toggles own their state. */
 const group = inject(ToggleGroupKey, null);
+/* A grouped item is one of several buttons: the field's id and description belong to the group, not to each item. */
+const wiring = group ? undefined : useFieldWiring();
 
 const pressedCtl = useControlled<boolean>({
   /* Inside a group the selection lives on the group, which makes the item controlled — the same
@@ -213,6 +216,9 @@ const formResetRevision = useNativeFormReset(formResetAnchor, () => {
     :value="value"
     :aria-pressed="pressed"
     :aria-disabled="inactive || undefined"
+    :id="wiring?.id"
+    :aria-describedby="wiring?.describedBy"
+    :data-invalid="wiring?.isInvalid || undefined"
     :aria-label="resolvedAriaLabel"
     :data-pressed="pressed && !skeleton.isSkeleton.value ? 'true' : 'false'"
     :data-skeleton="skeleton.isSkeleton.value || undefined"

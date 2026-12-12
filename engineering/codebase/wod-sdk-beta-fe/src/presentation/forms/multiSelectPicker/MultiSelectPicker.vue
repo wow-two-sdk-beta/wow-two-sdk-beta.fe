@@ -39,6 +39,7 @@ export interface MultiSelectPickerProps {
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
 import { computed, provide, ref } from 'vue';
@@ -77,6 +78,8 @@ const emit = defineEmits<{
 
 /* `field` is a live-getter object — read fields off it, never destructure. */
 const field = useFormControl();
+/* The trigger or input carries the field's id; the panel it opens must not repeat it. */
+claimFieldWiring();
 
 const finalDisabled = computed(() => props.isDisabled ?? field?.isDisabled ?? false);
 const finalReadOnly = computed(() => props.isReadOnly ?? field?.isReadOnly ?? false);

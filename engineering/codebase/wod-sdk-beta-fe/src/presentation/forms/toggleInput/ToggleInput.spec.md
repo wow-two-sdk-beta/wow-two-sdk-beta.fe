@@ -14,6 +14,8 @@ Public import: `import { ToggleInput } from '@wod-sdk-beta/fe/presentation/forms
 - The committed state uses the shared controlled-state helper: supplied controlled state is read from props; user changes report intent. The default seeds uncontrolled state. External prop updates do not themselves emit user changes.
 - Automatic attribute inheritance is disabled; the source explicitly forwards and merges supported fallthrough attributes.
 
+- Inside a `Field` (and outside a `ToggleGroup`) the button takes the field's id and `aria-describedby`, and carries `data-invalid` while the field has an error (`aria-invalid` is not allowed on a toggle button; the error text reaches the reader through the description).
+
 ## Props
 
 Inherited contracts: `extends /* @vue-ignore */ ToggleInputAttributes, /* @vue-ignore */ Omit<ToggleInputVariants, 'variant' | 'tone'>`. These members remain part of the component surface.

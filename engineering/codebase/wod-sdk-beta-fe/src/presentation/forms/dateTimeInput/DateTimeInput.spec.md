@@ -65,3 +65,7 @@ None declared.
 Minute steps must be integer values from 1 through 60; invalid steps use the default five-minute interval. Native time steps use the same interval in seconds. Boundary and current minutes remain selectable even when off-step. Time selection enforces `min`/`max`; date-time selection clamps a newly picked boundary day to its valid time window. Invalid typed values revert without an update.
 
 Native input attributes and event listeners (including `name`, `form`, `autocomplete`, `onBlur`, `onInput` and keyboard/composition/clipboard events) are represented in the public props type. They remain fallthrough attrs at runtime. Canonical model value, visual size, fixed native type and declared Temporal bounds retain component ownership. Autocomplete accepts its native extensible token string.
+
+## Behavior
+
+- A blur or Enter commits the typed text: unchanged text, or a date and time equal to the model, emits nothing, so a value with seconds survives a tab through the field. Text that does not parse, or is outside `min` and `max`, stays in the field, sets `aria-invalid` and emits `invalid(draft)`; editing clears the mark. A value with seconds shows as `YYYY-MM-DD HH:MM:SS`. `isNative`: a half-typed value (`badInput`) is left to the reader, and custom, range and step validity never rewrite the value.

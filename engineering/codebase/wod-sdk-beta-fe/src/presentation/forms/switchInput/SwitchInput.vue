@@ -122,8 +122,12 @@ const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.
 const finalReadOnly = computed(() => props.isReadOnly ?? props.readonly ?? ctx?.isReadOnly ?? false);
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
 const isInvalid = computed(() => ctx?.isInvalid || undefined);
+/* The field's helper and error ids join the consumer's own `aria-describedby`. */
+const describedBy = computed(
+  () => [attrs['aria-describedby'] as string | undefined, ctx?.describedBy].filter(Boolean).join(' ') || undefined,
+);
 
-const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'checked']);
+const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'checked', 'aria-describedby']);
 const passthroughAttrs = computed(() =>
   Object.fromEntries(Object.entries(attrs).filter(([key]) => !OwnedAttributes.has(key))),
 );
@@ -176,6 +180,7 @@ defineExpose({ el: input });
       :required="finalRequired"
       :checked="isChecked"
       :aria-invalid="isInvalid"
+      :aria-describedby="describedBy"
       class="peer absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed pointer-coarse:top-1/2 pointer-coarse:left-1/2 pointer-coarse:size-11 pointer-coarse:-translate-1/2"
       v-bind="passthroughAttrs"
       @change="onChange"

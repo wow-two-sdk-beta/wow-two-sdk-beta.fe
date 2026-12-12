@@ -75,7 +75,7 @@ const componentProps = withDefaults(defineProps<CountryPickerProps>(), {
   size: undefined,
   isDisabled: false,
   isReadOnly: false,
-  isInvalid: false,
+  isInvalid: undefined,
   isClearable: false,
   name: undefined,
 });

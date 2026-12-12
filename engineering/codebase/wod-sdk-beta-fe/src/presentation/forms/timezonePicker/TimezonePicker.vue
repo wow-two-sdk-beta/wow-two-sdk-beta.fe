@@ -110,7 +110,7 @@ const componentProps = withDefaults(defineProps<TimezonePickerProps>(), {
   size: undefined,
   isDisabled: false,
   isReadOnly: false,
-  isInvalid: false,
+  isInvalid: undefined,
   isClearable: false,
   name: undefined,
 });

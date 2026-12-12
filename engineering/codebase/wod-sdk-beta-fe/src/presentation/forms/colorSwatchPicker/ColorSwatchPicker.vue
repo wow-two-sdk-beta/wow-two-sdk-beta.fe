@@ -136,6 +136,7 @@ const formResetRevision = useNativeFormReset(formResetAnchor, () => {
     :id="groupId"
     :aria-labelledby="labelledBy"
     :aria-describedby="describedBy"
+    :data-invalid="field?.isInvalid || undefined"
     :data-readonly="readOnlyGroup || undefined"
     :class="rootClass"
     v-bind="passthroughAttrs"

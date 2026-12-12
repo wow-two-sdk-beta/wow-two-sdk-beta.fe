@@ -32,7 +32,7 @@ Public import: `import { CountryPicker } from '@wod-sdk-beta/fe/presentation/for
 | `size`              | `SelectPickerSize`      | no       | —                        | The trigger size.                                                                  |
 | `isDisabled`        | `boolean`               | no       | `false`                  | Blocks interaction.                                                                |
 | `isReadOnly`        | `boolean`               | no       | `false`                  | Keeps the value but blocks changes.                                                |
-| `isInvalid`         | `boolean`               | no       | `false`                  | Styles the trigger as invalid.                                                     |
+| `isInvalid`         | `boolean`               | no       | `undefined`                  | Styles the trigger as invalid; follows the surrounding `Field` error when unset.                                                     |
 | `isClearable`       | `boolean`               | no       | `false`                  | Offers a clear button while a country is picked.                                   |
 | `name`              | `string`                | no       | —                        | The hidden input name that submits the code.                                       |
 

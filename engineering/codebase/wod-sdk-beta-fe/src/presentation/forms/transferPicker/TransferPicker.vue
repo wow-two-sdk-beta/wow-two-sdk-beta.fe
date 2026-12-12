@@ -52,6 +52,7 @@ const MoveButtonClass =
 </script>
 
 <script setup lang="ts" generic="K">
+import { useFieldWiring } from '../UseFieldWiring';
 import { computed, ref, useAttrs, type Ref } from 'vue';
 import type { ClassValue } from 'clsx';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-vue-next';
@@ -94,6 +95,7 @@ const emit = defineEmits<{
 const attrs = useAttrs();
 const locale = useLocale();
 const field = useFormControl();
+const wiring = useFieldWiring();
 const sourceHeadingId = useId('transfer-source');
 const targetHeadingId = useId('transfer-target');
 
@@ -191,7 +193,15 @@ const searchClass = inputBaseVariants({ size: 'sm' });
 </script>
 
 <template>
-  <div v-bind="rest" role="group" :aria-labelledby="field?.labelledBy" :class="rootClass">
+  <div
+    :id="wiring?.id"
+    :aria-describedby="wiring?.describedBy"
+    :data-invalid="wiring?.isInvalid || undefined"
+    v-bind="rest"
+    role="group"
+    :aria-labelledby="field?.labelledBy"
+    :class="rootClass"
+  >
     <template v-for="(panel, position) in sides" :key="panel.side">
       <div v-if="position === 1" class="flex flex-col items-center justify-center gap-1.5">
         <button

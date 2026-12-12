@@ -39,6 +39,7 @@ export interface EmojiPickerProps {
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useLocaleDefaults, useLocale } from '../../../foundation/i18n';
 import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
@@ -67,6 +68,9 @@ import {
    Recents are read through the injected `storage` broker. Size is a separate concern — compose
    `EmojiSizePicker` (passing `entry.glyph`) when a host needs a per-emoji scale. */
 defineOptions({ name: 'EmojiPicker' });
+
+/* The field's id belongs to the picker as a whole, not to each toggle it renders. */
+claimFieldWiring();
 
 const inputProps = withDefaults(defineProps<EmojiPickerProps>(), {
   categoryNavVariant: CategoryNavVariantValue.Strip,

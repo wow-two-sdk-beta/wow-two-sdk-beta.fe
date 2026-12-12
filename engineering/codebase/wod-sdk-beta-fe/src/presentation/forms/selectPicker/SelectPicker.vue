@@ -62,6 +62,7 @@ export interface SelectPickerProps<K, V = K> {
 </script>
 
 <script setup lang="ts" generic="K, V = K">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { useLocaleDefaults } from '../../../foundation/i18n';
 import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
@@ -123,6 +124,8 @@ const emit = defineEmits<{
 
 /* `field` is a live-getter object — read fields off it, never destructure. */
 const field = useFormControl();
+/* The trigger or input carries the field's id; the panel it opens must not repeat it. */
+claimFieldWiring();
 
 const finalDisabled = computed(() => props.isDisabled ?? field?.isDisabled ?? false);
 const finalReadOnly = computed(() => props.isReadOnly ?? field?.isReadOnly ?? false);

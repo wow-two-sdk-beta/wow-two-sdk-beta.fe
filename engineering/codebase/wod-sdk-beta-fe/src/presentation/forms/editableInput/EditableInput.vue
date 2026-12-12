@@ -36,6 +36,7 @@ export interface EditableInputProps {
 </script>
 
 <script setup lang="ts">
+import { useFieldWiring } from '../UseFieldWiring';
 import { useLocaleDefaults } from '../../../foundation/i18n';
 import { useTemplateRef } from 'vue';
 import { useNativeFormReset } from '../UseNativeFormReset';
@@ -86,6 +87,7 @@ const emit = defineEmits<{
 
 const attrs = useAttrs();
 const field = useFormControl();
+const wiring = useFieldWiring();
 const finalDisabled = computed(() => props.isDisabled ?? field?.isDisabled ?? false);
 const finalReadOnly = computed(() => props.isReadOnly ?? field?.isReadOnly ?? false);
 const inactive = computed(() => finalDisabled.value || finalReadOnly.value);
@@ -189,7 +191,16 @@ const formResetRevision = useNativeFormReset(formResetAnchor, () => {
 </script>
 
 <template>
-  <div :key="formResetRevision" :class="rootClass" v-bind="passthroughAttrs">
+  <div
+    :key="formResetRevision"
+    :role="wiring ? 'group' : undefined"
+    :id="wiring?.id"
+    :aria-labelledby="wiring?.labelledBy"
+    :aria-describedby="wiring?.describedBy"
+    :data-invalid="wiring?.isInvalid || undefined"
+    :class="rootClass"
+    v-bind="passthroughAttrs"
+  >
     <slot />
     <input
       v-if="name"

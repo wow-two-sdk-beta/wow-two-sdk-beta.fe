@@ -33,6 +33,7 @@ export interface OptionTilePickerProps extends /* @vue-ignore */ Omit<
 </script>
 
 <script setup lang="ts">
+import { claimFieldWiring } from '../UseFieldWiring';
 import { computed, useAttrs } from 'vue';
 import type { ClassValue } from 'clsx';
 import { cn, ColorTone as ColorToneValue } from '../../../foundation/styles';
@@ -45,6 +46,9 @@ import { optionTileVariants } from './OptionTilePicker.variants';
    forwarded onto `ToggleInput` by hand. */
 /** Renders one square, icon-only tile of a single-select preset grid, washed with tone while active. */
 defineOptions({ name: 'OptionTilePicker', inheritAttrs: false });
+
+/* The field's id belongs to the picker as a whole, not to each toggle it renders. */
+claimFieldWiring();
 
 /* `onSelect` became the `select` emit; the React prop was required, which an emit cannot express.
    `children` has no prop counterpart — the tile's icon, glyph, or swatch is the default slot. */

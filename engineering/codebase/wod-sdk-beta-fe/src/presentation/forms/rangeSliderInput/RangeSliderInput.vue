@@ -366,6 +366,7 @@ defineExpose({ el: root });
     :aria-labelledby="ctx?.labelledBy"
     :aria-describedby="ctx?.describedBy"
     :aria-disabled="disabled || undefined"
+    :data-invalid="ctx?.isInvalid || undefined"
     :data-disabled="disabled ? '' : undefined"
     :data-readonly="readOnly ? '' : undefined"
     :class="rootClass"
