@@ -370,7 +370,7 @@ const shell = useTemplateRef<InstanceType<typeof AppShell>>('shell');
 const header = useTemplateRef<InstanceType<typeof AppShellHeader>>('header');
 const main = useTemplateRef<InstanceType<typeof AppShellMain>>('main');
 
-/* The real viewport from the first client render; the server, with none to ask, renders the mobile-first phone. */
+/* The server and the first client render hold the mobile-first phone; mount reads the real viewport pre-paint. */
 const isViewportPhone = useBreakpointBelow(TailwindBreakpoints, 'md');
 const isViewportDesktop = useBreakpointUp(TailwindBreakpoints, 'lg');
 

@@ -215,8 +215,10 @@ describe('AppFrame first frame', () => {
       }),
     );
 
-    // Nothing awaited yet: this is what the first render drew, before any update.
-    expect(rail).toEqual([true]);
+    // Mount reads the viewport in a microtask, before any paint: this is the first frame the user sees.
+    await nextTick();
+    expect(rail.length).toBeGreaterThan(0);
+    expect(rail.every(Boolean)).toBe(true);
     expect(root().hasAttribute('data-rail')).toBe(true);
     expect(root().style.getPropertyValue('--frame-sidebar-size')).toBe('var(--frame-rail-width)');
     expect(root().className).not.toContain(SidebarTransition);

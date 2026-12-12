@@ -36,5 +36,5 @@ export {
   provideDeviceTargets,
 } from './hooks/UseDeviceClass';
 
-export { useMediaQuery } from './hooks/UseMediaQuery';
+export { useMediaQuery, type MediaQueryOptions } from './hooks/UseMediaQuery';
 export * from './hooks/UseReducedMotion';

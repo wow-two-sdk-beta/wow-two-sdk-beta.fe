@@ -66,8 +66,9 @@ Public import: `import { AppFrame } from '@wod-sdk-beta/fe/presentation/layout';
   `.navigationLabel` (`Navigation`). `versionLabel`, `versionUpdateLabel`, `trailLabel` and `skipToContentLabel`
   override the badge's, the breadcrumb's and the skip link's own localized strings, so an app without a
   `LocaleProvider` passes every string as a prop.
-- The first client render takes the viewport and the stored collapse, so a collapsed sidebar starts as the rail. The
-  server, with no viewport, renders the phone layout, which a server-rendered app's hydration can differ from.
+- The server and the first client render hold the mobile-first phone layout, so hydration matches; mount then reads the
+  viewport and the stored collapse and re-renders before the first paint, so a collapsed sidebar is the rail on the
+  first frame the user sees.
 - The sidebar and brand transitions arm after the first paint, when the root carries `data-ready`; a change before
   that settles at once.
 - The phone layout follows `isPhone` when given, else the device class an app root provided with

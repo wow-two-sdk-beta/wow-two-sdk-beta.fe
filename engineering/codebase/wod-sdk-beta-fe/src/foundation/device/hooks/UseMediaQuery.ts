@@ -10,10 +10,13 @@ export function subscribeMediaQuery(query: string, onChange: (matches: boolean) 
   return () => list.removeEventListener('change', listener);
 }
 
-/** @internal The query's answer now; `false` without a `window` to ask. */
-function matchesNow(query: string): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-  return window.matchMedia(query).matches;
+/** Tunes how a media-query hook starts before the browser can answer. */
+export interface MediaQueryOptions {
+  /**
+   * The answer on the server and in the first client render, before mount reads the browser's; defaults to `false`.
+   * Pass the value the server renders for your audience (`true` for a desktop-first layout) so hydration matches.
+   */
+  readonly initialValue?: boolean;
 }
 
 /**
@@ -21,12 +24,17 @@ function matchesNow(query: string): boolean {
  * `'(min-width: 768px)'` or `'(prefers-reduced-motion: reduce)'`, or a ref /
  * getter when the query itself changes.
  *
- * The ref holds the browser's answer from setup on, and `false` on the server, so a server-rendered tree that
- * branches on it can differ from its first client render. It follows changes from mount until its scope is disposed.
+ * SSR-safe: the ref holds `options.initialValue` (default `false`) on the server and through the first client render,
+ * so a server-rendered tree that branches on it hydrates cleanly; mount then reads the browser's answer and follows
+ * changes until its scope is disposed. Every device hook built on it follows the same rule.
  */
-export function useMediaQuery(query: MaybeRefOrGetter<string>): Readonly<ShallowRef<boolean>> {
-  const matches = shallowRef(matchesNow(toValue(query)));
+export function useMediaQuery(
+  query: MaybeRefOrGetter<string>,
+  options?: MediaQueryOptions,
+): Readonly<ShallowRef<boolean>> {
+  const matches = shallowRef(options?.initialValue ?? false);
 
+  let mounted = false;
   let dispose: (() => void) | undefined;
   function unsubscribe(): void {
     dispose?.();
@@ -34,14 +42,21 @@ export function useMediaQuery(query: MaybeRefOrGetter<string>): Readonly<Shallow
   }
   function subscribe(): void {
     unsubscribe();
+    if (!mounted) return;
     dispose = subscribeMediaQuery(toValue(query), (value) => {
       matches.value = value;
     });
   }
-  onMounted(subscribe);
+  onMounted(() => {
+    mounted = true;
+    subscribe();
+  });
   // A changed query is a new subscription; `subscribe` drops the old listener first.
   watch(() => toValue(query), subscribe);
-  onScopeDispose(unsubscribe);
+  onScopeDispose(() => {
+    mounted = false;
+    unsubscribe();
+  });
 
   return matches;
 }

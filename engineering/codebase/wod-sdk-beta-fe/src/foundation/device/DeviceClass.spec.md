@@ -61,7 +61,8 @@ and a component would add a slot wrapper and an SFC for what one setup call does
 ## SSR
 
 On the server and until mount the class reads **`desktop`**. `isShortHeight` and `isCoarsePointer` read `false` on the
-server and the browser's answer from setup on the client. The attribute is absent until mount, so write attribute
+server and in the first client render, then the browser's answer from mount on. Every `useMediaQuery` hook follows that
+rule; its `initialValue` option sets the server answer when `false` is the wrong guess. The attribute is absent until mount, so write attribute
 selectors as overrides of an unattributed base layout.
 
 ## Class-keyed CSS
