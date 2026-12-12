@@ -47,7 +47,9 @@ describe('request bodies', () => {
 describe('query values', () => {
   it('writes a Date as an ISO instant and rejects an object', async () => {
     const { client, last } = recorder();
-    await client.get('/x', { query: { from: new Date('2026-12-12T10:00:00.000Z'), tags: ['a', 'b'], skip: undefined } });
+    await client.get('/x', {
+      query: { from: new Date('2026-12-12T10:00:00.000Z'), tags: ['a', 'b'], skip: undefined },
+    });
     expect(last().url).toBe('/x?from=2026-12-12T10%3A00%3A00.000Z&tags=a&tags=b');
     await expect(client.get('/x', { query: { filter: { a: 1 } } })).rejects.toThrow(TypeError);
   });

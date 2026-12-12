@@ -26,8 +26,12 @@ describe('ApiFailureFactory type mapping', () => {
   });
 
   it.each([400, 422])('maps %i with field errors to validation, with or without a list', (status) => {
-    expect(ApiFailureFactory.create('http', respond(status), { errors: { name: ['Required'] } }).type).toBe('validation');
-    expect(ApiFailureFactory.create('http', respond(status), { errors: [{ property: 'name' }] }).type).toBe('validation');
+    expect(ApiFailureFactory.create('http', respond(status), { errors: { name: ['Required'] } }).type).toBe(
+      'validation',
+    );
+    expect(ApiFailureFactory.create('http', respond(status), { errors: [{ property: 'name' }] }).type).toBe(
+      'validation',
+    );
   });
 
   it('keeps 400 and 422 without field errors unexpected', () => {
