@@ -83,7 +83,7 @@ describe('TimeInput — popover by default, native only on request', () => {
     wrapper.unmount();
   });
 
-  it('reverts an unparseable draft to the committed value', async () => {
+  it('keeps an unparseable draft, marks it invalid and emits `invalid`', async () => {
     const wrapper = mount(TimeInput, {
       props: { modelValue: Temporal.PlainTime.from('08:15') },
     });
@@ -93,7 +93,13 @@ describe('TimeInput — popover by default, native only on request', () => {
     await input.trigger('blur');
     await nextTick();
 
-    expect((input.element as HTMLInputElement).value, 'draft did not revert').toBe('08:15');
+    expect((input.element as HTMLInputElement).value, 'the typed text was discarded').toBe('not a time');
+    expect(input.attributes('aria-invalid'), 'the draft is not marked invalid').toBe('true');
+    expect(wrapper.emitted('invalid')?.at(-1)).toEqual(['not a time']);
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+
+    await input.setValue('09:30');
+    expect(input.attributes('aria-invalid'), 'editing did not clear the invalid mark').toBeUndefined();
 
     wrapper.unmount();
   });
@@ -136,7 +142,7 @@ describe('DateInput — popover by default, native only on request', () => {
     wrapper.unmount();
   });
 
-  it('commits a typed ISO date and reverts anything else', async () => {
+  it('commits a typed ISO date and keeps anything else as an invalid draft', async () => {
     const seen: Array<Temporal.PlainDate | null> = [];
     const wrapper = mount(DateInput, {
       props: {
@@ -154,7 +160,10 @@ describe('DateInput — popover by default, native only on request', () => {
     await input.setValue('04/03/2026');
     await input.trigger('blur');
     await nextTick();
-    expect((input.element as HTMLInputElement).value, 'draft did not revert').toBe('2026-03-04');
+    expect((input.element as HTMLInputElement).value, 'the typed text was discarded').toBe('04/03/2026');
+    expect(input.attributes('aria-invalid'), 'the draft is not marked invalid').toBe('true');
+    expect(wrapper.emitted('invalid')?.at(-1)).toEqual(['04/03/2026']);
+    expect(seen.at(-1)?.toString(), 'an invalid draft changed the model').toBe('2026-07-19');
 
     wrapper.unmount();
   });

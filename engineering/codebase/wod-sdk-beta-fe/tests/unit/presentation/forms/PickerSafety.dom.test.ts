@@ -76,7 +76,9 @@ describe('bounded temporal controls', () => {
       await wrapper.get('input[type=text]').setValue(value);
       await wrapper.get('input[type=text]').trigger('blur');
       expect(wrapper.emitted('update:modelValue')).toBeUndefined();
-      expect((wrapper.get('input[type=text]').element as HTMLInputElement).value).toBe('');
+      expect(wrapper.emitted('invalid')?.at(-1)).toEqual([value]);
+      expect((wrapper.get('input[type=text]').element as HTMLInputElement).value).toBe(value);
+      expect(wrapper.get('input[type=text]').attributes('aria-invalid')).toBe('true');
     }
   });
   it('clamps date picks to datetime boundaries and rejects invalid time changes', () => {

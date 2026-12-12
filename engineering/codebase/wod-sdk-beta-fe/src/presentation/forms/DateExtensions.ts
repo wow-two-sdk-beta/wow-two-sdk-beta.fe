@@ -82,6 +82,15 @@ export function buildMonthGrid(
   return cells;
 }
 
+/** Whether two Temporal values (or two absent values) name the same moment; the objects themselves are never equal. */
+export function isSameTemporal<T extends { equals(other: T): boolean }>(
+  left: T | null | undefined,
+  right: T | null | undefined,
+): boolean {
+  if (!left || !right) return !left && !right;
+  return left.equals(right);
+}
+
 /** Format PlainDate → "YYYY-MM-DD" for a native `<input type="date">` value. */
 export function formatISODate(d: Temporal.PlainDate | null | undefined): string {
   if (!d) return '';
@@ -99,16 +108,21 @@ export function parseISODate(s: string | null | undefined): Temporal.PlainDate |
   }
 }
 
-/** Format PlainTime → "HH:MM" for a native `<input type="time">` value. */
-export function formatISOTime(t: Temporal.PlainTime | null | undefined): string {
-  if (!t) return '';
-  return t.toString({ smallestUnit: 'minute' });
+/** Whether the time has no seconds or fraction, so "HH:MM" says all of it. */
+function isWholeMinute(t: Temporal.PlainTime | Temporal.PlainDateTime): boolean {
+  return t.second === 0 && t.millisecond === 0 && t.microsecond === 0 && t.nanosecond === 0;
 }
 
-/** Parse "HH:MM" → PlainTime. Returns null for invalid input. */
+/** Format PlainTime → "HH:MM", or "HH:MM:SS[.fff]" when it has seconds, for a native `<input type="time">` value. */
+export function formatISOTime(t: Temporal.PlainTime | null | undefined): string {
+  if (!t) return '';
+  return isWholeMinute(t) ? t.toString({ smallestUnit: 'minute' }) : t.toString();
+}
+
+/** Parse "HH:MM" (seconds optional) → PlainTime. Returns null for invalid input. */
 export function parseISOTime(s: string | null | undefined): Temporal.PlainTime | null {
   if (!s) return null;
-  if (!/^\d{2}:\d{2}$/.test(s)) return null;
+  if (!/^\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?$/.test(s)) return null;
   try {
     return Temporal.PlainTime.from(s, { overflow: 'reject' });
   } catch {
@@ -116,16 +130,16 @@ export function parseISOTime(s: string | null | undefined): Temporal.PlainTime |
   }
 }
 
-/** Format PlainDateTime → "YYYY-MM-DDTHH:MM" for a native `<input type="datetime-local">` value. */
+/** Format PlainDateTime → "YYYY-MM-DDTHH:MM" (with seconds when it has them) for a native `datetime-local` value. */
 export function formatISODateTime(dt: Temporal.PlainDateTime | null | undefined): string {
   if (!dt) return '';
-  return dt.toString({ smallestUnit: 'minute' });
+  return isWholeMinute(dt) ? dt.toString({ smallestUnit: 'minute' }) : dt.toString();
 }
 
 /** Parse "YYYY-MM-DDTHH:MM" (seconds optional) → PlainDateTime. Returns null for invalid input. */
 export function parseISODateTime(s: string | null | undefined): Temporal.PlainDateTime | null {
   if (!s) return null;
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) return null;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?$/.test(s)) return null;
   try {
     return Temporal.PlainDateTime.from(s, { overflow: 'reject' });
   } catch {

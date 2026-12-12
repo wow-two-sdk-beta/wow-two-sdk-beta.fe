@@ -62,7 +62,7 @@ export interface TimeInputProps extends /* @vue-ignore */ NativeInputAttributes<
 }
 
 /** Accepts `9`, `09`, `930`, `9:30`, `09:30` — hour alone, or hour + 2-digit minute. */
-const TimeText = /^(\d{1,2})(?::?(\d{2}))?$/;
+const TimeText = /^(\d{1,2})(?::?(\d{2})(?::?(\d{2})(?:\.(\d{1,9}))?)?)?$/;
 </script>
 
 <script setup lang="ts">
@@ -77,7 +77,7 @@ import { useControlled } from '../../../foundation/state';
 import { useFormControl } from '../../../foundation/primitives';
 import { Popover, PopoverContent, PopoverTrigger } from '../../overlays';
 import { inputBaseVariants, InputState as InputStateValue } from '../InputStyles';
-import { formatISOTime, isTimeInBounds, normalizeMinuteStep } from '../DateExtensions';
+import { formatISOTime, isSameTemporal, isTimeInBounds, normalizeMinuteStep } from '../DateExtensions';
 import TimeColumns from '../TimeColumns.vue';
 
 /**
@@ -113,6 +113,8 @@ const usesNativeControl = computed(() => props.isNative ?? props.native ?? false
 const emit = defineEmits<{
   /** Fires when the reader types a time or picks one in the popover — the `v-model` half. */
   'update:modelValue': [value: Temporal.PlainTime | null];
+  /** Fires on commit when the typed text is not a valid time or is out of range; the text stays in the field. */
+  invalid: [draft: string];
 }>();
 
 const attrs = useAttrs();
@@ -135,9 +137,13 @@ const open = ref(false);
 /** The in-flight text — free-form while typing, reconciled with `committed` on commit. */
 const draft = ref<string>(formatISOTime(committed.value));
 
+/** Whether the last commit found the draft not to be a time; the draft stays so the reader can correct it. */
+const isDraftInvalid = ref(false);
+
 /* Syncs the draft when the committed value changes from the outside (or from the popover). */
 watch(committed, (next) => {
   draft.value = formatISOTime(next);
+  isDraftInvalid.value = false;
 });
 
 function parseTimeText(text: string): Temporal.PlainTime | null {
@@ -145,29 +151,48 @@ function parseTimeText(text: string): Temporal.PlainTime | null {
   if (!match) return null;
   const hour = Number(match[1]);
   const minute = match[2] === undefined ? 0 : Number(match[2]);
-  if (hour > 23 || minute > 59) return null;
-  return new TemporalValue.PlainTime(hour, minute);
+  const second = match[3] === undefined ? 0 : Number(match[3]);
+  if (hour > 23 || minute > 59 || second > 59) return null;
+  const nanos = match[4] === undefined ? 0 : Number(match[4].padEnd(9, '0'));
+  return new TemporalValue.PlainTime(
+    hour,
+    minute,
+    second,
+    Math.floor(nanos / 1_000_000),
+    Math.floor(nanos / 1000) % 1000,
+    nanos % 1000,
+  );
 }
 
-/** Commits the draft; an unparseable draft reverts to the committed value (ColorInput parity). */
+/** Commits the draft; an unparseable draft stays on screen, marked invalid, until the reader fixes it. */
 function commit(): void {
   if (finalDisabled.value || finalReadOnly.value) return;
-  if (!draft.value.trim()) {
+  const text = draft.value.trim();
+  /* The draft still shows what the model holds, so tabbing through the field changes nothing. */
+  if (text === formatISOTime(committed.value)) {
+    isDraftInvalid.value = false;
+    return;
+  }
+  if (!text) {
+    isDraftInvalid.value = false;
     controlled.setValue(null);
     draft.value = '';
     return;
   }
-  const next = parseTimeText(draft.value);
+  const next = parseTimeText(text);
   if (next && isTimeInBounds(next, props.min, props.max)) {
-    controlled.setValue(next);
+    isDraftInvalid.value = false;
+    if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
     draft.value = formatISOTime(next);
   } else {
-    draft.value = formatISOTime(committed.value);
+    isDraftInvalid.value = true;
+    emit('invalid', draft.value);
   }
 }
 
 function onDraftInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
+  isDraftInvalid.value = false;
   draft.value = (event.target as HTMLInputElement).value;
 }
 
@@ -189,12 +214,11 @@ function onKeydown(event: KeyboardEvent): void {
 function onNativeInput(event: Event): void {
   if (event.defaultPrevented || finalDisabled.value || finalReadOnly.value) return;
   const input = event.target as HTMLInputElement;
-  if (!input.validity.valid) {
-    input.value = displayValue.value;
-    return;
-  }
-  const raw = (event.target as HTMLInputElement).value;
-  controlled.setValue(raw ? parseTimeText(raw) : null);
+  /* `badInput` is a half-typed native value: leave it to the reader. `valueMissing` clears the model; custom, range
+     and step flags are validation's business, not a reason to rewrite what was typed. */
+  if (input.validity.badInput) return;
+  const next = input.value ? parseTimeText(input.value) : null;
+  if (!isSameTemporal(committed.value, next)) controlled.setValue(next);
 }
 
 function onColumnsChange(next: Temporal.PlainTime): void {
@@ -204,7 +228,12 @@ function onColumnsChange(next: Temporal.PlainTime): void {
 
 const displayValue = computed(() => formatISOTime(committed.value));
 
-const finalState = computed(() => props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default));
+/* A draft that is not a value is invalid, whatever the field says. */
+const finalState = computed(() =>
+  isDraftInvalid.value
+    ? InputStateValue.Invalid
+    : (props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default)),
+);
 
 const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled);
@@ -213,7 +242,7 @@ watch([finalDisabled, finalReadOnly], ([disabled, readOnly]) => {
   if (disabled || readOnly) open.value = false;
 });
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);
