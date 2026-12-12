@@ -151,7 +151,7 @@ describe('capture', () => {
       note: 'clicked deploy twice',
       error: {
         name: 'ApiFailure',
-        type: 'unexpected',
+        type: 'unavailable',
         code: 'http',
         status: 500,
         traceId: '4bf92f3577b34da6a3ce929d0e0e4736',
@@ -159,7 +159,7 @@ describe('capture', () => {
         problem: { title: 'Deploy failed', secret: '[redacted]' },
       },
       request: { method: 'POST', url: '/api/servers/42/deploy?dryRun=false', status: 500 },
-      fingerprint: ['wheelhouse', 'unexpected', 'http', 'POST /api/servers/{id}/deploy'],
+      fingerprint: ['wheelhouse', 'unavailable', 'http', 'POST /api/servers/{id}/deploy'],
     });
     expect(report!.breadcrumbs.map((crumb) => crumb.message)).toEqual([
       'POST /api/servers/42/deploy?dryRun=false → 500',

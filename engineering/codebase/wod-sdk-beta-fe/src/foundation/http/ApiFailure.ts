@@ -28,6 +28,13 @@ export interface ApiFailure extends AppError {
   /** The request that failed; absent when the client never reached the transport. */
   readonly request?: ApiFailureRequest;
 }
+/** Whether a problem body carries field errors — a non-empty `errors` list or map. */
+function hasFieldErrors(problem: Readonly<Record<string, unknown>> | null): boolean {
+  const errors = problem?.['errors'];
+  if (Array.isArray(errors)) return errors.length > 0;
+  return errors !== null && typeof errors === 'object' && Object.keys(errors).length > 0;
+}
+
 export const ApiFailureFactory = {
   create(
     code: ApiFailureCode,
@@ -50,9 +57,11 @@ export const ApiFailureFactory = {
                   ? AppErrorFactory.notFound()
                   : status === 409
                     ? AppErrorFactory.conflict()
-                    : code === 'transport'
-                      ? AppErrorFactory.unavailable()
-                      : AppErrorFactory.unexpected();
+                    : (status === 400 || status === 422) && hasFieldErrors(problem)
+                      ? AppErrorFactory.validation()
+                      : code === 'transport' || status === 429 || status >= 500
+                        ? AppErrorFactory.unavailable()
+                        : AppErrorFactory.unexpected();
     return { ...error, code, status, headers: Object.fromEntries(response?.headers.entries() ?? []), problem };
   },
 } as const;

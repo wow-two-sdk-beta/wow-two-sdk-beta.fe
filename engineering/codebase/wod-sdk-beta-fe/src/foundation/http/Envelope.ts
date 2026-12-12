@@ -24,3 +24,10 @@ export const rawEnvelope: ResponseEnvelope = {
   unwrap: (parsed) => ResultExtensions.ok(parsed),
   toFailure: (_parsed, response) => ApiFailureFactory.create('http', response),
 };
+
+/** Unwraps `data` when the JSON object has its own `data` member and leaves any other value unchanged. */
+export const optionalEnvelope: ResponseEnvelope = {
+  unwrap: (parsed) =>
+    ResultExtensions.ok(isJsonObject(parsed) && Object.hasOwn(parsed, 'data') ? parsed['data'] : parsed),
+  toFailure: (parsed, response) => ApiFailureFactory.create('http', response, isJsonObject(parsed) ? parsed : null),
+};

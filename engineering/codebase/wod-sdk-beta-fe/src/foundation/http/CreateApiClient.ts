@@ -17,8 +17,10 @@ export interface ApiRequestInit {
   readonly headers?: HeadersInit;
   readonly unwrap?: boolean;
   readonly method?: string;
-  /** Overrides the client's JSON codec for this request. `null` selects native JSON. */
+  /** Overrides the client's JSON codec for this request. `null` selects native JSON and sends a string as it is. */
   readonly json?: ApiJsonCodec | null;
+  /** Overrides the client's response envelope for this request, e.g. `optionalEnvelope` for an optional wrapper. */
+  readonly envelope?: ResponseEnvelope;
 }
 export interface ApiEmptyRequestInit extends ApiRequestInit {
   readonly response: 'empty';
@@ -34,6 +36,11 @@ export interface ApiArrayBufferRequestInit extends ApiRequestInit {
 }
 export interface ApiJsonRequestInit<T> extends ApiRequestInit {
   readonly response?: 'json';
+  readonly decode: ApiDecoder<T>;
+}
+/** A JSON response that may be absent: an empty body (a 204, or a 200 with nothing) is `null` and skips `decode`. */
+export interface ApiOptionalJsonRequestInit<T> extends ApiRequestInit {
+  readonly response: 'optionalJson';
   readonly decode: ApiDecoder<T>;
 }
 export interface ApiClientOptions {
@@ -59,6 +66,7 @@ export interface ApiMethod {
   (path: string, init: ApiTextRequestInit): Promise<Result<string, ApiFailure>>;
   (path: string, init: ApiBlobRequestInit): Promise<Result<Blob, ApiFailure>>;
   (path: string, init: ApiArrayBufferRequestInit): Promise<Result<ArrayBuffer, ApiFailure>>;
+  <T>(path: string, init: ApiOptionalJsonRequestInit<T>): Promise<Result<T | null, ApiFailure>>;
   <T>(path: string, init: ApiJsonRequestInit<T>): Promise<Result<T, ApiFailure>>;
   (path: string, init?: ApiRequestInit): Promise<Result<unknown, ApiFailure>>;
 }
@@ -75,6 +83,7 @@ export interface ApiDetailedMethod {
   (path: string, init: ApiTextRequestInit): Promise<Result<ApiResponseValue<string>, ApiFailure>>;
   (path: string, init: ApiBlobRequestInit): Promise<Result<ApiResponseValue<Blob>, ApiFailure>>;
   (path: string, init: ApiArrayBufferRequestInit): Promise<Result<ApiResponseValue<ArrayBuffer>, ApiFailure>>;
+  <T>(path: string, init: ApiOptionalJsonRequestInit<T>): Promise<Result<ApiResponseValue<T | null>, ApiFailure>>;
   <T>(path: string, init: ApiJsonRequestInit<T>): Promise<Result<ApiResponseValue<T>, ApiFailure>>;
   (path: string, init?: ApiRequestInit): Promise<Result<ApiResponseValue<unknown>, ApiFailure>>;
 }
@@ -96,17 +105,35 @@ export interface ApiClient {
   readonly request: ApiMethod;
 }
 interface RequestOptions extends ApiRequestInit {
-  readonly response?: 'json' | 'empty' | 'text' | 'blob' | 'arrayBuffer';
+  readonly response?: 'json' | 'optionalJson' | 'empty' | 'text' | 'blob' | 'arrayBuffer';
   readonly decode?: ApiDecoder<unknown>;
 }
 function buildQueryString(query: ApiQueryParams): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
     for (const item of Array.isArray(value) ? value : [value]) {
-      if (item != null) params.append(key, String(item));
+      if (item != null) params.append(key, queryText(key, item));
     }
   }
   return params.toString();
+}
+/** A `Date` is an ISO instant; an object has no query form and is a caller bug. */
+function queryText(key: string, item: unknown): string {
+  if (item instanceof Date) return item.toISOString();
+  if (typeof item === 'object') throw new TypeError(`Query parameter "${key}" must be a primitive or a Date.`);
+  return String(item);
+}
+/** A body `fetch` sends as it is — the JSON encoder never touches it. */
+function isPassthroughBody(body: unknown, rawString: boolean): boolean {
+  if (typeof body === 'string') return rawString;
+  return (
+    (typeof FormData !== 'undefined' && body instanceof FormData) ||
+    (typeof Blob !== 'undefined' && body instanceof Blob) ||
+    (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) ||
+    (typeof ReadableStream !== 'undefined' && body instanceof ReadableStream) ||
+    body instanceof ArrayBuffer ||
+    ArrayBuffer.isView(body)
+  );
 }
 function interruption(signal?: AbortSignal | null, error?: unknown): ApiFailure | undefined {
   if (isTimeoutError(error) || (signal?.aborted && isTimeoutError(signal.reason)))
@@ -228,7 +255,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
         }
       }
       const aborted = interruption(init.signal);
-      return ResultExtensions.fail(aborted ?? envelope.toFailure(diagnostics, response));
+      return ResultExtensions.fail(aborted ?? (init.envelope ?? envelope).toFailure(diagnostics, response));
     }
     if (init.response === 'blob' || init.response === 'arrayBuffer') {
       try {
@@ -255,6 +282,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     if (init.response === 'empty')
       return text === '' ? success(undefined) : ResultExtensions.fail(ApiFailureFactory.create('protocol', response));
     if (init.response === 'text') return success(text);
+    if (init.response === 'optionalJson' && text === '') return success(null);
     if (text === '' || !/^application\/(?:[\w.-]+\+)?json(?:;|$)/i.test(response.headers.get('Content-Type') ?? ''))
       return ResultExtensions.fail(ApiFailureFactory.create('protocol', response));
     let parsed: unknown;
@@ -271,7 +299,8 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
         return ResultExtensions.fail(ApiFailureFactory.create('protocol', response));
       }
     }
-    const payload = init.unwrap === false ? ResultExtensions.ok(parsed) : envelope.unwrap(parsed, response);
+    const payload =
+      init.unwrap === false ? ResultExtensions.ok(parsed) : (init.envelope ?? envelope).unwrap(parsed, response);
     if (!payload.ok) return payload;
     const decoded = init.decode ? init.decode(payload.value) : payload;
     const interrupted = interruption(init.signal);
@@ -303,17 +332,18 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       if (cancelled) return ResultExtensions.fail(cancelled);
       const query = init.query ? buildQueryString(init.query) : '';
       const url = `${baseUrl}${path}${query ? (path.includes('?') ? '&' : '?') + query : ''}`;
-      const isFormData = typeof FormData !== 'undefined' && init.body instanceof FormData;
       const json = init.json === undefined ? options.json : (init.json ?? undefined);
+      const passthrough = init.body !== undefined && isPassthroughBody(init.body, init.json === null);
+      const isJsonBody = init.body !== undefined && !passthrough;
       let body: BodyInit | undefined;
-      if (init.body !== undefined && !isFormData && json) {
+      if (passthrough) body = init.body as BodyInit;
+      else if (isJsonBody && json) {
         const encoded = json.stringify(init.body);
         const interrupted = interruption(init.signal);
         if (interrupted) return ResultExtensions.fail(interrupted);
         if (!encoded.ok) return ResultExtensions.fail(ApiFailureFactory.create('validation'));
         body = encoded.value;
-      } else
-        body = init.body === undefined ? undefined : isFormData ? (init.body as FormData) : JSON.stringify(init.body);
+      } else if (isJsonBody) body = JSON.stringify(init.body);
       let token: string | null;
       try {
         token = getAuthToken ? await awaitRequest(getAuthToken, init.signal) : null;
@@ -326,7 +356,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       let previousDelayMs = 0;
       let refreshedAntiforgery = false;
       for (;;) {
-        const result = await attempt(url, init, body, init.body !== undefined && !isFormData, json, token);
+        const result = await attempt(url, init, body, isJsonBody, json, token);
         const aborted = interruption(init.signal);
         if (aborted) return ResultExtensions.fail(aborted);
         if (result.ok) return result;
@@ -375,6 +405,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     function send(path: string, init: ApiTextRequestInit): Promise<Result<string, ApiFailure>>;
     function send(path: string, init: ApiBlobRequestInit): Promise<Result<Blob, ApiFailure>>;
     function send(path: string, init: ApiArrayBufferRequestInit): Promise<Result<ArrayBuffer, ApiFailure>>;
+    function send<T>(path: string, init: ApiOptionalJsonRequestInit<T>): Promise<Result<T | null, ApiFailure>>;
     function send<T>(path: string, init: ApiJsonRequestInit<T>): Promise<Result<T, ApiFailure>>;
     function send(path: string, init?: ApiRequestInit): Promise<Result<unknown, ApiFailure>>;
     function send(path: string, init: RequestOptions = {}): Promise<Result<unknown, ApiFailure>> {

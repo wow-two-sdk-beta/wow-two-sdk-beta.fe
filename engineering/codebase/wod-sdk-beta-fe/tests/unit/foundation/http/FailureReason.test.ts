@@ -54,7 +54,7 @@ describe('ApiFailureExtensions.reason', () => {
   });
 
   it('skips text past the length budget as diagnostics and falls back', async () => {
-    const failure = await failureOf(problem({ detail: 'x'.repeat(301), title: 'Server error' }, 500));
+    const failure = await failureOf(problem({ detail: 'x'.repeat(301), title: 'Server error' }, 418));
     expect(ApiFailureExtensions.reason(failure)).toBe('Server error');
     expect(ApiFailureExtensions.reason(failure, { maxLength: 5 })).toBe('The operation could not be completed.');
     expect(ApiFailureExtensions.reason(failure, { maxLength: 5, fallback: 'Deploy failed.' })).toBe('Deploy failed.');
@@ -67,7 +67,7 @@ describe('ApiFailureExtensions.reason', () => {
     expect(ApiFailureExtensions.reason(offline, { fallback: 'Wheelhouse is unreachable.' })).toBe(
       'Wheelhouse is unreachable.',
     );
-    const bare = await failureOf(new Response('<html>oops</html>', { status: 502 }));
+    const bare = await failureOf(new Response('<html>oops</html>', { status: 418 }));
     expect(ApiFailureExtensions.reason(bare)).toBe('The operation could not be completed.');
   });
 
