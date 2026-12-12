@@ -7,6 +7,42 @@ the previous npm scope through `0.0.87`; `@wod-beta/fe` on npmjs held `0.0.88`; 
 continues the same `0.0.y` sequence from `0.0.89`. React is parked and has a different public API; importing the Vue
 package is not a symbol-for-symbol package swap.
 
+## Next release — audit fixes: failure types, request bodies, device first render, poller signal
+
+Measured against `0.0.90`. No import moves. Contracts:
+[CreateApiClient.spec.md](src/foundation/http/CreateApiClient.spec.md),
+[CreatePoller.spec.md](src/foundation/net/CreatePoller.spec.md),
+[UseControlled.spec.md](src/foundation/state/hooks/UseControlled.spec.md),
+[PersistentRef.spec.md](src/foundation/storage/PersistentRef.spec.md),
+[DeviceClass.spec.md](src/foundation/device/DeviceClass.spec.md).
+
+Breaks:
+
+| Was (`0.0.90`) | Now |
+|---|---|
+| `ApiFailure.type` was `unexpected` for HTTP 429 and every 5xx, and for a 400 or 422 that carried field errors | `unavailable` for 429 and 5xx; `validation` for a 400 or 422 whose problem body has a non-empty `errors` list or map. Switch on the new types; a check `failure.type === 'unexpected'` no longer matches these |
+| A hand-written "is this retryable" predicate over `failure.code` and `failure.status` | `ApiFailureExtensions.isTransient(failure, statuses = DefaultTransientStatuses)`: transport and timeout always, an HTTP status when it is in `statuses` |
+| `client.post(path, { body: someString, json: null })` sent the string as a JSON string literal (`"…"`) | `json: null` now sends the string unchanged. Wrap it in `JSON.stringify` when a JSON string is wanted; without `json: null` a string body is still encoded as before |
+| `FormData`, `Blob`, `ArrayBuffer`, typed arrays, `URLSearchParams` and `ReadableStream` bodies went through the JSON encoder | They pass through as they are, with no JSON `Content-Type`; drop any workaround that set the header or encoded them by hand |
+| A `Date` or an object in `query` was written by its default string form | A `Date` is its ISO instant (`toISOString()`); any other object throws a `TypeError` naming the key, so serialise it before the call |
+| `PollFn = () => unknown`: `stop()` and `pause()` could not cancel a poll in flight | `PollFn = (signal: AbortSignal) => unknown`; `stop()` and a manual `pause()` abort the signal and a late answer is dropped. A zero-argument function still compiles and runs; pass `signal` on to `fetch` to cancel the request |
+| `usePolling` rebuilt the poller when `intervalMs` changed, so a manual `pause()` or `stop()` was lost | It calls `poller.setInterval(ms)` and keeps the state |
+| `useMediaQuery(query)` and every hook built on it (`useBreakpointUp` / `useBreakpointBelow`, `useReducedMotion`, `usePointerType`, `useHoverCapability`, `useDisplayMode`) read the browser's answer when the hook ran, so the first client render already had it | `false` in the first client render (and on the server); the browser's answer is read on mount. Pass `{ initialValue }` where the first render needs a real answer. A test that asserts the value right after `mount` awaits one microtask |
+| `usePersistentState` followed another tab only when its broker was `localStorageStorageBroker` itself (an identity comparison), so a custom or wrapped broker over `localStorage` got no tab sync | Tab sync goes through the optional `StorageBroker.subscribe(key, onChange)`: a custom broker over `localStorage` implements it (`onChange` takes no arguments; the hook re-reads through the broker), and removal or `clear()` in another tab returns the hook to `initial` |
+| `useControlled`: a controlled value that later became `undefined` kept showing the value it started with; an owner that appeared after setup was ignored | Ownership follows the value: a defined value owns the state, `undefined` returns it to `default`, and a later owner takes over. A parent bound with `v-model` to a ref that starts `undefined` now sees the control update |
+| `DefaultRedactKeys` and `DefaultRedactUrlParams` held fewer names, each matched whole | One shared fragment list (`SensitiveNameFragments`: token, secret, password, authorization, apikey, cookie, credential, session, otp, signature, ticket): a name containing a fragment is masked after lowercasing and dropping `-` and `_`, so `X-Session-Id`, `accessToken` and `api_key` are masked. A custom `redactKeys` entry that is not a fragment still matches the whole name. A log or report field you read back by one of these names is now masked |
+
+New:
+
+| Area | Additions |
+|---|---|
+| `foundation/http` | `response: 'optionalJson'` (an empty body is `null`, `decode` skipped); a per-request `envelope`; `optionalEnvelope` (unwraps `data` when present, else the value as it is); `ApiFailureExtensions.isTransient`; `ApiFailureFactory` maps 429, 5xx and field errors as above |
+| `foundation/net` | Poller options `until(result)`, `deadlineMs` with `onDeadline`, `backoff` (a `RetryPolicy`; the gap never drops below `intervalMs`), and `Poller.setInterval(ms)` |
+| `foundation/async` | `useAbortableResource(source, load(source, signal))` returns `{ value, failure, pending, reload }`: loads at once and on a source change, latest wins, aborts on scope disposal |
+| `foundation/storage`, `foundation/channels` | `StorageBroker.subscribe`; the `decode` option on `usePersistentState` and `useBroadcastState`; `decodeStored` (the shared core, also behind `createPersistentRef`) |
+| `foundation/device` | `{ initialValue }` on `useMediaQuery`, `useBreakpointUp`, `useBreakpointBelow` and `useReducedMotion` |
+| `foundation/virtualization` | `useLoadMore`: a cancelled first read is retried, and a throwing `source` becomes that read's failure (the thrown value goes to `onFailure`) instead of an unhandled rejection |
+
 ## 0.0.89 — GitHub Packages
 
 The package moved from npmjs to GitHub Packages as `@wod-sdk-beta/fe` (GitHub accepts only the owning org as the
