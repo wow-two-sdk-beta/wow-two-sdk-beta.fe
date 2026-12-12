@@ -171,6 +171,34 @@ describe('useLoadMore failures', () => {
     expect(loader.state.value).toBe(LoadMoreState.Gated);
     expect(onFailure).not.toHaveBeenCalled();
   });
+
+  it('does not stay in the first load after a cancelled first read', async () => {
+    const { source, control, requests } = server(() => range(0, 30));
+    control.failure = { code: 'cancelled', message: 'cancelled' };
+    control.fail = 1;
+    const enabled = shallowRef(true);
+    const { loader } = await mountLoader({ source, isEnabled: enabled });
+    await flushPromises();
+    expect(loader.state.value).toBe(LoadMoreState.FirstLoad);
+    enabled.value = false;
+    await flushPromises();
+    enabled.value = true;
+    await flushPromises();
+    expect(requests).toHaveLength(2);
+    expect(loader.state.value).toBe(LoadMoreState.Gated);
+  });
+
+  it('turns a throwing first read into an unavailable state instead of an unhandled rejection', async () => {
+    const onFailure = vi.fn();
+    const boom = new Error('boom');
+    const source = cursorPaging<Item, number, undefined, Failure>(async () => {
+      throw boom;
+    });
+    const { loader } = await mountLoader({ source, onFailure });
+    await flushPromises();
+    expect(loader.state.value).toBe(LoadMoreState.Unavailable);
+    expect(onFailure).toHaveBeenCalledWith(boom, 'first');
+  });
 });
 
 describe('useLoadMore query changes', () => {

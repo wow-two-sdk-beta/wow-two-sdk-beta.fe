@@ -212,7 +212,8 @@ export function useLoadMore<TItem, TCursor = string, TMeta = undefined, TFailure
       return isCancellation(result.failure) ? undefined : { failure: result.failure };
     } catch (error) {
       if (own !== generation || controller.signal.aborted) return undefined;
-      throw error;
+      // A source that throws broke its Result contract; report it as that read's failure instead of rejecting.
+      return { failure: error as TFailure };
     } finally {
       controllers.delete(controller);
     }
@@ -231,28 +232,32 @@ export function useLoadMore<TItem, TCursor = string, TMeta = undefined, TFailure
 
   async function loadFirst(): Promise<void> {
     if (!isEnabled() || typeof document === 'undefined') return;
+    const own = generation;
     firstInFlight = true;
-    const outcome = await read(null, firstPageSize());
-    if (outcome) firstInFlight = false;
-    if (!outcome) return;
-    if ('failure' in outcome) {
-      if (items.value.length === 0) {
-        firstFailure.value = outcome.failure;
-        state.value = LoadMoreState.Unavailable;
-      } else isStale.value = true;
-      notify(outcome.failure, LoadMorePhase.First);
-      return;
+    try {
+      const outcome = await read(null, firstPageSize());
+      if (!outcome) return;
+      if ('failure' in outcome) {
+        if (items.value.length === 0) {
+          firstFailure.value = outcome.failure;
+          state.value = LoadMoreState.Unavailable;
+        } else isStale.value = true;
+        notify(outcome.failure, LoadMorePhase.First);
+        return;
+      }
+      episodes.delete(LoadMorePhase.First);
+      firstFailure.value = null;
+      isStale.value = false;
+      const page = outcome.page;
+      items.value = dedupe(page.items);
+      lastAdded.value = 0;
+      total.value = page.total;
+      meta.value = page.meta;
+      state.value = pressed ? LoadMoreState.Automatic : LoadMoreState.Gated;
+      settle(page.next);
+    } finally {
+      if (own === generation) firstInFlight = false;
     }
-    episodes.delete(LoadMorePhase.First);
-    firstFailure.value = null;
-    isStale.value = false;
-    const page = outcome.page;
-    items.value = dedupe(page.items);
-    lastAdded.value = 0;
-    total.value = page.total;
-    meta.value = page.meta;
-    state.value = pressed ? LoadMoreState.Automatic : LoadMoreState.Gated;
-    settle(page.next);
   }
 
   async function loadNext(limit: number): Promise<boolean> {

@@ -30,7 +30,8 @@ The controls are `LoadMoreButton` and `NewItemsButton` from `@wod-sdk-beta/fe/pr
 - Failures: a next-page failure returns to `gated`; a first-page failure is `unavailable` with `region.error`.
   `onFailure(failure, phase)` runs once per failure episode and phase (`first`, `next`, `head`); a success ends the
   episode. A cancellation (aborted signal, or `isCancellation(failure)`, default `code === 'cancelled'`) changes
-  nothing and never notifies.
+  nothing and never notifies; a cancelled first read leaves `firstLoad` and a later enable or refresh reads it again.
+  A source that throws is that read's failure (the thrown value is passed to `onFailure`), never an unhandled rejection.
 - Query change: `query` is serialised with sorted keys (`loadMoreQueryKey`); a change aborts every read, scrolls the
   list top into view, keeps `min(firstPageSize, previous count)` stand-ins and reads the first page. A late page of
   the old query never lands. Unmount aborts and drops late answers.
