@@ -65,4 +65,9 @@ export { useSyncChannel } from './hooks/UseSyncChannel';
 
 export { useLeaderElection, type LeaderElectionState } from './hooks/UseLeaderElection';
 
-export { useBroadcastState, type SetBroadcastState, type BroadcastStateControls } from './hooks/UseBroadcastState';
+export {
+  useBroadcastState,
+  type BroadcastStateControls,
+  type BroadcastStateOptions,
+  type SetBroadcastState,
+} from './hooks/UseBroadcastState';

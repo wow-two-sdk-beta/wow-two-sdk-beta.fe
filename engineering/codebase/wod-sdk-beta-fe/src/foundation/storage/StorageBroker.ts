@@ -13,6 +13,12 @@ export interface StorageBroker {
 
   /** Removes any value stored under `key`; reports false when storage is unavailable. */
   remove(key: string): boolean;
+
+  /**
+   * Calls `onChange` when another document changes `key` (written, removed or the whole store cleared); returns the
+   * unsubscribe. Optional: a broker that cannot see outside writes omits it, and the hooks then sync nothing.
+   */
+  subscribe?(key: string, onChange: () => void): () => void;
 }
 
 /** Names a Web Storage area on `window`: `localStorage` outlives the tab, `sessionStorage` ends with it. */
@@ -32,7 +38,7 @@ function resolveWebStorage(area: WebStorageArea): Storage | null {
 }
 
 /** Builds a JSON broker over one Web Storage area, resolved per call and never cached: a blocked store is a miss. */
-function webStorageBroker(area: WebStorageArea): StorageBroker {
+function webStorageBroker(area: WebStorageArea, shared: boolean): StorageBroker {
   return {
     read<T>(key: string): T | null {
       const store = resolveWebStorage(area);
@@ -71,22 +77,40 @@ function webStorageBroker(area: WebStorageArea): StorageBroker {
         return false;
       }
     },
+
+    // Only the area shared between tabs reports outside writes; a tab-scoped area has nobody else to hear from.
+    ...(shared && {
+      subscribe(key: string, onChange: () => void): () => void {
+        if (typeof window === 'undefined') return () => undefined;
+
+        // `key === null` is `clear()`; a different `storageArea` is the other Web Storage area.
+        const listener = (event: StorageEvent): void => {
+          if (event.storageArea !== null && event.storageArea !== resolveWebStorage(area)) return;
+          if (event.key !== null && event.key !== key) return;
+          onChange();
+        };
+
+        window.addEventListener('storage', listener);
+        return () => window.removeEventListener('storage', listener);
+      },
+    }),
   };
 }
 
 /**
  * The production broker — persists through the browser's `localStorage` as JSON, SSR-safe and failure-tolerant.
  * A read that is absent, malformed, or blocked returns null; a write that exceeds quota or fails to serialize is
- * swallowed. Never throws, so a caller never has to guard the storage call.
+ * swallowed. Never throws, so a caller never has to guard the storage call. `subscribe` reports another tab's write
+ * through the window `storage` event.
  */
-export const localStorageStorageBroker: StorageBroker = webStorageBroker('localStorage');
+export const localStorageStorageBroker: StorageBroker = webStorageBroker('localStorage', true);
 
 /**
  * The tab-scoped broker — the {@link localStorageStorageBroker} contract over the browser's `sessionStorage`: the value
  * lives as long as the tab, survives its reloads, and is never shared with another tab, so nothing syncs across tabs.
  * SSR-safe and failure-tolerant the same way; never throws.
  */
-export const sessionStorageStorageBroker: StorageBroker = webStorageBroker('sessionStorage');
+export const sessionStorageStorageBroker: StorageBroker = webStorageBroker('sessionStorage', false);
 
 /** Builds an isolated in-memory `StorageBroker` backed by a `Map` — the test double: no cross-tab sync, no DOM. */
 export function memoryStorageBroker(): StorageBroker {

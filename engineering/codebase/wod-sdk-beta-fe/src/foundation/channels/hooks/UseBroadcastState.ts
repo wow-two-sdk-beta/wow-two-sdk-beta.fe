@@ -43,8 +43,15 @@ import {
   type WritableComputedRef,
 } from 'vue';
 
+import { decodeStored, type PersistentDecoder } from '../../storage/DecodeStored';
 import { createSyncChannel } from '../CreateSyncChannel';
 import type { SyncChannel, SyncChannelOptions } from '../SyncChannel';
+
+/** Tunes a broadcast state: the channel's options plus what a peer's announcement must satisfy. */
+export interface BroadcastStateOptions<T = unknown> extends SyncChannelOptions {
+  /** Validates a peer's announced value before it is adopted; a rejection or a throw drops it. Defaults to trust. */
+  readonly decode?: PersistentDecoder<T>;
+}
 
 /** Prefixes the channel name so this composable's traffic cannot collide with a consumer's own channel. */
 const ChannelPrefix = 'broadcast-state.';
@@ -84,14 +91,16 @@ export interface BroadcastStateControls<T> {
  * @param key - Identifies the shared value; tabs sharing it on this origin mirror each other. A ref or getter
  *   re-opens the channel on change.
  * @param initial - The value before any peer answers, and the value when no other tab is open. Read once.
- * @param options - Channel configuration, read once when the channel opens.
+ * @param options - Channel configuration and `decode`, read once when the channel opens. A peer's value `decode`
+ *   rejects is ignored: this tab keeps what it holds.
  * @returns The writable value and its setter.
  */
 export function useBroadcastState<T>(
   key: MaybeRefOrGetter<string>,
   initial: T,
-  options?: SyncChannelOptions,
+  options?: BroadcastStateOptions<T>,
 ): BroadcastStateControls<T> {
+  const { decode, ...channelOptions } = options ?? {};
   // Cast: `shallowRef`'s return type is a conditional over an unresolved `T`, which leaves `.value`
   // unassignable until `T` is known. The cast pins it to the shape it always has here — same as `useControlled`.
   const current = shallowRef(initial) as ShallowRef<T>;
@@ -117,14 +126,15 @@ export function useBroadcastState<T>(
       currentKey = nextKey;
     }
     if (!mounted) return;
-    const next = createSyncChannel<BroadcastStateSignal<T>>(`${ChannelPrefix}${nextKey}`, options);
+    const next = createSyncChannel<BroadcastStateSignal<T>>(`${ChannelPrefix}${nextKey}`, channelOptions);
     channel = next;
 
     unsubscribe = next.subscribe((signal) => {
       if (typeof signal !== 'object' || signal === null) return;
 
       if (signal.kind === 'announce') {
-        current.value = signal.value;
+        const decoded = decodeStored(signal.value, decode);
+        if (decoded !== undefined) current.value = decoded;
         return;
       }
 

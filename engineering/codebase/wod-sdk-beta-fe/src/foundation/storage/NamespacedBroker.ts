@@ -11,10 +11,12 @@ const NamespaceSeparator = ':';
 /**
  * Wraps `inner` so every key is transparently prefixed with `namespace` (joined by `:`). Reads, writes, and
  * removes all address the namespaced key, so two brokers with distinct namespaces over the same backing store
- * never observe each other's values. Delegates JSON handling and failure-tolerance to `inner` unchanged.
+ * never observe each other's values. Delegates JSON handling and failure-tolerance to `inner` unchanged, and
+ * `subscribe` too when `inner` has one.
  */
 export function namespacedBroker(inner: StorageBroker, namespace: string): StorageBroker {
   const scope = (key: string): string => `${namespace}${NamespaceSeparator}${key}`;
+  const subscribe = inner.subscribe?.bind(inner);
 
   return {
     read<T>(key: string): T | null {
@@ -28,5 +30,10 @@ export function namespacedBroker(inner: StorageBroker, namespace: string): Stora
     remove(key: string): boolean {
       return inner.remove(scope(key));
     },
+
+    // Forwarded with the prefixed key, so a namespaced `localStorage` keeps its cross-tab sync.
+    ...(subscribe !== undefined && {
+      subscribe: (key: string, onChange: () => void): (() => void) => subscribe(scope(key), onChange),
+    }),
   };
 }

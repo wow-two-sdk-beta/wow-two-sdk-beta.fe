@@ -6,10 +6,8 @@
 
 import { customRef, getCurrentScope, onScopeDispose, type Ref } from 'vue';
 
+import { decodeStored, type PersistentDecoder } from './DecodeStored';
 import { localStorageStorageBroker, type StorageBroker } from './StorageBroker';
-
-/** Accepts a stored JSON value as `T`, or answers `undefined` for a shape it does not recognise. */
-export type PersistentDecoder<T> = (stored: unknown) => T | undefined;
 
 /** Tunes where a persistent ref stores and what it accepts back. */
 export interface PersistentRefOptions<T> {
@@ -19,7 +17,7 @@ export interface PersistentRefOptions<T> {
   /** The persistence seam to read and write through; defaults to `localStorageStorageBroker`. */
   readonly broker?: StorageBroker;
 
-  /** Whether another tab's write under the same key is adopted; defaults to true. Only `localStorage` reports one. */
+  /** Whether another tab's write under the same key is adopted; defaults to true. Needs a broker with `subscribe`. */
   readonly syncTabs?: boolean;
 }
 
@@ -27,8 +25,8 @@ export interface PersistentRefOptions<T> {
  * Creates a ref mirrored into a `StorageBroker` under `key`, meant to be created once and shared by every reader.
  * It reads storage when created: a miss, a stored `null`, a value `decode` rejects or a throwing `decode` yields
  * `initial`. Assigning a different value writes it through at once; reading never writes, and a failed write keeps the
- * value for this visit. Backed by `localStorage`, it adopts a decoded write from another tab and returns to `initial`
- * when another tab removes the key or clears storage.
+ * value for this visit. Over a broker that can `subscribe` (`localStorage`, also namespaced), it adopts a decoded write
+ * from another tab and returns to `initial` when another tab removes the key or clears storage.
  *
  * The ref is shallow: replace an array or object to persist it, never mutate it in place. Created inside an effect
  * scope (a component's `setup`, an `effectScope`), its tab listener detaches with the scope; at module scope it lives
@@ -41,14 +39,9 @@ export function createPersistentRef<T>(key: string, initial: T, options: Persist
   function readStored(): T {
     const stored = broker.read<unknown>(key);
     if (stored === null) return initial;
-    if (decode === undefined) return stored as T;
-
-    try {
-      const decoded = decode(stored);
-      return decoded === undefined ? initial : decoded;
-    } catch {
-      return initial;
-    }
+    const decoded = decodeStored(stored, decode);
+    // `null` is a value `decode` may return; only `undefined` is a rejection.
+    return decoded === undefined ? initial : decoded;
   }
 
   let current = readStored();
@@ -70,19 +63,16 @@ export function createPersistentRef<T>(key: string, initial: T, options: Persist
     };
   });
 
-  if (syncTabs && broker === localStorageStorageBroker && typeof window !== 'undefined') {
+  if (syncTabs && broker.subscribe !== undefined) {
     // Adoption assigns `current` directly, never through the setter, so another tab's write is never echoed back.
-    const onStorage = (event: StorageEvent): void => {
-      if (event.storageArea !== null && event.storageArea !== window.localStorage) return;
-      if (event.key !== null && event.key !== key) return;
-      const next = event.newValue === null ? initial : readStored();
+    const unsubscribe = broker.subscribe(key, () => {
+      const next = readStored();
       if (Object.is(next, current)) return;
       current = next;
       notify();
-    };
+    });
 
-    window.addEventListener('storage', onStorage);
-    if (getCurrentScope()) onScopeDispose(() => window.removeEventListener('storage', onStorage));
+    if (getCurrentScope()) onScopeDispose(unsubscribe);
   }
 
   return value;

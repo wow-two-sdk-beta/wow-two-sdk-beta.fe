@@ -10,12 +10,16 @@ import {
   type WritableComputedRef,
 } from 'vue';
 
+import { decodeStored, type PersistentDecoder } from '../DecodeStored';
 import { localStorageStorageBroker, type StorageBroker } from '../StorageBroker';
 
 /** Defines the options that tune where and how `usePersistentState` persists. */
-export interface PersistentStateOptions {
+export interface PersistentStateOptions<T = unknown> {
   /** The persistence seam to read and write through; defaults to `localStorageStorageBroker`. */
   readonly broker?: StorageBroker;
+
+  /** Validates a stored value before it is adopted; a rejection or a throw reads as `initial`. Defaults to trust. */
+  readonly decode?: PersistentDecoder<T>;
 }
 
 /** A setter that accepts a next value or an updater fn, mirroring the original's `useState` dispatch. */
@@ -35,18 +39,11 @@ export interface PersistentState<T> {
 }
 
 /**
- * Resolves whether cross-tab sync is available — the `storage` event fires only for the shared
- * `localStorage`, and only in a browser.
- */
-function canSyncAcrossTabs(broker: StorageBroker): boolean {
-  return broker === localStorageStorageBroker && typeof window !== 'undefined';
-}
-
-/**
  * Manages a piece of state mirrored into a `StorageBroker` under `key`. Hydrates from the broker on
  * mount (SSR-safe: the first render always uses `initial`, then a mount hook adopts any persisted value, so
- * server and client markup match), writes through on every set, and — when backed by `localStorage` —
- * adopts writes from other tabs via the window `storage` event.
+ * server and client markup match), writes through on every set, and — when the broker can `subscribe`
+ * (`localStorage`, also namespaced) — adopts writes from other tabs. A stored value `options.decode` rejects reads as
+ * `initial`.
  *
  * Returns `{ value, setValue }` rather than a tuple: `value` is writable (`state.value = next`), and
  * `setValue` is kept because it additionally accepts an updater fn. `key` may be a ref or getter — changing
@@ -55,9 +52,10 @@ function canSyncAcrossTabs(broker: StorageBroker): boolean {
 export function usePersistentState<T>(
   key: MaybeRefOrGetter<string>,
   initial: T,
-  options?: PersistentStateOptions,
+  options?: PersistentStateOptions<T>,
 ): PersistentState<T> {
   const broker = options?.broker ?? localStorageStorageBroker;
+  const decode = options?.decode;
 
   // `initial` is the first-paint value on both server and client; a mount hook reconciles it with storage,
   // so hydration never diverges. Cast: `shallowRef`'s return type is a conditional over an unresolved `T`.
@@ -74,40 +72,44 @@ export function usePersistentState<T>(
     set: setValue,
   });
 
-  /** Adopts the persisted value for the current key — a hit wins over what is held, a miss leaves it alone. */
+  /** Adopts the persisted value for the current key: a hit wins, a miss or a rejected value reads as `initial`. */
   function hydrate(): void {
-    const persisted = broker.read<T>(toValue(key));
-    state.value = persisted ?? initial;
+    const persisted = broker.read<unknown>(toValue(key));
+    const decoded = persisted === null ? undefined : decodeStored(persisted, decode);
+    // `null` is a value `decode` may return; only `undefined` is a rejection.
+    state.value = decoded === undefined ? initial : decoded;
   }
 
-  onMounted(hydrate);
-  // A key swap re-reads from the new slot. Adoption assigns `state` directly, never through `setValue`, so
-  // reading a value never writes it back.
-  watch(() => toValue(key), hydrate, { flush: 'sync' });
-
-  // Adopt writes made under the same key in another tab. Guarded so a non-localStorage or SSR context attaches
-  // no listener. `event.newValue === null` means the key was removed elsewhere — fall back to `initial`.
+  let mounted = false;
   let detachStorage: (() => void) | null = null;
 
+  /** Follows the current key in other tabs; a broker without `subscribe`, or a tab not yet mounted, follows nothing. */
+  function follow(): void {
+    detachStorage?.();
+    detachStorage = mounted ? (broker.subscribe?.(toValue(key), hydrate) ?? null) : null;
+  }
+
   onMounted(() => {
-    if (!canSyncAcrossTabs(broker)) return;
-
-    function onStorage(event: StorageEvent): void {
-      const currentKey = toValue(key);
-      if (event.storageArea !== null && event.storageArea !== window.localStorage) return;
-      if (event.key !== null && event.key !== currentKey) return;
-      state.value = event.newValue === null ? initial : (broker.read<T>(currentKey) ?? initial);
-    }
-
-    window.addEventListener('storage', onStorage);
-    detachStorage = () => window.removeEventListener('storage', onStorage);
+    mounted = true;
+    hydrate();
+    follow();
   });
+  // A key swap re-reads from the new slot and follows it. Adoption assigns `state` directly, never through
+  // `setValue`, so reading a value never writes it back.
+  watch(
+    () => toValue(key),
+    () => {
+      hydrate();
+      follow();
+    },
+    { flush: 'sync' },
+  );
 
   // Registered at setup level — `onScopeDispose` only binds to the component's effect scope while that scope
   // is current, which it is not inside `onMounted`.
   onScopeDispose(() => {
-    detachStorage?.();
-    detachStorage = null;
+    mounted = false;
+    follow();
   });
 
   return { value, setValue };

@@ -16,7 +16,9 @@ export {
 
 export { namespacedBroker } from './NamespacedBroker';
 
-export { type PersistentDecoder, type PersistentRefOptions, createPersistentRef } from './PersistentRef';
+export { type PersistentDecoder, decodeStored } from './DecodeStored';
+
+export { type PersistentRefOptions, createPersistentRef } from './PersistentRef';
 
 export {
   type Migration,
