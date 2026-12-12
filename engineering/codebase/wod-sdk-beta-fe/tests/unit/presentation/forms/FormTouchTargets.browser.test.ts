@@ -20,7 +20,9 @@ import {
   MultiSelectPickerItem,
   MultiSelectPickerTrigger,
 } from '@src/presentation/forms/multiSelectPicker';
+import { NumberInput } from '@src/presentation/forms/numberInput';
 import { PasswordInput } from '@src/presentation/forms/passwordInput';
+import { Alert } from '@src/presentation/feedback/alert';
 import { PhoneInput } from '@src/presentation/forms/phoneInput';
 import { PinInput } from '@src/presentation/forms/pinInput';
 import { RadioField } from '@src/presentation/forms/radioField';
@@ -150,6 +152,20 @@ const Cases: ReadonlyArray<TapCase> = [
     selector: 'button',
     byPoint: true,
     fineHeight: 32,
+  },
+  {
+    name: 'NumberInput stepper',
+    render: () => h(NumberInput, { 'aria-label': 'Amount' }),
+    selector: 'button',
+    byPoint: true,
+    fineHeight: 28,
+  },
+  {
+    name: 'Alert close button',
+    render: () => h(Alert, { closeLabel: 'Close', onClose: () => undefined }, () => 'Saved'),
+    selector: 'button',
+    byPoint: true,
+    fineHeight: 24,
   },
   {
     name: 'SelectPickerTrigger md',
