@@ -95,3 +95,22 @@ it('retains prototype-named data while redacting its nested secrets', () => {
   expect(output['__proto__']).toEqual({ password: '[redacted]' });
   expect(output['keep']).toBe(1);
 });
+
+describe('redaction by key fragment', () => {
+  it('masks credential keys that were never listed, at any depth', () => {
+    const redacted = redactContext({
+      accessToken: 'a',
+      'x-api-key': 'b',
+      Set_Cookie: 'c',
+      credential: 'd',
+      nested: { idToken: 'e', csrfToken: 'f', keep: 'ok' },
+    });
+    expect(redacted).toEqual({
+      accessToken: '[redacted]',
+      'x-api-key': '[redacted]',
+      Set_Cookie: '[redacted]',
+      credential: '[redacted]',
+      nested: { idToken: '[redacted]', csrfToken: '[redacted]', keep: 'ok' },
+    });
+  });
+});

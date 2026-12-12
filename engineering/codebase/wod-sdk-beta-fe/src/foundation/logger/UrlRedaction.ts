@@ -14,52 +14,42 @@
 //   query and fragment dropped — fail-closed.
 
 import { DefaultRedactionMask } from './Redaction';
+import { matchesName, SensitiveNameFragments } from './SensitiveNames';
 
-/** Provides the query and fragment parameter names masked by default — the credentials seen in URLs. */
+/** Provides the parameters masked by default: the shared credential fragments plus names matched whole. */
 export const DefaultRedactUrlParams: ReadonlyArray<string> = Object.freeze([
-  'token',
-  'access_token',
-  'id_token',
-  'refresh_token',
+  ...SensitiveNameFragments,
   'code',
   'state',
-  'password',
-  'secret',
   'key',
-  'api_key',
-  'apikey',
-  'signature',
   'sig',
-  'session',
   'auth',
-  'authorization',
   'jwt',
-  'otp',
 ]);
 
 /** Decodes a parameter key for comparison, falling back to its raw text when the escape is malformed. */
 function decodeKey(raw: string): string {
   try {
-    return decodeURIComponent(raw.replace(/\+/gu, ' ')).toLowerCase();
+    return decodeURIComponent(raw.replace(/\+/gu, ' '));
   } catch {
-    return raw.toLowerCase();
+    return raw;
   }
 }
 
 /** Masks every `name=value` pair of an `a=1&b=2` string whose name matches. */
-function redactParams(raw: string, names: ReadonlySet<string>, mask: string): string {
+function redactParams(raw: string, names: ReadonlyArray<string>, mask: string): string {
   return raw
     .split('&')
     .map((pair) => {
       const separator = pair.indexOf('=');
       const key = separator === -1 ? pair : pair.slice(0, separator);
-      return separator !== -1 && names.has(decodeKey(key)) ? `${key}=${mask}` : pair;
+      return separator !== -1 && matchesName(decodeKey(key), names) ? `${key}=${mask}` : pair;
     })
     .join('&');
 }
 
 /** Scrubs a fragment: a hash route's query after `?`, or the whole fragment when it is itself a parameter list. */
-function redactFragment(fragment: string, names: ReadonlySet<string>, mask: string): string {
+function redactFragment(fragment: string, names: ReadonlyArray<string>, mask: string): string {
   const query = fragment.indexOf('?');
   if (query !== -1) return `${fragment.slice(0, query + 1)}${redactParams(fragment.slice(query + 1), names, mask)}`;
   return fragment.includes('=') ? redactParams(fragment, names, mask) : fragment;
@@ -85,7 +75,7 @@ export function redactUrl(
   mask: string = DefaultRedactionMask,
 ): string {
   try {
-    const names = new Set(params.map((name) => name.toLowerCase()));
+    const names = params;
     const bare = stripUserInfo(url);
     const hash = bare.indexOf('#');
     const beforeHash = hash === -1 ? bare : bare.slice(0, hash);

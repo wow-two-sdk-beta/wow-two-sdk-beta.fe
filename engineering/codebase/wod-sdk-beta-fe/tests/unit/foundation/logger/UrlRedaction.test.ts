@@ -36,3 +36,11 @@ describe('redactUrl', () => {
     expect(redactUrl('/x?%E0%A4%A=1&token&secret=')).toBe('/x?%E0%A4%A=1&token&secret=[redacted]');
   });
 });
+
+describe('shared credential fragments', () => {
+  it('masks a parameter that only contains a credential fragment', () => {
+    expect(redactUrl('/cb?csrf_token=a&Set-Cookie=b&ticket=c&page=2')).toBe(
+      '/cb?csrf_token=[redacted]&Set-Cookie=[redacted]&ticket=[redacted]&page=2',
+    );
+  });
+});

@@ -50,7 +50,7 @@ export interface LoggerOptions {
   /** The base structured fields merged into every record — service name, release, session id. */
   readonly context?: LogContext;
 
-  /** The context keys whose values are masked, at any depth, case-insensitively. Default {@link DefaultRedactKeys}. */
+  /** The key fragments whose values are masked, at any depth, after normalizing. Default {@link DefaultRedactKeys}. */
   readonly redactKeys?: ReadonlyArray<string>;
 
   /** The placeholder written over a redacted value. Default {@link DefaultRedactionMask}. */

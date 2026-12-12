@@ -4,10 +4,11 @@
 //
 // Decisions:
 //
-// - **Keys match case-insensitively; matched values are dropped whole.** `Authorization` / `authorization`
-//   / `AUTHORIZATION` are the same header. A partial mask (`sk-…f31a`) still leaks a prefix and invites a
-//   per-call-site judgement about whether that is enough, so the value is replaced regardless of its type —
-//   a matched key whose value is an object does not get walked.
+// - **Keys match by fragment, after normalizing; matched values are dropped whole.** A key is lowercased and
+//   stripped of `-` and `_`, then masked when it contains a fragment: `accessToken`, `X-Api-Key` and `Set-Cookie`
+//   are credentials without being listed. `UrlRedaction` shares the fragment list. A partial mask (`sk-…f31a`)
+//   still leaks a prefix and invites a per-call-site judgement about whether that is enough, so the value is
+//   replaced regardless of its type — a matched key whose value is an object does not get walked.
 // - **The walk copies; it never mutates.** The caller's object is theirs and is very often live
 //   application state — redacting in place would erase a real token from a real session, which is exactly
 //   the kind of damage a logger must never do.
@@ -26,15 +27,10 @@
 // occurrences reading as circular.
 
 import type { LogContext } from './LogRecord';
+import { matchesName, SensitiveNameFragments } from './SensitiveNames';
 
-/** Provides the context keys redacted by default — the credential names that show up in practically every payload. */
-export const DefaultRedactKeys: ReadonlyArray<string> = Object.freeze([
-  'password',
-  'token',
-  'secret',
-  'authorization',
-  'apiKey',
-]);
+/** Provides the key fragments redacted by default — the credential names that show up in practically every payload. */
+export const DefaultRedactKeys: ReadonlyArray<string> = SensitiveNameFragments;
 
 /** Provides the placeholder written over a redacted value. */
 export const DefaultRedactionMask = '[redacted]';
@@ -86,7 +82,7 @@ function readKeys(source: Record<string, unknown>): ReadonlyArray<string> {
 /** Walks one value, copying it with matched keys masked. Recurses only into arrays and plain objects. */
 function redactValue(
   value: unknown,
-  keys: ReadonlySet<string>,
+  keys: ReadonlyArray<string>,
   mask: string,
   depth: number,
   path: Set<object>,
@@ -110,7 +106,7 @@ function redactValue(
     const copy: Record<string, unknown> = {};
     for (const key of readKeys(value)) {
       Object.defineProperty(copy, key, {
-        value: keys.has(key.toLowerCase()) ? mask : redactValue(readProperty(value, key), keys, mask, depth + 1, path),
+        value: matchesName(key, keys) ? mask : redactValue(readProperty(value, key), keys, mask, depth + 1, path),
         enumerable: true,
         writable: true,
         configurable: true,
@@ -124,7 +120,7 @@ function redactValue(
 
 /**
  * Copies a context object with every value under a matching key replaced by `mask`, at any nesting depth.
- * Key matching is case-insensitive.
+ * A shared credential fragment in `redactKeys` matches any normalized key containing it; another entry matches whole.
  *
  * The result is always a fresh, cycle-free, depth-bounded plain object, so it is safe to `JSON.stringify`
  * and safe to hand to a sink that outlives the call. The source is never mutated.
@@ -138,8 +134,7 @@ export function redactContext(
   mask: string = DefaultRedactionMask,
 ): LogContext {
   try {
-    const keys = new Set(redactKeys.map((key) => key.toLowerCase()));
-    const redacted = redactValue(context, keys, mask, 0, new Set<object>());
+    const redacted = redactValue(context, redactKeys, mask, 0, new Set<object>());
     // Non-plain input (a class instance cast to a context) is not walked, so it cannot be proven safe —
     // dropping it keeps the "always a plain, serializable object" guarantee the sinks rely on.
     return isPlainObject(redacted) ? redacted : {};

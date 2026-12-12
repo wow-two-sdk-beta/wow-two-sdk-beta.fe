@@ -13,8 +13,9 @@
 // - **`child(context)`** — the reason to have a logger at all. A request handler binds `requestId` once and
 //   every line under it carries the field; children nest and compose, the nearer scope winning on a key
 //   conflict. Without it, correlation ids are re-threaded through every call site by hand.
-// - **Redaction on the way in** — `password` / `token` / `secret` / `authorization` / `apiKey` are masked at
-//   any depth, case-insensitively, BEFORE a sink sees them. Redacting inside each sink is the same rule
+// - **Redaction on the way in** — any key containing `token` / `secret` / `password` / `authorization` /
+//   `apikey` / `cookie` / `credential` / `session` / `otp` / `signature` / `ticket` is masked at any depth,
+//   case- and `-_`-insensitively, BEFORE a sink sees them. Redacting inside each sink is the same rule
 //   written N times, with N chances to forget it.
 // - **A level threshold checked before any formatting cost** — suppressed lines cost one integer compare,
 //   so `logger.debug` may be left in hot paths.
@@ -51,6 +52,7 @@ export {
 
 // URL redaction — credentials in user-info, query and fragment, for any URL shipped off the device
 export { redactUrl, DefaultRedactUrlParams } from './UrlRedaction';
+export { SensitiveNameFragments } from './SensitiveNames';
 
 // Built-in sinks — dev console + test double
 export { consoleLogSink, type ConsoleLogSinkOptions } from './ConsoleLogSink';
