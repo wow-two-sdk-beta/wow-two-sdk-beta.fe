@@ -30,5 +30,6 @@ export { retryAsync, type RetryAsyncOptions } from './Retry';
 export { debounceAsync, throttleAsync, type DebouncedAsync, type ThrottledAsync } from './Rate';
 export { sequential, allSettledValues } from './Combinators';
 
+export * from './UseAbortableResource';
 export * from './UseDebounceHandler';
 export { useDebouncedValue } from './UseDebouncedValue';
