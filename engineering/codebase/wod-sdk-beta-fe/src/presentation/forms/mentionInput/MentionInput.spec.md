@@ -56,3 +56,7 @@ No explicit exposed handle.
 
 - Public render fixture: [FormsExamples.ts](../../../../apps/playground/src/gallery/fixtures/FormsExamples.ts).
 - Focused tests: [MentionInput.dom.test.ts](../../../../tests/unit/presentation/forms/MentionInput.dom.test.ts) — trigger rules, highlight, insertion, caret, queries, Escape, clicks, formats and read-only; [MentionInput.browser.test.ts](../../../../tests/unit/presentation/forms/MentionInput.browser.test.ts) — caret anchoring and keyboard insertion in real browsers.
+
+## Behavior
+
+- While an IME composes (`isComposing` or keyCode 229) the textarea ignores Enter, Tab and the arrow keys for the suggestion list, and `update:modelValue` waits for `compositionend`.

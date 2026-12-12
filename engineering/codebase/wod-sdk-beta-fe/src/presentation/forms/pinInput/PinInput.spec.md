@@ -63,3 +63,7 @@ None declared.
 ## Editing guarantees
 
 Field disabled/read-only state is checked at mutation boundaries, including synthetic events. Read-only prevents edits without discarding the current value. Where a named hidden mirror is provided, it forwards `form`, omits disabled values and retains read-only values. Localizable default labels follow LocaleProvider while explicit caller text takes precedence.
+
+## Behavior
+
+- A cell that receives a character the `type` does not allow is emptied again, so the screen shows what the model holds.

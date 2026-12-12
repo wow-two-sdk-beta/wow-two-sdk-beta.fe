@@ -123,8 +123,13 @@ function update(next: ReadonlyArray<string>): void {
 }
 
 function onCellInput(index: number, event: Event): void {
-  const ch = (event.target as HTMLInputElement).value.slice(-1);
-  if (ch && !isAllowed(ch)) return;
+  const cell = event.target as HTMLInputElement;
+  const ch = cell.value.slice(-1);
+  if (ch && !isAllowed(ch)) {
+    /* The rejected character stays out of the cell, so the screen shows what the model holds. */
+    cell.value = cells.value[index] ?? '';
+    return;
+  }
   const arr = cells.value.slice();
   arr[index] = ch;
   update(arr);

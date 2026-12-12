@@ -141,14 +141,25 @@ const currentValue = controlled.value;
 
 function onInput(event: Event): void {
   if ((event as InputEvent).isComposing) return;
-  controlled.setValue(applyMask((event.target as HTMLInputElement).value, props.mask));
+  const input = event.target as HTMLInputElement;
+  const typed = input.value;
+  const masked = applyMask(typed, props.mask);
+  controlled.setValue(masked);
+  /* A rejected character or an inserted literal changes the text: show what the model holds, and keep the caret
+     after the same typed characters (the masked length of the text before it). */
+  if (input.value !== masked) {
+    const caret = applyMask(typed.slice(0, input.selectionStart ?? typed.length), props.mask).length;
+    input.value = masked;
+    input.setSelectionRange(caret, caret);
+  }
 }
 
 const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled);
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
 const finalReadOnly = computed(() => props.isReadOnly ?? props.readonly ?? props.readOnly ?? ctx?.isReadOnly);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const finalState = computed(() => props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default));
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);
@@ -160,7 +171,7 @@ const rootClass = computed(() =>
   cn(
     inputBaseVariants({
       size: props.size,
-      state: props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default),
+      state: finalState.value,
     }),
     attrs.class as ClassValue,
   ),

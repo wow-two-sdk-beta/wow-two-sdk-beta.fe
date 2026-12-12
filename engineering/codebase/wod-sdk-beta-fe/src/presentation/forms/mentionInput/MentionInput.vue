@@ -256,6 +256,8 @@ function sync(): void {
 }
 
 function onInput(event: Event): void {
+  /* An IME's half-composed text is not the value yet: `compositionend` commits it. */
+  if ((event as InputEvent).isComposing) return;
   controlled.setValue((event.target as HTMLTextAreaElement).value);
   sync();
 }
@@ -280,6 +282,8 @@ function insert(option: MentionOption): void {
 }
 
 function onKeydown(event: KeyboardEvent): void {
+  /* Enter or Tab that confirms an IME conversion belongs to the IME (Safari reports it with keyCode 229). */
+  if (event.isComposing || event.keyCode === 229) return;
   if (!isOpen.value) return;
   const count = suggestions.value.length;
   if (event.key === 'ArrowDown') highlighted.value = (highlighted.value + 1) % count;
@@ -335,6 +339,7 @@ function optionClass(index: number): string {
       :aria-activedescendant="isOpen ? optionId(highlighted) : undefined"
       :class="textareaClass"
       @input="onInput"
+      @compositionend="onInput"
       @keydown="onKeydown"
       @keyup="sync"
       @click="sync"
