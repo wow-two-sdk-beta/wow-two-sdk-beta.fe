@@ -161,7 +161,8 @@ const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled);
 const finalReadOnly = computed(() => props.isReadOnly ?? props.readonly ?? ctx?.isReadOnly ?? false);
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const finalState = computed(() => props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default));
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);
@@ -173,7 +174,7 @@ const inputClass = computed(() =>
   cn(
     inputBaseVariants({
       size: props.size,
-      state: props.state ?? (ctx?.isInvalid ? InputStateValue.Invalid : InputStateValue.Default),
+      state: finalState.value,
       border: props.border,
       ring: props.ring,
     }),

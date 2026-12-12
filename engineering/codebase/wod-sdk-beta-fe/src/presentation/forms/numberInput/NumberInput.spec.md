@@ -58,3 +58,7 @@ None declared.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
 
 Native input attributes and event listeners (including `name`, `form`, `autocomplete`, `onBlur`, `onInput` and keyboard/composition/clipboard events) are represented in the public props type. They remain fallthrough attrs at runtime. Canonical model value, visual size, fixed native type and declared Temporal bounds retain component ownership. Autocomplete accepts its native extensible token string.
+
+## Behavior
+
+- The stepper buttons are not tab stops (`tabindex="-1"`; the arrow keys step the native input) and reach 44 x 44px on a coarse pointer through a pseudo-element hit area, with a wider gap between them and the input's right padding widened to match.

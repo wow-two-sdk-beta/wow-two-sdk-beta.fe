@@ -145,7 +145,7 @@ const inputId = computed(() => props.id ?? ctx?.id);
 const finalDisabled = computed(() => props.isDisabled ?? props.disabled ?? ctx?.isDisabled ?? false);
 const finalRequired = computed(() => props.isRequired ?? props.required ?? ctx?.isRequired);
 const finalReadOnly = computed(() => props.isReadOnly ?? props.readonly ?? props.readOnly ?? ctx?.isReadOnly);
-const isInvalid = computed(() => ctx?.isInvalid || undefined);
+const isInvalid = computed(() => finalState.value === InputStateValue.Invalid || undefined);
 const describedBy = computed(() => ctx?.describedBy);
 
 const OwnedAttributes: ReadonlySet<string> = new Set(['class', 'value']);
@@ -163,7 +163,7 @@ const inputClass = computed(() =>
       border: props.border,
       ring: props.ring,
     }),
-    'pr-12 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+    'pr-12 pointer-coarse:pr-18 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
   ),
 );
 
@@ -194,12 +194,13 @@ defineExpose({ el: root });
       @input="onInput"
       @compositionend="onInput"
     />
-    <div class="absolute right-1 top-1/2 flex -translate-y-1/2 items-center">
+    <div class="absolute right-1 top-1/2 flex -translate-y-1/2 items-center pointer-coarse:gap-5">
       <button
         type="button"
         :disabled="finalDisabled || finalReadOnly"
         :aria-label="props.decrementLabel"
-        class="grid h-7 w-6 place-items-center rounded text-muted-foreground hover:bg-muted active:bg-muted disabled:opacity-50"
+        tabindex="-1"
+        class="relative grid h-7 w-6 place-items-center rounded text-muted-foreground hover:bg-muted active:bg-muted disabled:opacity-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2.5 pointer-coarse:after:-inset-y-2 pointer-coarse:after:content-['']"
         @click="adjust(-1)"
       >
         <Icon :icon="MinusIcon" :size="14" />
@@ -208,7 +209,8 @@ defineExpose({ el: root });
         type="button"
         :disabled="finalDisabled || finalReadOnly"
         :aria-label="props.incrementLabel"
-        class="grid h-7 w-6 place-items-center rounded text-muted-foreground hover:bg-muted active:bg-muted disabled:opacity-50"
+        tabindex="-1"
+        class="relative grid h-7 w-6 place-items-center rounded text-muted-foreground hover:bg-muted active:bg-muted disabled:opacity-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2.5 pointer-coarse:after:-inset-y-2 pointer-coarse:after:content-['']"
         @click="adjust(1)"
       >
         <Icon :icon="PlusIcon" :size="14" />
