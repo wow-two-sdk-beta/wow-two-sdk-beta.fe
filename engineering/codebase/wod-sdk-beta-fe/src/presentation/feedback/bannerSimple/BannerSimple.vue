@@ -16,7 +16,7 @@ import { bannerSimpleVariants } from './BannerSimple.variants';
  * Renders a full-width, severity-tinted banner that broadcasts app-level status.
  * Typically pinned to the top of the app. Atom; for structured slotted layout use `Banner` (L4).
  *
- * `role="status"` is the live-region contract; bound before `v-bind="rest"`
+ * The live-region role follows severity (danger `alert`, the rest `status`); bound before `v-bind="rest"`
  * so a caller-supplied `role` still wins.
  */
 defineOptions({ name: 'BannerSimple', inheritAttrs: false });
@@ -30,6 +30,9 @@ defineSlots<{
 
 const attrs = useAttrs();
 const el = useTemplateRef<HTMLDivElement>('el');
+
+/** Danger interrupts the reader (`alert`); the rest wait their turn (`status`). */
+const role = computed(() => (props.severity === 'danger' ? 'alert' : 'status'));
 
 const classes = computed(() =>
   cn(bannerSimpleVariants({ severity: props.severity }), attrs.class as string | undefined),
@@ -45,5 +48,5 @@ defineExpose({ el });
 </script>
 
 <template>
-  <div ref="el" role="status" v-bind="rest" :class="classes"><slot /></div>
+  <div ref="el" :role="role" v-bind="rest" :class="classes"><slot /></div>
 </template>

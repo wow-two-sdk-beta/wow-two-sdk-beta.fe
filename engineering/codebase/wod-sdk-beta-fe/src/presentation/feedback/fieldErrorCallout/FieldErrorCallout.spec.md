@@ -36,3 +36,7 @@ None declared.
 
 - Public render fixture: [FormsExamples.ts](../../../../apps/playground/src/gallery/fixtures/FormsExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
+
+## Behavior
+
+- The error paragraph carries no live role: the control's `aria-describedby` already reads it, and N invalid fields must not open N assertive regions. Announce once per submit from the form, or move focus to the first invalid control. A caller can still pass `role`.

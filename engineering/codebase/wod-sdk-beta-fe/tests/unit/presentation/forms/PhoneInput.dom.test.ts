@@ -324,7 +324,7 @@ describe('PhoneInput', () => {
 
     input.blur();
     await flushPromises();
-    expect(wrapper.get('[role=alert]').text()).toBe('must have 9 digits after +998');
+    expect(wrapper.get('p[id$="-error"]').text()).toBe('must have 9 digits after +998');
   });
 
   it('blocks submit with the phone rule error under the field until the number is complete', async () => {
@@ -362,7 +362,7 @@ describe('PhoneInput', () => {
     expect(await form.handleSubmit()).toBe(false);
     await flushPromises();
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(wrapper.get('[role=alert]').text()).toBe('must have 9 digits after +998');
+    expect(wrapper.get('p[id$="-error"]').text()).toBe('must have 9 digits after +998');
     expect(input.getAttribute('aria-invalid')).toBe('true');
 
     await typeKeys(input, '258');

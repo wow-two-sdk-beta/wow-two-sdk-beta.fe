@@ -19,7 +19,7 @@ import { alertSimpleVariants } from './AlertSimple.variants';
  * For the structured Icon + Title + Description + Actions composition use
  * the `Alert` molecule (L4).
  *
- * `role="status"` is the live-region contract; bound before `v-bind="rest"`
+ * The live-region role follows severity (danger `alert`, the rest `status`); bound before `v-bind="rest"`
  * so a caller-supplied `role` (e.g. `"alert"`) still wins.
  */
 defineOptions({ name: 'AlertSimple', inheritAttrs: false });
@@ -33,6 +33,9 @@ defineSlots<{
 
 const attrs = useAttrs();
 const el = useTemplateRef<HTMLDivElement>('el');
+
+/** Danger interrupts the reader (`alert`); the rest wait their turn (`status`). */
+const role = computed(() => (props.severity === 'danger' ? 'alert' : 'status'));
 
 const classes = computed(() =>
   cn(alertSimpleVariants({ severity: props.severity }), attrs.class as string | undefined),
@@ -48,5 +51,5 @@ defineExpose({ el });
 </script>
 
 <template>
-  <div ref="el" role="status" v-bind="rest" :class="classes"><slot /></div>
+  <div ref="el" :role="role" v-bind="rest" :class="classes"><slot /></div>
 </template>

@@ -35,3 +35,7 @@ None declared.
 
 - Public render fixture: [FeedbackExamples.ts](../../../../apps/playground/src/gallery/fixtures/FeedbackExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
+
+## Behavior
+
+- The live-region `role` follows `severity`: `danger` is `alert` (announced at once), every other severity is `status` (announced politely). A `role` attribute from the caller wins.

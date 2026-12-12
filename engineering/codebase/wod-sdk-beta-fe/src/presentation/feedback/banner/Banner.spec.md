@@ -46,3 +46,7 @@ Public import: `import { Banner } from '@wod-sdk-beta/fe/presentation/feedback';
 
 - Public render fixture: [FeedbackExamples.ts](../../../../apps/playground/src/gallery/fixtures/FeedbackExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
+
+## Behavior
+
+- The role comes from `BannerSimple` (`danger` is `alert`, the rest `status`).

@@ -47,3 +47,7 @@ Public import: `import { Alert } from '@wod-sdk-beta/fe/presentation/feedback';`
 - Public render fixture: [FeedbackExamples.ts](../../../../apps/playground/src/gallery/fixtures/FeedbackExamples.ts). This covers render/SSR compatibility, not all interaction behavior.
 - Focused test references: [Overlays.contract.dom.test.ts](../../../../tests/unit/presentation/overlays/Overlays.contract.dom.test.ts). Consult the named test assertions for the behavior actually covered.
 - Required follow-through for changes: verify the affected state, keyboard, focus, composition and cleanup paths; the existence of this specification is not a passing-test claim.
+
+## Behavior
+
+- The role comes from `AlertSimple` (`danger` is `alert`, the rest `status`). With `@close` the close button keeps its 24px look and gains a 44px hit area on a coarse pointer.

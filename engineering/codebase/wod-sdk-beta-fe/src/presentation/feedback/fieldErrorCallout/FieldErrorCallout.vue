@@ -67,7 +67,7 @@ defineExpose({ el: root });
 </script>
 
 <template>
-  <p v-if="isShown" ref="root" :id="errorId" role="alert" :class="rootClass" v-bind="passthroughAttrs">
+  <p v-if="isShown" ref="root" :id="errorId" :class="rootClass" v-bind="passthroughAttrs">
     <template v-if="hasChildren">
       <slot>{{ message }}</slot>
     </template>
